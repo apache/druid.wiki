@@ -11,6 +11,15 @@ The first one is the joy that everyone feels the first time they get Hadoop runn
 
 Druid is especially useful if you are summarizing your data sets and then querying the summarizations.  If you put your summarizations into Druid, you will get quick queryability out of a system that you can be confident will scale up as your data volumes increase (as far as we are aware, the largest running Druid cluster houses 10TB of queryable data).
 
+h2. Contributing and learning more
+
+If you would like to contribute to Druid or have any questions about usage or code, you can write to the mailing list(Google Group):
+
+druid-development@googlegroups.com
+https://groups.google.com/d/forum/druid-development
+
+If you are interested in contributing to the code, we accept pull requests.  Note, that we have only just completed decoupling our Metamarkets-specific code from the code base and we took some short-cuts in interface design to make it happen.  So, there are a number of interfaces that exist right now which are likely to be in flux.  If you are embedding Druid in your system, it will be safest for the time being to only extend/implement interfaces that this wiki describes, as those are intended as stable (unless otherwise mentioned).
+
 h2. Composition of a Druid Cluster
 
 The durable/persisted data kept by Druid is in a form termed "segments" which can be on local disk and/or in a key-value store like S3 or HDFS.
