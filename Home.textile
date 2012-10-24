@@ -1,0 +1,44 @@
+h1. Druid
+
+Druid is a distributed, column-oriented analytical datastore.  It was originally created to resolve query latency issues seen with trying to use Hadoop to power an interactive service.  
+
+Hadoop has shown the world that it's possible to house your data warehouse on commodity hardware for a fraction of the price of typical solutions.  As people adopt Hadoop for their data warehousing needs, they find two things.
+
+# They can now query all of their data in a fairly flexible manner and answer any question they have
+# The queries take a long time
+
+The first one is the joy that everyone feels the first time they get Hadoop running.  The latter is what they realize after they have used Hadoop interactively for a while because Hadoop is optimized for throughput, not latency.  Druid is a system that you can set up in your organization next to Hadoop.  It provides the ability to access your data in an interactive slice-and-dice fashion.  It trades off some query flexibility and takes over the storage format in order to provide the speed. 
+
+Druid is especially useful if you are summarizing your data sets and then querying the summarizations.  If you put your summarizations into Druid, you will get quick queryability out of a system that you can be confident will scale up as your data volumes increase (as far as we are aware, the largest running Druid cluster houses 10TB of queryable data).
+
+h2. Composition of a Druid Cluster
+
+The durable/persisted data kept by Druid is in a form termed "segments" which can be on local disk and/or in a key-value store like S3 or HDFS.
+
+A druid cluster is composed of various node types or services:
+
+# [[Compute]]
+The base node, processes queries at the segment level, supports replication
+# [[Broker]]
+The query broker, understands the data topology and routes requests to the correct compute nodes
+# [[Master]]
+The coordinator node, makes sure that all segments are being served, replicated and balanced.  General custodian for the cluster
+# [[Realtime]]
+The realtime node is the data pathway for rapid indexing and querying of new data in realtime
+
+h2. Configuration and Setup
+
+The most basic setup of Druid requires the Compute, Broker and Master servers listed above, a MySQL metadata server and a "ZooKeeper":http://zookeeper.apache.org cluster.
+
+For demonstration purposes, a demo of a Realtime node running standalone is available.  See [[RealtimeStandaloneMain]]
+
+For Configuration see the [[configuration|Configuration]] page.
+
+h2. Data Ingestion
+
+Data ingestion can occur in either of two ways:
+
+# [[Realtime]]
+Rapid aggregation, indexing, and querying of recent data.  The indexed segments eventually become historical data.
+# [[Batch Ingestion]]
+Using Hadoop batch jobs to aggregate and index historical data.
