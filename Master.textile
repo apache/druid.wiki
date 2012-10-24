@@ -1,0 +1,14 @@
+h1. Master
+
+Master nodes are the coordinators and custodians of the cluster.  They are not on the primary query path, instead they sit off to the side and make sure that data is available, replicated, and balanced across the historical nodes. 
+
+Question:  Do clients ever contact the master node?
+Question:  Does it matter if the master node starts up before or after other processes?
+
+h2. Running
+
+Compute nodes can be run using the @com.metamx.druid.http.MasterMain@ class.
+
+h2. Configuration
+
+See [[Configuration]].
