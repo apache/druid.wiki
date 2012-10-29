@@ -2,7 +2,9 @@ h1. Examples
 
 There are two easy to run examples of the realtime service that provide a quick demo of Druid based on @RealtimeStandaloneMain@ which is designed to run without Zookeeper, @MySQL@, the master node, broker node, and compute nodes. 
 
-First, use `build.sh` to build the project and subprojects.
+h2. Getting Started
+
+First, clone or download Druid and run @./build.sh@ to build the project and subprojects.
 
 h2. Rand Example
 
