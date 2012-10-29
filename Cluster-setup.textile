@@ -34,6 +34,10 @@ That said, there is a lot of value in understanding what scripts are doing for y
 
 The simplest way to build and run from the repository is to run @mvn package@ from the base directory and then take @realtime/target/druid-realtime-version-selfcontained.jar@ and push that around to your machines.  This jar can be run from a normal java command-line by just including it on the classpath and then giving it the main class that you want to run.  For example
 
-@java -cp compute/runtime.properties:druid-realtime-version-selfcontained.jar com.metamx.druid.http.ServerMain@
+<pre>
+<code>
+java -cp compute/runtime.properties:druid-realtime-version-selfcontained.jar com.metamx.druid.http.ServerMain
+</code>
+</pre>
 
 
