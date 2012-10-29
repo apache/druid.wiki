@@ -12,11 +12,13 @@ h2. Setup
 
 Setting up a cluster is essentially just firing up all of the nodes you want with the proper [[configuration]].  One thing to be aware of is that there are a few properties in the configuration that potentially need to be set individually for each process:
 
+<pre>
 <code>
 druid.server.type=historical|realtime
 druid.host=someHostOrIPaddrWithPort
 druid.port=8080
 </code>
+</pre>
 
 @druid.server.type@ should be set to "historical" for your compute nodes and realtime for the realtime nodes.  The master will only assign nodes to a "historical" node and the broker has some intelligence around its ability to cache results when talking to a realtime node.  This does not need to be set for the master or the broker.
 
