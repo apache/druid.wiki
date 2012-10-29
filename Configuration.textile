@@ -79,7 +79,6 @@ druid.http.numThreads=10
 
 # unknown # com.metamx.service=compute
 com.metamx.emitter.logging=true
-com.metamx.emitter.http=true
 # unknown # com.metamx.emitter.logging.level=info
 # unknown # com.metamx.metrics.emitter.period=PT60S
 
