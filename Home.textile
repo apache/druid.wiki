@@ -39,7 +39,7 @@ The realtime node is the data pathway for rapid indexing and querying of new dat
 
 h2. Configuration and Setup
 
-The most basic setup of Druid requires the Compute, Broker and Master servers listed above, a MySQL metadata server and a "ZooKeeper":http://zookeeper.apache.org cluster.
+The most basic setup of Druid requires the Compute, Broker and Master servers listed above, a MySQL metadata server and a "ZooKeeper":http://zookeeper.apache.org cluster.  See [[Cluster Setup]] for more details.
 
 For demonstration purposes, a demo of a Realtime node running standalone is available.  See [[RealtimeStandaloneMain]]
 
