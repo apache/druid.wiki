@@ -69,7 +69,7 @@ druid.zk.paths.masterPath=/druid/masterPath
 # ZK path for publishing served segments
 druid.zk.paths.servedSegmentsPath=/druid/servedSegmentsPath
 
-druid.host=someHostOrIPaddr
+druid.host=someHostOrIPaddrWithPort
 druid.port=8080
 
 #
