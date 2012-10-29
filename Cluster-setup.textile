@@ -1,0 +1,37 @@
+h1. Cluster composition
+
+The minimum requirement for a Druid cluster is:
+
+# [[Compute]] nodes
+# [[Master]] node(s)
+# [[Broker]] node(s)
+
+If you are also interested in real-time data ingestion, you can add [[Realtime]] nodes to the mix.
+
+h2. Setup
+
+Setting up a cluster is essentially just firing up all of the nodes you want with the proper [[configuration]].  One thing to be aware of is that there are a few properties in the configuration that potentially need to be set individually for each process:
+
+<code>
+druid.server.type=historical|realtime
+druid.host=someHostOrIPaddrWithPort
+druid.port=8080
+</code>
+
+@druid.server.type@ should be set to "historical" for your compute nodes and realtime for the realtime nodes.  The master will only assign nodes to a "historical" node and the broker has some intelligence around its ability to cache results when talking to a realtime node.  This does not need to be set for the master or the broker.
+
+@druid.host@ should be set to the hostname and port that can be used to talk to the given server process.  Basically, someone should be able to send a request to http://${druid.host}/ and actually talk to the process.
+
+@druid.port@ should be set to the port that the server should listen on.  In the vast majority of cases, this port should be the same as what is on @druid.host@.
+
+h2. Build/Run
+
+We are working on some init.d-style scripts to fire up the individual nodes and when that is done, we will update this documentation to discuss how those can be used to fire up the various instances.
+
+That said, there is a lot of value in understanding what scripts are doing for you, so this is the basest description of how to run the processes.  
+
+The simplest way to build and run from the repository is to run @mvn package@ from the base directory and then take @realtime/target/druid-realtime-version-selfcontained.jar@ and push that around to your machines.  This jar can be run from a normal java command-line by just including it on the classpath and then giving it the main class that you want to run.  For example
+
+@java -cp compute/runtime.properties:druid-realtime-version-selfcontained.jar com.metamx.druid.http.ServerMain@
+
+
