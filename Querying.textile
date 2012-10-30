@@ -58,7 +58,7 @@ A groupBy also requires JSON field "aggregations" which are applied to the colum
     { "type": "doubleSum", "fieldName": "outColumn", "name": "randomNumberSum"}
     ],
 </code></pre>
-After the aggregations over the granularity, the postAggregations are applied.  In the rand example, an arithmetic type operation (division, as specified by "fn") is performed with the result "name" of "avg_random"; the "fieldName" specifies the inputs from the aggregation stage to this expression ; note that identifiers corresponding to "name" JSON field inside the type "fieldAccess" are required but not used outside this expression, so they are prefixed with "dummy" for clarity:
+After the aggregations over the granularity, the postAggregations are applied.  In the rand example, an arithmetic type operation (division, as specified by "fn") is performed with the result "name" of "avg_random". The "fields" field specifies the inputs from the aggregation stage to this expression.  Note that identifiers corresponding to "name" JSON field inside the type "fieldAccess" are required but not used outside this expression, so they are prefixed with "dummy" for clarity:
 <pre><code>
     "postAggregations":[
     {  "type":"arithmetic",
