@@ -51,7 +51,7 @@ There are four parts to a realtime stream specification, @schema@, @config@, @fi
 
 h4. Schema
 
-This describes the data schema for the output Druid segment.  More information about concepts in Druid and querying can be found at [[Concepts]] and [[Querying]].
+This describes the data schema for the output Druid segment.  More information about concepts in Druid and querying can be found at [[Concepts-and-Terminology]] and [[Querying]].
 
 |_. Field |_. Type |_. Description |_. Required |
 | aggregators | Array of Objects | The list of aggregators to use to aggregate colliding rows together.  | yes |
