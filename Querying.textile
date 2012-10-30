@@ -1,5 +1,9 @@
 h1. Querying
 
+Queries are made using an HTTP REST style request to a [[Broker]], [[Compute]], or [[Realtime]] node.  The query is expressed in JSON.  
+
+We start by describing example queries with additional comments that mention possible variations.
+
 h2. Example Query "rand"
 
 Here is the query in the examples/rand subproject, followed by a commented version of the same.
@@ -27,4 +31,47 @@ Here is the query in the examples/rand subproject, followed by a commented versi
 
 </code></pre>
 
-TODO: add details here
+h2. Details of Example Query "rand"
+
+The queryType field identifies which kind of query operator is to be used, in this case it is groupBy, the most frequently used kind, which corresponds to an implementation class registered as "groupBy", and it has a set of required fields that are also part of this query.  The queryType can also be "search" or "timeBoundary" which have similar or different required fields:
+<pre><code>
+{
+    "queryType": "groupBy",
+</code></pre>
+The dataSource field shown next identifies where to apply the query.  In this case, randSeq corresponds to the rand_realtime.spec file schema:
+<pre><code>
+    "dataSource": "randSeq",
+</code></pre>
+The granularity field specifies the bucket size for values; it could be a built-in time interval like "second", "minute", "fifteen_minute", "thirty_minute", "hour" or "day"; it can also be an expression like @{"type": "period", "period":"PT6m"}@ for 6 minute buckets; in this example, it is set to the special value "all" which means use the existing bucket size defined in the dataSource (no additional aggregation): 
+<pre><code>
+    "granularity": "all",
+</code></pre>
+The dimensions field is an array of zero or more fields as defined in the dataSource spec file or defined in the input records.  These are used to constrain the grouping.  If empty, then one value per time bucket is requested in the groupBy:
+<pre><code>
+    "dimensions": [],
+</code></pre>
+A groupBy also requires aggregations which are applied to a fieldName and the output of aggregation is fields with name specified with "name":
+<pre><code>
+    "aggregations":[
+    { "type": "count", "name": "rows"},
+    { "type": "doubleSum", "fieldName": "events", "name": "e"},
+    { "type": "doubleSum", "fieldName": "outColumn", "name": "randomNumberSum"}
+    ],
+</code></pre>
+After the aggregations over the granularity, the postAggregations are applied.  In this example, an arithmetic type operation (division, as specified by "fn") is performed with the result "name" of "avg_random"; the "fieldName" specifies the inputs from the aggregation stage to this expression ; note that identifiers corresponding to "name" field inside the type "fieldAccess" are required but not used outside this expression, so they are prefixed with "dummy" for clarity:
+<pre><code>
+    "postAggregations":[
+    {  "type":"arithmetic",
+       "name":"avg_random",
+       "fn":"/",
+       "fields":[ {"type":"fieldAccess","name":"dummyRandomNumberSum","fieldName":"randomNumberSum"},
+                  {"type":"fieldAccess","name":"dummyRows","fieldName":"rows"} ]}
+    ],
+</code></pre>
+The range(s) of the query; data outside the specified intervals will not be used:
+<pre><code>
+    "intervals":["2012-10-01T00:00/2020-01-01T00"]
+}
+
+</code></pre>
+
