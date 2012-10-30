@@ -1,6 +1,10 @@
-h1. Configuration
+h1. Basic Service Configuration
 
-Configuration of the various nodes is done via System properties.  These can either be provided as @-D@ system properties on the java command line or they can be passed in via a file called @runtime.properties@ that exists on the classpath.  Note: as a future item, I'd like to consolidate all of the various configuration into a yaml/JSON based configuration file.
+This describes the basic server configuration that is loaded by all the server processes; the same file is loaded by all.  See also the json "specFile" descriptions in [[Realtime]] and [[Batch-ingestion]].
+
+Configuration of the various nodes is done via Java properties.  These can either be provided as @-D@ system properties on the java command line or they can be passed in via a file called @runtime.properties@ that exists on the classpath.  Note: as a future item, I'd like to consolidate all of the various configuration into a yaml/JSON based configuration files.
+
+The periodic time intervals (like "PT1M") are "ISO8601 intervals":http://en.wikipedia.org/wiki/ISO_8601#Time_intervals
 
 An example set of properties is
 
