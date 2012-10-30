@@ -82,7 +82,7 @@ The following table summarizes query properties.
 |_. query types |_. property |_. description |_. required? |
 | groupBy, search, timeBoundary | dataSource | query is applied to this data source | yes |
 | groupBy, search, timeBoundary | intervals  | range of time series to include in query | yes |
-| groupBy, search, timeBoundary | context  | This is a key-value map that can allow the query to alter some of the behavior of a query.  It is primarily used for debugging, for example if you include "bySegment":true in the map, you will get results associated with the data segment they came from. | no |
+| groupBy, search, timeBoundary | context  | This is a key-value map that can allow the query to alter some of the behavior of a query.  It is primarily used for debugging, for example if you include @"bySegment":true@ in the map, you will get results associated with the data segment they came from. | no |
 | groupBy, search | filter  | Specifies the filter (the "WHERE" clause in SQL) for the query.  See [[Filters]]  | no |
 | groupBy, search | granularity  | the timestamp granularity to bucket results into (i.e. "hour").  See [[Granularities]] for more information. | no |
 | groupBy | dimensions  | constrains the groupings; if empty, then one value per time granularity bucket | yes |
