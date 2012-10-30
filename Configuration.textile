@@ -134,19 +134,19 @@ h3. S3 Access
 These properties are for connecting with S3 and using it to pull down segments.  In the future, we plan on being able to use other deep storage file systems as well, like HDFS.  The file system is actually only accessed by the [[Compute]], [[Realtime]] and [[Indexing service]] nodes.
 
 |_. Property |_. Description |_. Default |
-| @com.metamx.aws.accessKey@ | The access key to use to access S3. | none | 
-| @com.metamx.aws.secretKey@ | The secret key to use to access S3. | none | 
+| @com.metamx.aws.accessKey@ | The access key to use to access S3. | none |
+| @com.metamx.aws.secretKey@ | The secret key to use to access S3. | none |
 | @druid.pusher.s3.bucket@ | The bucket to store segments, this is used by Realtime and the Indexing service. | none |
-| @druid.pusher.s3.baseKey@ | The base key to use when storing segments, this is used by Realtime and the Indexing service |
+| @druid.pusher.s3.baseKey@ | The base key to use when storing segments, this is used by Realtime and the Indexing service | none |
 
 h3. JDBC connection
 
 These properties specify the jdbc connection and other configuration around the "segments table" database.  The only processes that connect to the DB with these properties are the [[Master]] and [[Indexing service]].  This is tested on MySQL.
 
 |_. Property |_. Description |_. Default |
-| @druid.database.connectURI@ | The jdbc connection uri | none | 
-| @druid.database.user@ | The username to connect with | none | 
-| @druid.database.password@ | The password to connect with | none | 
+| @druid.database.connectURI@ | The jdbc connection uri | none |
+| @druid.database.user@ | The username to connect with | none |
+| @druid.database.password@ | The password to connect with | none |
 | @druid.database.poll.duration@ | The duration between polls the Master does for updates to the set of active segments.  Generally defines the amount of lag time it can take for the master to notice new segments | PT1M |
 | @druid.database.segmentTable@ | The table to use to look for segments.  | none |
 
