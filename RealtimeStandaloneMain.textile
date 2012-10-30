@@ -1,6 +1,6 @@
 h1. Examples
 
-There are two easy to run examples of the realtime service that provide a quick demo of Druid based on @RealtimeStandaloneMain@ which is designed to run without Zookeeper, @MySQL@, the master node, broker node, and compute nodes. 
+There are two easy to run examples of the realtime service that provide a quick demo of Druid based on @RealtimeStandaloneMain@ which is designed to run without Zookeeper, MySQL, the master node, broker node, and compute nodes. 
 
 h2. Getting Started
 
