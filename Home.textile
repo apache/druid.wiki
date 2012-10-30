@@ -45,7 +45,7 @@ The best place to get started, and for demonstration purposes, is the demo of a 
 
 The most basic cluster setup of Druid requires the [[Compute]], [[Broker]] and [[Master]] servers listed above, a MySQL metadata server, and a "ZooKeeper":http://zookeeper.apache.org cluster.  A [[Realtime]] server can be added to enable real time queries.  See [[Cluster Setup]] for more details.
 
-For basic server configuration see the [[configuration|Configuration]] page.
+For basic server configuration see the [[configuration|Configuration]] page and for a discussion of how to query a server, see the [[Querying]] page.
 
 h2. Data Ingestion
 
