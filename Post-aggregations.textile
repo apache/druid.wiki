@@ -1,5 +1,4 @@
 PostAggregations are specifications of processing that should happen on aggregated values as they come out of Druid. The available grammar is:
-
 <pre><code>
 "postAggregations": [<post_aggregator>, ...],
 
