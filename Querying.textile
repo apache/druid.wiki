@@ -1,6 +1,6 @@
 h1. Querying
 
-Queries are made using an HTTP REST style request to a [[Broker]], [[Compute]], or [[Realtime]] node.  The query is expressed in JSON and all node types expose the same REST query interface.
+Queries are made using an HTTP REST style request to a [[Broker]], [[Compute]], or [[Realtime]] node.  The query is expressed in JSON and each of these node types expose the same REST query interface.
 
 We start by describing example queries with additional comments that mention possible variations.
 
