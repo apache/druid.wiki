@@ -33,19 +33,19 @@ A druid cluster is composed of various node types or services:
 # [[Compute]]
 The base node, processes queries at the segment level, supports replication
 # [[Broker]]
-The query broker, understands the data topology and routes requests to the correct compute nodes
+The query broker, understands the data topology and routes queries to the correct compute nodes
 # [[Master]]
 The coordinator node, makes sure that all segments are being served, replicated and balanced.  General custodian for the cluster
 # [[Realtime]]
 The realtime node is the data pathway for rapid indexing and querying of new data in realtime
 
-h2. Configuration and Setup
+h2. Getting Started, Configuration, and Setup
 
-The most basic setup of Druid requires the Compute, Broker and Master servers listed above, a MySQL metadata server and a "ZooKeeper":http://zookeeper.apache.org cluster.  See [[Cluster Setup]] for more details.
+The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See [[RealtimeStandaloneMain]] page for how to get started with this key part.  
 
-The best place to start, and for demonstration purposes, a demo of a Realtime node running standalone is available.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See [[RealtimeStandaloneMain]] page for how to get started with this key part.  
+The most basic cluster setup of Druid requires the [[Compute]], [[Broker]] and [[Master]] servers listed above, a MySQL metadata server, and a "ZooKeeper":http://zookeeper.apache.org cluster.  A [[Realtime]] server can be added to enable real time queries.  See [[Cluster Setup]] for more details.
 
-For Configuration see the [[configuration|Configuration]] page.
+For basic server configuration see the [[configuration|Configuration]] page.
 
 h2. Data Ingestion
 
