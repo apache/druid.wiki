@@ -42,7 +42,7 @@ The dataSource JSON field shown next identifies where to apply the query.  In th
 <pre><code>
     "dataSource": "randSeq",
 </code></pre>
-The granularity JSON field specifies the bucket size for values; it could be a built-in time interval like "second", "minute", "fifteen_minute", "thirty_minute", "hour" or "day"; it can also be an expression like @{"type": "period", "period":"PT6m"}@ for 6 minute buckets; in this example, it is set to the special value "all" which means the existing bucket size defined in the dataSource should be used (no additional aggregation): 
+The granularity JSON field specifies the bucket size for values; it could be a built-in time interval like "second", "minute", "fifteen_minute", "thirty_minute", "hour" or "day"; it can also be an expression like @{"type": "period", "period":"PT6m"}@ for 6 minute buckets; in this example, it is set to the special value "all" which means "bucket all data points between the specified intervals into a single value": 
 <pre><code>
     "granularity": "all",
 </code></pre>
