@@ -1,9 +1,0 @@
-h1. Concepts
-
-* *DataSource:* A table-like view of data.
-* *Granularity:* The time interval corresponding to aggregation by time.  
-** The _indexGranularity_ setting in a schema is used to aggregate input (ingest) records within an interval into a single output (internal) record.  
-** The _segmentGranularity_ is the interval specifying how internal records are stored together in a single file.
-* *Aggregators:* A mechanism for combining records during realtime incremental indexing, Hadoop batch indexing, and in queries.
-* *Shard:* A unit of partitioning data across machine. TODO:  clarify; by time or other dimensions?
-* *Segment:* A collection of (internal) records that are stored and processed together.
