@@ -10,9 +10,9 @@ h2. Configuration
 
 Realtime nodes take a mix of base server configuration and spec files that describe how to connect, process and expose the realtime feed.  See [[Configuration]] for information about general server configuration.
 
-h3. Realtime Specs
+h3. Realtime "specFile"
 
-The property @druid.realtime.specFile@ specifies the location of a file with realtime specs in it.  This file should be a JSON Array of JSON objects like the following:
+The property @druid.realtime.specFile@ has the path of a file (absolute or relative path and file name) with realtime specifications in it.  This "specFile" should be a JSON Array of JSON objects like the following:
 
 <pre>
 <code>
