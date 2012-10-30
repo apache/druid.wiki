@@ -50,7 +50,7 @@ The dimensions JSON field value is an array of zero or more fields as defined in
 <pre><code>
     "dimensions": [],
 </code></pre>
-A groupBy also requires JSON field "aggregations" which are applied to a fieldName and the output of aggregation is fields with name specified with "name":
+A groupBy also requires JSON field "aggregations" which are applied to the column specified by fieldName and the output of the aggregation will be named according to the value in the "name" field:
 <pre><code>
     "aggregations":[
     { "type": "count", "name": "rows"},
