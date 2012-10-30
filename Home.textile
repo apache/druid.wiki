@@ -15,8 +15,8 @@ h2. Contributing and learning more
 
 If you would like to contribute to Druid or have any questions about usage or code, you can write to the mailing list(Google Group):
 
-druid-development@googlegroups.com
-https://groups.google.com/d/forum/druid-development
+"druid-development@googlegroups.com":mailto:druid-development@googlegroups.com
+"https://groups.google.com/d/forum/druid-development":https://groups.google.com/d/forum/druid-development
 
 If you are interested in contributing to the code, we accept pull requests.  Note, that we have only just completed decoupling our Metamarkets-specific code from the code base and we took some short-cuts in interface design to make it happen.  So, there are a number of interfaces that exist right now which are likely to be in flux.  If you are embedding Druid in your system, it will be safest for the time being to only extend/implement interfaces that this wiki describes, as those are intended as stable (unless otherwise mentioned).
 
