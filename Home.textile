@@ -22,7 +22,7 @@ If you are interested in contributing to the code, we accept pull requests.  Not
 
 For issue tracking, we are using the github issue tracker.  Please fill out an issue from the Issues tab on the github screen.
 
-Be sure to look at the [[Concepts]] page.
+Be sure to look at the [[Concepts and Terminology]] page.
 
 h2. Composition of a Druid Cluster
 
