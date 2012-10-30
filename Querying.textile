@@ -75,3 +75,20 @@ The time range(s) of the query; data outside the specified intervals will not be
 
 </code></pre>
 
+h2. Query Operators
+
+The following table summarizes query properties.  
+
+|_. query types |_. property |_. description |_. required? |
+| groupBy, search, timeBoundary | dataSource | query is applied to this data source | yes |
+| groupBy, search, timeBoundary | intervals  | range of time series to include in query | yes |
+| groupBy, search, timeBoundary | context  | ? | no |
+| groupBy, search | filter  | ?  | no |
+| groupBy, search | granularity  | the bucket size for result values, default is granularity of data source | no |
+| groupBy | dimensions  | constrains the groupings; if empty, then one value per time granularity bucket | yes |
+| groupBy | aggregations  | aggregations that combine values in a bucket  | yes |
+| groupBy | postAggregations  | aggregations of aggregations | yes |
+| groupBy, search | context  |   | no |
+| search |  limit | maximum number of results (default is 1000)  | no  |
+| search |  searchDimensions |   | no |
+| search |  query |   | yes |
