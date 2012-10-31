@@ -28,7 +28,7 @@ druid.database.segmentTable=prod_segments
 
 druid.emitter.period=PT60S
 
-druid.master.host
+druid.master.host=masterHostOrIPHere
 druid.master.period=PT60S
 druid.master.removedSegmentLifetime=1
 druid.master.startDelay=PT600S
