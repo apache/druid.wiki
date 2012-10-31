@@ -36,7 +36,7 @@ The simplest way to build and run from the repository is to run @mvn package@ fr
 
 <pre>
 <code>
-java -cp compute/runtime.properties:druid-realtime-version-selfcontained.jar com.metamx.druid.http.ServerMain
+java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/runtime.properties:druid-realtime-version-selfcontained.jar com.metamx.druid.http.ServerMain
 </code>
 </pre>
 
