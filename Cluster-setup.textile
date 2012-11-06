@@ -28,9 +28,9 @@ The Broker is not required when there is only one Compute (the Compute daemon ca
 
 This setup is only reasonable to prove that a configuration works.  It would not be worthwhile to use this layout for performance measurement, of course, and the active data set size is minimal. 
 
-h2. Comfortable Physical Layout, for Pilot Project on AWS-EC2 "small" machines
+h2. Comfortable Physical Layout, for Pilot Project on AWS-EC2 "small" or larger machines
 
-A minimal physical layout not constrained by cores that demonstrates parallel querying and realtime, using AWS-EC2 "small"/m1.small (one core,  with 1.7GB of RAM), no realtime, is:
+A minimal physical layout not constrained by cores that demonstrates parallel querying and realtime, using AWS-EC2 "small"/m1.small (one core,  with 1.7GB of RAM) or larger, no realtime, is:
 
 # node1: [[Master]] (m1.small)
 # node2: metadata service (m1.small)
@@ -42,6 +42,8 @@ A minimal physical layout not constrained by cores that demonstrates parallel qu
 # transient nodes: indexer
 
 This layout naturally lends itself to adding more RAM and core to Compute nodes, and to adding many more Compute nodes.  Depending on the actual load, the Master, metadata server, and zookeeper might need to use larger machines.
+
+_The machine size "flavors" are using AWS/EC2 terminology for descriptive purposes only and is not meant to imply that AWS/EC2 is required or recommended. Another cloud provider or your own hardware can also work._
 
 h2. High Availability Physical Layout
 
@@ -60,6 +62,8 @@ An HA layout allows full rolling restarts and heavy volume:
 # node11: [[Compute]]  (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
 # node12: [[Realtime]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
 # transient nodes: indexer
+
+_The machine size "flavors" are using AWS/EC2 terminology for descriptive purposes only and is not meant to imply that AWS/EC2 is required or recommended. Another cloud provider or your own hardware can also work._
 
 h2. Setup
 
