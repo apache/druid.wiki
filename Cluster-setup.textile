@@ -1,12 +1,40 @@
 h1. Cluster composition
 
-The minimum requirement for a Druid cluster is:
+h2. Logical Composition
 
-# [[Compute]] nodes
-# [[Master]] node(s)
-# [[Broker]] node(s)
+The general logical composition of a Druid cluster is:
 
-If you are also interested in real-time data ingestion, you can add [[Realtime]] nodes to the mix.
+# [[Compute]] daemons (at least 2, but the more, the merrier; reads from block store)
+# [[Master]] daemons (at least one, two for high availability, 3 or more for capacity)
+# [[Broker]] daemons (at least one, two for high availability, 3 or more for capacity)
+# @Zookeeper@ daemons (at least one, 3 for high availability, 5 for jumbo)
+# @MySQL@ (or equiv.) for metadata service (at least one, 2 for a hot backup)
+# block store for holding data segments (such as S3)
+# optional [[Realtime]] (1 or more for real-time data ingestion, writes to block store)
+# optional, periodic or episodic indexer [[Batch-ingestion]] (writes to block store) 
+
+h2. Absolute Minimum Physical Layout
+
+The absolute minimum setup is one of the standalone examples for realtime ingestion and querying; see the special case [[RealtimeStandaloneMain]] that can run on one machine. 
+
+h2. Minimum Physical Layouts
+
+A minimal physical layout for one core machines, no realtime, and light duty is:
+
+# node1: [[Master]] + metadata service
+# node2: [[broker]] + zookeeper
+# node3: [[Compute]]
+# node4: [[Compute]]
+# transient nodes: indexer
+
+A minimal physical layout for 2 core machines, with realtime, and pilot project duty is:
+
+# node1: [[Master]] + metadata service
+# node2: [[broker]] + zookeeper
+# node3: [[Compute]]
+# node4: [[Compute]]
+# node5: [[Realtime]]
+# transient nodes: indexer
 
 h2. Setup
 
