@@ -15,25 +15,50 @@ The general logical composition of a Druid cluster is:
 
 h2. Absolute Minimum Physical Layout
 
-The absolute minimum setup is one of the standalone examples for realtime ingestion and querying; see the special case [[RealtimeStandaloneMain]] that can run on one machine. 
+As a special case, the absolute minimum setup is one of the standalone examples for realtime ingestion and querying; see [[RealtimeStandaloneMain]] that can easily run on one machine with one core and 1GB RAM. 
 
-h2. Minimum Physical Layouts
+h2. Minimum Physical Layout, for Experimental Testing with 4GB of RAM
 
-A minimal physical layout for one core machines, no realtime, and light duty is:
+A minimal physical layout for a 1 or 2 core machine with 4GB of RAM, no realtime, and single user, experimental use is:
 
-# node1: [[Master]] + metadata service
-# node2: [[broker]] + zookeeper
-# node3: [[Compute]]
-# node4: [[Compute]]
+# node1: [[Master]] + metadata service + zookeeper + [[Compute]]
 # transient nodes: indexer
 
-A minimal physical layout for 2 core machines, with realtime, and pilot project duty is:
+The Broker is not required when there is only one Compute (the Compute daemon can service queries directly).  Obviously, more cores, up to 4, will improve request latency performance.
 
-# node1: [[Master]] + metadata service
-# node2: [[broker]] + zookeeper
-# node3: [[Compute]]
-# node4: [[Compute]]
-# node5: [[Realtime]]
+This setup is only reasonable to prove that a configuration works.  It would not be worthwhile to use this layout for performance measurement, of course, and the active data set size is minimal. 
+
+h2. Comfortable Physical Layout, for Pilot Project on AWS-EC2 "small" machines
+
+A minimal physical layout not constrained by cores that demonstrates parallel querying and realtime, using AWS-EC2 "small"/m1.small (one core,  with 1.7GB of RAM), no realtime, is:
+
+# node1: [[Master]] (m1.small)
+# node2: metadata service (m1.small)
+# node3: zookeeper (m1.small)
+# node4: [[Broker]] (m1.small or m1.medium or m1.large)
+# node5: [[Compute]]  (m1.small or m1.medium or m1.large)
+# node6: [[Compute]]  (m1.small or m1.medium or m1.large)
+# node7: [[Realtime]] (m1.small or m1.medium or m1.large)
+# transient nodes: indexer
+
+This layout naturally lends itself to adding more RAM and core to Compute nodes, and to adding many more Compute nodes.  Depending on the actual load, the Master, metadata server, and zookeeper might need to use larger machines.
+
+h2. High Availability Physical Layout
+
+An HA layout allows full rolling restarts and heavy volume:
+
+# node1: [[Master]] (m1.small or m1.medium or m1.large)
+# node2: [[Master]] (m1.small or m1.medium or m1.large)
+# node3: metadata service (c1.medium or m1.large)
+# node4: metadata service (c1.medium or m1.large)
+# node5: zookeeper (c1.medium)
+# node6: zookeeper (c1.medium)
+# node7: zookeeper (c1.medium)
+# node8: [[Broker]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
+# node9: [[Broker]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
+# node10: [[Compute]]  (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
+# node11: [[Compute]]  (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
+# node12: [[Realtime]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
 # transient nodes: indexer
 
 h2. Setup
