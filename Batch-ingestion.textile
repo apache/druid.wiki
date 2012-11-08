@@ -1,12 +1,12 @@
 h1. Batch Data Ingestion
 
-There are two choices for batch data ingestion to your Druid cluster, you can use the [[Indexing service]] or you can use the @HadoopDruidIndexer@.  This page describes how to use the @HadoopDruidIndexer@.
+There are two choices for batch data ingestion to your Druid cluster, you can use the [[Indexing service]] or you can use the @HadoopDruidIndexerMain@.  This page describes how to use the @HadoopDruidIndexerMain@.
 
 h2. Which should I use?
 
 The [[Indexing service]] is a node that can run as part of your Druid cluster and can accomplish a number of different types of indexing tasks.  Even if all you care about is batch indexing, it provides for the encapsulation of things like the Database that is used for segment metadata and other things, so that your indexing tasks do not need to include such information.  Long-term, the indexing service is going to be the preferred method of ingesting data.
 
-The @HadoopDruidIndexer@ runs hadoop jobs in order to separate and index data segments.  It takes advantage of Hadoop as a job scheduling and distributed job execution platform.  It is a simple method if you already have Hadoop running and don't want to spend the time configuring and deploying the [[Indexing service]] just yet.
+The @HadoopDruidIndexerMain@ runs hadoop jobs in order to separate and index data segments.  It takes advantage of Hadoop as a job scheduling and distributed job execution platform.  It is a simple method if you already have Hadoop running and don't want to spend the time configuring and deploying the [[Indexing service]] just yet.
 
 h2. HadoopDruidIndexer
 
@@ -14,7 +14,7 @@ Located at @com.metamx.druid.indexer.HadoopDruidIndexer@ can be run like
 
 <pre>
 <code>
-java -cp hadoop_config_path:druid_indexer_selfcontained_jar_path com.metamx.druid.indexer.HadoopDruidIndexer <interval> <config_file>
+java -cp hadoop_config_path:druid_indexer_selfcontained_jar_path com.metamx.druid.indexer.HadoopDruidIndexer  <config_file>
 </code>
 </pre>
 
@@ -24,11 +24,18 @@ The interval is the "ISO8601 interval":http://en.wikipedia.org/wiki/ISO_8601#Tim
 <code>
 {
   "dataSource": "the_data_source",
-  "columns": ["ts", "column_1", "column_2", "column_3", "column_4", "column_5"],
   "timestampColumn": "ts",
+  "timestampFormat": "<iso, millis, posix, auto or any Joda time format>",
+  "dataSpec": {
+    "format": "<csv, tsv, or json>",
+    "columns": ["ts", "column_1", "column_2", "column_3", "column_4", "column_5"]
+  },
   "dimensions": ["column_1", "column_2", "column_3"],
-  "delimiter": "\t",
-  "segmentGranularity": "day",
+  "granularitySpec": {
+    "type":"uniform",
+    "intervals":["<ISO8601 interval:http://en.wikipedia.org/wiki/ISO_8601#Time_intervals>"],
+    "gran":"day"
+  },
   "pathSpec": { "type": "granularity",
                 "dataGranularity": "hour",
                 "inputPath": "s3n://billy-bucket/the/data/is/here",
@@ -59,11 +66,11 @@ h3. Hadoop indexer config
 
 |_. property |_. description |_. required? |
 | dataSource | name of the dataSource the data will belong to | yes |
-| columns | an array that names all of the columns in the input data | yes |
 | timestampColumn | the column that is to be used as the timestamp column | yes |
+| timestampFormat | the format of timestamps; auto = either iso or millis, Joda time formats:http://joda-time.sourceforge.net/apidocs/org/joda/time/format/DateTimeFormat.html | yes |
+| dataSpec | a specification of the data format and an array that names all of the columns in the input data | yes |
 | dimensions | the columns that are to be used as dimensions | yes |
-| delimiter | the delimiter between columns | yes |
-| segmentGranularity | the time granularity to chunk segments up into | yes |
+| granularitySpec | the time granularity and interval to chunk segments up into | yes |
 | pathSpec | a specification of where to pull the data in from | yes |
 | rollupSpec | a specification of the rollup to perform while processing the data | yes |
 | workingPath | the working path to use for intermediate results (results between Hadoop jobs) | yes |
@@ -72,6 +79,7 @@ h3. Hadoop indexer config
 | partitionDimension | dimension to partition on, absence of this property means that no partitioning will occur | no |
 | targetPartitionSize | target number of rows to include in a partition, should be a number that targets segments of 700MB~1GB segments | no |
 | updaterJobSpec | a specification of how to update the metadata for the druid cluster these segments belong to | yes |
+| registererers | a list of serde handler classnames | no |
 
 h3. Path specification
 
