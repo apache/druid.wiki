@@ -80,14 +80,14 @@ h2. Query Operators
 The following table summarizes query properties.  
 
 |_. query types |_. property |_. description |_. required? |
-| groupBy, search, timeBoundary | dataSource | query is applied to this data source | yes |
-| groupBy, search, timeBoundary | intervals  | range of time series to include in query | yes |
-| groupBy, search, timeBoundary | context  | This is a key-value map that can allow the query to alter some of the behavior of a query.  It is primarily used for debugging, for example if you include @"bySegment":true@ in the map, you will get results associated with the data segment they came from. | no |
-| groupBy, search | filter  | Specifies the filter (the "WHERE" clause in SQL) for the query.  See [[Filters]]  | no |
-| groupBy, search | granularity  | the timestamp granularity to bucket results into (i.e. "hour").  See [[Granularities]] for more information. | no |
-| groupBy | dimensions  | constrains the groupings; if empty, then one value per time granularity bucket | yes |
-| groupBy | aggregations  | aggregations that combine values in a bucket.  See [[Aggregations]].  | yes |
-| groupBy | postAggregations  | aggregations of aggregations.  See [[Post Aggregations]]. | yes |
+| timeseries, groupBy, search, timeBoundary | dataSource | query is applied to this data source | yes |
+| timeseries, groupBy, search, timeBoundary | intervals  | range of time series to include in query | yes |
+| timeseries, groupBy, search, timeBoundary | context  | This is a key-value map that can allow the query to alter some of the behavior of a query.  It is primarily used for debugging, for example if you include @"bySegment":true@ in the map, you will get results associated with the data segment they came from. | no |
+| timeseries, groupBy, search | filter  | Specifies the filter (the "WHERE" clause in SQL) for the query.  See [[Filters]]  | no |
+| timeseries, groupBy, search | granularity  | the timestamp granularity to bucket results into (i.e. "hour").  See [[Granularities]] for more information. | no |
+| timeseries, groupBy | dimensions  | constrains the groupings; if empty, then one value per time granularity bucket | yes |
+| timeseries, groupBy | aggregations  | aggregations that combine values in a bucket.  See [[Aggregations]].  | yes |
+| timeseries, groupBy | postAggregations  | aggregations of aggregations.  See [[Post Aggregations]]. | yes |
 | search |  limit | maximum number of results (default is 1000), a system-level maximum can also be set via @com.metamx.query.search.maxSearchLimit@  | no  |
 | search |  searchDimensions | Dimensions to apply the search query to.  If not specified, it will search through all dimensions. | no |
 | search |  query | The query portion of the search query.  This is essentially a predicate that specifies if something matches.  | yes |
