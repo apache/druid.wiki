@@ -76,10 +76,10 @@ There are 7 main parts to a timeseries query:
 |_. property |_. description |_. required? |
 | queryType | This String should always be "timeseries"; this is the first thing Druid looks at to figure out how to interpret the query | yes |
 | dataSource | A String defining the data source to query, very similar to a table in a relational database | yes |
-| granularity | A String defining the granularity of the query. This is the granularity that data is expected to be returned in. | yes |
-| filter | A JSON Object that describes a boolean expression to use as a filter. The example is equivalent to "WHERE sample_dimension1 = 'sample_value1' AND (sample_dimension2 = 'sample_value2' OR sample_dimension3 = 'sample_value3')" | no |
-| aggregations | A JSON Array of Objects representing different metric aggregations to perform on the data. | yes |
-| postAggregations | A JSON Array of Objects representing different metric aggregations to perform on the output of the initial aggregations. Used for computed fields. | no |
+| granularity | Defines the granularity of the query. See [[Granularities]] | yes |
+| filter | See [[Filters]] | no |
+| aggregations | See [[Aggregations]] | yes |
+| postAggregations | See [[Post Aggregations]] | no |
 | intervals | A JSON Object representing ISO-8601 Intervals. This defines the time ranges to run the query over. | yes |
 | context | An additional JSON Object which can be used to specify certain flags. | no |
 
