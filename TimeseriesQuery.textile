@@ -4,7 +4,7 @@ These types of queries take a timeseries query object and return an array of JSO
 
 An example timeseries query object is shown below:
 
-```javascript
+<pre><code>
 {
   "queryType": "timeseries",
   "dataSource": "sample_datasource",
@@ -69,7 +69,7 @@ An example timeseries query object is shown below:
     "2012-01-01T00:00:00.000/2012-01-03T00:00:00.000"
   ]
 }
-```
+</pre></code>
 
 There are 7 main parts to a timeseries query:
 
@@ -85,7 +85,7 @@ There are 7 main parts to a timeseries query:
 
 To pull it all together, the above query would return 2 data points, one for each day between 2012-01-01 and 2012-01-03, from the "sample_datasource" table. Each data point would be the (long) sum of sample_fieldName1, the (double) sum of sample_fieldName2 and the (double) the result of sample_fieldName1 divided by sample_fieldName2 for the filter set. The output looks like this:
 
-```javascript
+<pre><code>
 [
   {
     "timestamp": "2012-01-01T00:00:00.000Z",
@@ -104,4 +104,4 @@ To pull it all together, the above query would return 2 data points, one for eac
     }
   }
 ]
-```
+</pre></code>
