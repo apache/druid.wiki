@@ -91,3 +91,7 @@ The following table summarizes query properties.
 | search |  limit | maximum number of results (default is 1000), a system-level maximum can also be set via @com.metamx.query.search.maxSearchLimit@  | no  |
 | search |  searchDimensions | Dimensions to apply the search query to.  If not specified, it will search through all dimensions. | no |
 | search |  query | The query portion of the search query.  This is essentially a predicate that specifies if something matches.  | yes |
+
+h2. Additional Information about Query Types
+
+[[TimeseriesQuery]]
