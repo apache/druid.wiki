@@ -101,12 +101,19 @@ We are working on some init.d-style scripts to fire up the individual nodes and 
 
 That said, there is a lot of value in understanding what scripts are doing for you, so this is the basest description of how to run the processes.  
 
-The simplest way to build and run from the repository is to run @mvn package@ from the base directory and then take @realtime/target/druid-realtime-version-selfcontained.jar@ and push that around to your machines.  This jar can be run from a normal java command-line by just including it on the classpath and then giving it the main class that you want to run.  For example
+The simplest way to build and run from the repository is to run @mvn package@ from the base directory and then take @druid-services/target/druid-services-*-selfcontained.jar@ and push that around to your machines; the jar does not need to be expanded, and since it contains the main() methods for each kind of service, it is *not* invoked with java -jar.  It can be run from a normal java command-line by just including it on the classpath and then giving it the main class that you want to run.  For example one instance of the Compute node/service can be started like this:
 
 <pre>
 <code>
-java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/runtime.properties:druid-realtime-version-selfcontained.jar com.metamx.druid.http.ServerMain
+java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/runtime.properties:druid-services/target/druid-services-*-selfcontained.jar com.metamx.druid.http.ServerMain
 </code>
 </pre>
+The following table shows the possible services and fully qualified class for main().
+
+|_. service |_. main class |
+| [[ Realtime ]] |  com.metamx.druid.http.RealtimeMain |
+| [[ Master ]] |  com.metamx.druid.http.MasterMain |
+| [[ Broker ]] |  com.metamx.druid.http.ClientMain |
+| [[ Compute ]] |  com.metamx.druid.http.ServerMain |
 
 
