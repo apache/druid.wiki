@@ -28,9 +28,9 @@ The interval is the "ISO8601 interval":http://en.wikipedia.org/wiki/ISO_8601#Tim
   "timestampFormat": "<iso, millis, posix, auto or any Joda time format>",
   "dataSpec": {
     "format": "<csv, tsv, or json>",
-    "columns": ["ts", "column_1", "column_2", "column_3", "column_4", "column_5"]
+    "columns": ["ts", "column_1", "column_2", "column_3", "column_4", "column_5"],
+    "dimensions": ["column_1", "column_2", "column_3"]
   },
-  "dimensions": ["column_1", "column_2", "column_3"],
   "granularitySpec": {
     "type":"uniform",
     "intervals":["<ISO8601 interval:http://en.wikipedia.org/wiki/ISO_8601#Time_intervals>"],
