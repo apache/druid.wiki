@@ -43,6 +43,10 @@ The coordinator node, makes sure that all segments are being served, replicated 
 # [[Realtime]]
 The realtime node is the data pathway for rapid indexing and querying of new data in realtime
 
+The following diagram shows the data flow for queries without showing batch indexing:
+
+!https://raw.github.com/metamx/druid/master/doc/data_flow_simple.png(Simple Data Flow)!
+
 h2. Getting Started, Configuration, and Setup
 
 The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See [[RealtimeStandaloneMain]] page for how to get started with this key part.  
