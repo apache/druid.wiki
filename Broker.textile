@@ -4,7 +4,7 @@ The Broker is the node to route queries to if you want to run a distributed clus
 
 h2. Running
 
-Compute nodes can be run using the @com.metamx.druid.http.ClientMain@ class.
+Compute nodes can be run using the @com.metamx.druid.http.BrokerMain@ class.
 
 h2. Configuration
 
