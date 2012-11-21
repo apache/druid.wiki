@@ -4,7 +4,7 @@ Compute nodes are the work horses of a cluster.  They load up historical segment
 
 h2. Running
 
-Compute nodes can be run using the @com.metamx.druid.http.ServerMain@ class.
+Compute nodes can be run using the @com.metamx.druid.http.ComputeMain@ class.
 
 h2. Configuration
 
