@@ -113,7 +113,7 @@ The following table shows the possible services and fully qualified class for ma
 |_. service |_. main class |
 | [[ Realtime ]] |  com.metamx.druid.http.RealtimeMain |
 | [[ Master ]] |  com.metamx.druid.http.MasterMain |
-| [[ Broker ]] |  com.metamx.druid.http.ClientMain |
-| [[ Compute ]] |  com.metamx.druid.http.ServerMain |
+| [[ Broker ]] |  com.metamx.druid.http.BrokerMain |
+| [[ Compute ]] |  com.metamx.druid.http.ComputeMain |
 
 
