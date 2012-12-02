@@ -105,7 +105,7 @@ The simplest way to build and run from the repository is to run @mvn package@ fr
 
 <pre>
 <code>
-java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/runtime.properties:druid-services/target/druid-services-*-selfcontained.jar com.metamx.druid.http.ServerMain
+java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/runtime.properties:druid-services/target/druid-services-*-selfcontained.jar com.metamx.druid.http.ComputeMain
 </code>
 </pre>
 The following table shows the possible services and fully qualified class for main().
