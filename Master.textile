@@ -43,7 +43,7 @@ This also means that if you have a working cluster and all of your masters die, 
 
 h2. Running
 
-Compute nodes can be run using the @com.metamx.druid.http.MasterMain@ class.
+Master nodes can be run using the @com.metamx.druid.http.MasterMain@ class.
 
 h2. Configuration
 
