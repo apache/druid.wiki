@@ -31,7 +31,9 @@ h2. FAQ
 
 1. Do clients ever contact the master node?
 
-Compute nodes never directly contact the mater node. The Druid master may assign tasks to compute nodes via Zookeeper but never communicates directly to them.
+Compute nodes never directly contact the master node. The Druid master may assign tasks to compute nodes via Zookeeper but never communicates directly to them.
+
+Similarly, brokers also never contact the master.  Brokers base their understanding of the data topology on metadata exposed by the compute nodes via ZK and are completely unaware of the master.
 
 2. Does it matter if the master node starts up before or after other processes?
 
