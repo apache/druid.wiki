@@ -39,6 +39,8 @@ Similarly, brokers also never contact the master.  Brokers base their understand
 
 No. If the Druid master is not started up, no new segments will be loaded in the cluster and outdated segments will not be dropped. However, the master node can be started up at any time, and after a configurable delay, will start running master tasks.
 
+This also means that if you have a working cluster and all of your masters die, the cluster will continue to function, it just won't experience any changes to its data topology.
+
 h2. Running
 
 Compute nodes can be run using the @com.metamx.druid.http.MasterMain@ class.
