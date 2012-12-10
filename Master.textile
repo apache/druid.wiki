@@ -60,7 +60,6 @@ h3. GET
 
 h3. POST
 
-*Setting rules*
 /info/rules/{dataSourceName} - POST with a list of rules in JSON form to update rules.
 
 
