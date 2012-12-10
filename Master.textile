@@ -68,7 +68,7 @@ E.g. POSTing:
 </code>
 </pre>
 
-will move segment 'SEGMENT_NAME' from <FROM_IP> to <TO_IP>. Multiple move requests can be submitted with the same POST call. The request will return a response with a status code indicating success or failure. In the event of failure, the cause of failure will also be returned in the same response message.
+will move segment "SEGMENT_NAME" from "FROM_IP" to "TO_IP". Multiple move requests can be submitted with the same POST call. The request will return a response with a status code indicating success or failure. In the event of failure, the cause of failure will also be returned in the same response message.
 
 h2. The Master Console
 
