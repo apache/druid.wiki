@@ -10,7 +10,7 @@ h2. Rules
 
 Segments are loaded and dropped from the cluster based on a set of rules. Rules indicate how segments should be assigned to different compute node tiers and how many replicants of a segment should exist in each tier. Rules may also indicate when segments should be dropped entirely from the cluster. The master loads a set of rules from the database. Rules may be specific to a certain datasource and/or a default set of rules can be configured. Rules are read in order and hence the ordering of rules are important. The master will cycle through all available segments and match each segment with the first rule that applies.
 
-For more information on rules, see [[Rule_Configuration]].
+For more information on rules, see [[Rule Configuration]].
 
 h2. Cleaning Up Segments
 
@@ -54,23 +54,15 @@ h3. GET
 
 /info/datasources/{dataSourceName}/segments/{segmentId} - returns full segment metadata for a specific segment
 
+/info/rules - returns all rules for all data sources in the cluster including the default datasource.
+
+/info/rules/{dataSourceName} - returns all rules for a specified datasources
+
 h3. POST
 
-*Move Segments From One Node to Another*
-A POST request of a JSON array of objects to the Druid cluster master will move a segment from one compute node to another.
-E.g. POSTing:
+*Setting rules*
+/info/rules/{dataSourceName} - POST with a list of rules in JSON form to update rules.
 
-<pre>
-<code>
-[{
-  "from":"FROM_IP:8080",
-  "to":"TO_IP:8080",
-  "segmentName":"SEGMENT_NAME"
-}];
-</code>
-</pre>
-
-will move segment "SEGMENT_NAME" from "FROM_IP" to "TO_IP". Multiple move requests can be submitted with the same POST call. The request will return a response with a status code indicating success or failure. In the event of failure, the cause of failure will also be returned in the same response message.
 
 h2. The Master Console
 
