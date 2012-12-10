@@ -26,6 +26,8 @@ To ensure an even distribution of segments across compute nodes in the cluster, 
 
 h2. HTTP Endpoints
 
+The master node exposes several HTTP endpoints for interactions.
+
 h3. GET
 
 /info/master - returns the current true master of the cluster as a JSON object. E.g. A GET request to <IP>:8080/info/master will yield JSON of the form {"host":"IP"}
