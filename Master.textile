@@ -26,6 +26,46 @@ To ensure an even distribution of segments across compute nodes in the cluster, 
 
 h2. HTTP Endpoints
 
+h3. GET
+
+/info/master - returns the current true master of the cluster as a JSON object. E.g. A GET request to <IP>:8080/info/master will yield JSON of the form {"host":"IP"}
+
+/info/cluster - returns JSON data about every node and segment in the cluster. E.g. A GET request to <IP>:8080/info/cluster will yield JSON data organized by nodes. Information about each node and each segment on each node will be returned.
+
+/info/servers (optional param ?full) - returns all segments in the cluster if the full flag is not set, otherwise returns full metadata about all servers in the cluster
+
+/info/servers/{serverName} - returns full metadata about a specific server
+
+/info/servers/{serverName}/segments (optional param ?full) - returns a list of all segments for a server if the full flag is not set, otherwise returns all segment metadata
+
+/info/servers/{serverName}/segments/{segmentId} - returns full metadata for a specific segment
+
+/info/segments (optional param ?full)- returns all segments in the cluster as a list if the full flag is not set, otherwise returns all metadata about segments in the cluster
+
+/info/segments/{segmentId} - returns full metadata for a specific segment
+
+/info/datasources (optional param ?full) - returns a list of datasources in the cluster if the full flag is not set, otherwise returns all the metadata for every datasource in the cluster
+
+/info/datasources/{dataSourceName} - returns full metadata for a datasource
+
+/info/datasources/{dataSourceName}/segments (optional param ?full) - returns a list of all segments for a datasource if the full flag is not set, otherwise returns full segment metadata for a datasource
+
+/info/datasources/{dataSourceName}/segments/{segmentId} - returns full segment metadata for a specific segment
+
+h3. POST
+
+*Move Segments From One Node to Another*
+A POST request of a JSON array of objects to the Druid cluster master will move a segment from one compute node to another.
+E.g. POSTing:
+
+[{
+  "from":"FROM_IP:8080",
+  "to":"TO_IP:8080",
+  "segmentName":"drudge_2011-08-11T00:00:00.000Z_2011-08-12T00:00:00.000Z_2011-08-12T08:51:04.880Z_w_size"
+}];
+
+will move segment 'drudge_2011-08-11T00:00:00.000Z_2011-08-12T00:00:00.000Z_2011-08-12T08:51:04.880Z_w_size' from <FROM_IP> to <TO_IP>. Multiple move requests can be submitted with the same POST call. The request will return a response with a status code indicating success or failure. In the event of failure, the cause of failure will also be returned in the same response message.
+
 h2. The Master Console
 
 The Druid master exposes a web GUI for displaying cluster information and rule configuration. After the master starts, the console can be accessed at http://HOST:PORT/static/. There exists a full cluster view, as well as views for individual compute nodes, datasources and segments themselves. Segment information can be displayed in raw JSON form or as part of a sortable and filterable table.
