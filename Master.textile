@@ -58,11 +58,15 @@ h3. POST
 A POST request of a JSON array of objects to the Druid cluster master will move a segment from one compute node to another.
 E.g. POSTing:
 
+<pre>
+<code>
 [{
   "from":"FROM_IP:8080",
   "to":"TO_IP:8080",
   "segmentName":"SEGMENT_NAME"
 }];
+</code>
+</pre>
 
 will move segment 'SEGMENT_NAME' from <FROM_IP> to <TO_IP>. Multiple move requests can be submitted with the same POST call. The request will return a response with a status code indicating success or failure. In the event of failure, the cause of failure will also be returned in the same response message.
 
