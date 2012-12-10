@@ -56,7 +56,7 @@ h3. GET
 
 /info/rules - returns all rules for all data sources in the cluster including the default datasource.
 
-/info/rules/{dataSourceName} - returns all rules for a specified datasources
+/info/rules/{dataSourceName} - returns all rules for a specified datasource
 
 h3. POST
 
