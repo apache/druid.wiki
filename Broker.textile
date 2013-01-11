@@ -8,6 +8,8 @@ Most druid queries contain an interval object that indicates a span of time for 
 
 To determine which nodes to forward queries to, the Broker node first builds a view of the world from information in Zookeeper. Zookeeper maintains information about [[Compute]] and [[Realtime]] nodes and the segments they are serving. For every datasource in Zookeeper, the Broker node builds a timeline of segments and the nodes that serve them. When queries are received for a specific datasource and interval, the Broker node performs a lookup into the timeline associated with the query datasource for the query interval and retrieves the nodes that contain data for the query. The Broker node then forwards down the query to the selected nodes.
 
+h2. Caching
+
 h2. Running
 
 Compute nodes can be run using the @com.metamx.druid.http.BrokerMain@ class.
