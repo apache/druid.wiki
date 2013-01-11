@@ -12,6 +12,10 @@ h2. Serving Segments From Cache
 
 When a compute node notices a new segment entry in its load queue path, the compute node first checks a configurable cache directory on its local disk to see if the segment had been previously downloaded. If a local cache entry already exists, the compute node directly reads the segment binary files from disk and prepares to serve the segment. The segment cache is also leveraged when a compute node is first run. When a compute node is first started, it will search through its cache directory and immediately load and serve all segments that are found. This feature allows compute nodes to be queried as soon they come online.
 
+h2. Querying Segments
+
+For more information on querying segments, please see [[Querying]].
+
 h2. Running
 
 Compute nodes can be run using the @com.metamx.druid.http.ComputeMain@ class.
