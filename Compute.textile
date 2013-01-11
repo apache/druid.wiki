@@ -14,7 +14,7 @@ When a compute node notices a new segment entry in its load queue path, the comp
 
 h2. Querying Segments
 
-For more information on querying segments, please see [[Querying]].
+Please see [[Querying]].
 
 h2. Running
 
