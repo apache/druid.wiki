@@ -27,7 +27,7 @@ The node types that currently exist are:
 
 This separation allows each node to only care about what it is best at.  By separating Compute and Realtime, we separate the memory concerns of listening on a real-time stream of data and processing it for entry into the system.  By separating the Master and Broker, we separate the needs for querying from the needs for maintaining "good" data distribution across the cluster.
 
-All nodes can be run in some highly available fashion.  Either as symetric peers in a share-nothing cluster or as hot-swap failover nodes.
+All nodes can be run in some highly available fashion.  Either as symmetric peers in a share-nothing cluster or as hot-swap failover nodes.
 
 Aside from these nodes, there are 3 external dependencies to the system:
 
