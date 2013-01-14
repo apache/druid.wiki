@@ -2,18 +2,18 @@ The v9 segment format is as follows
 
 h2. Actual Files
 
-* `version.bin`: 4 bytes, integer version number.  0x0, 0x0, 0x0, 0x9
-* `meta.smoosh`: a file with metadata (filenames and offsets) about the contents of the other `smoosh` files
-* `XXXXX.smoosh`: some number of these files, which are concatenated binary data
+* @version.bin@: 4 bytes, integer version number.  0x0, 0x0, 0x0, 0x9
+* @meta.smoosh@: a file with metadata (filenames and offsets) about the contents of the other @smoosh@ files
+* @XXXXX.smoosh@: some number of these files, which are concatenated binary data
 
-The `smoosh` files represent multiple files "smooshed" together in order to minimize the number of file descriptors that must be open to house the data.  They are files of up to 2GB in size (to match the limit of a memory mapped ByteBuffer in Java).  The `smoosh` files house individual files for each of the columns in the data as well as an `index.drd` file with extra metadata about the segment.
+The @smoosh@ files represent multiple files "smooshed" together in order to minimize the number of file descriptors that must be open to house the data.  They are files of up to 2GB in size (to match the limit of a memory mapped ByteBuffer in Java).  The @smoosh@ files house individual files for each of the columns in the data as well as an @index.drd@ file with extra metadata about the segment.
 
-There is also a special column called `__time` that refers to the time column of the segment.  This will hopefully become less and less special as the code evolves, but for now it's as special as my Mommy always told me I am.
+There is also a special column called @__time@ that refers to the time column of the segment.  This will hopefully become less and less special as the code evolves, but for now it's as special as my Mommy always told me I am.
 
 
-h3. `index.drd`
+h3. @index.drd@
 
-The `index.drd` file houses 3 pieces of data in order
+The @index.drd@ file houses 3 pieces of data in order
 
 # The names of all of the columns of the data
 # The names of the "dimensions" of the data (these are the dictionary-encoded, string columns.  This is here to support some legacy APIs and will be superfluous in the future)
