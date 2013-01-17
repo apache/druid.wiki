@@ -1,3 +1,4 @@
+
 h1. Basic Service Configuration
 
 This describes the basic server configuration that is loaded by all the server processes; the same file is loaded by all.  See also the json "specFile" descriptions in [[Realtime]] and [[Batch-ingestion]].
