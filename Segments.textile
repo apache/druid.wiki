@@ -1,5 +1,42 @@
 h1. Segments
 
-Segments are the fundamental structure to store data in Druid.
+Segments are the fundamental structure to store data in Druid. [[Compute]] and [[Realtime]] nodes load and serve segments for querying. Segments are always first sharded by a time partition and may be further sharded based on dimension cardinality and row count.
+
+The latest Druid segment version is v9.
 
 h2. Segment Components
+
+h3. @version.bin@
+
+4 bytes representing the current segment version as an integer. E.g., for v9 segments, the version is 0x0, 0x0, 0x0, 0x9
+
+h3. @meta.smoosh@
+
+A file with metadata (filenames and offsets) about the contents of the other @smoosh@ files
+
+h3. @XXXXX.smoosh@
+
+There are some number of these files, which are concatenated binary data
+
+The @smoosh@ files represent multiple files "smooshed" together in order to minimize the number of file descriptors that must be open to house the data.  They are files of up to 2GB in size (to match the limit of a memory mapped ByteBuffer in Java).  The @smoosh@ files house individual files for each of the columns in the data as well as an @index.drd@ file with extra metadata about the segment.
+
+There is also a special column called @__time@ that refers to the time column of the segment.  This will hopefully become less and less special as the code evolves, but for now it's as special as my Mommy always told me I am.
+
+h3. @index.drd@
+
+The @index.drd@ file houses 3 pieces of data in order
+
+# The names of all of the columns of the data
+# The names of the "dimensions" of the data (these are the dictionary-encoded, string columns.  This is here to support some legacy APIs and will be superfluous in the future)
+# The data interval represented by this segment stored as the start and end timestamps as longs
+
+h2. Format of a column
+
+Each column is stored as two parts:
+
+# A Jackson-serialized ColumnDescriptor
+# The rest of the binary for the column
+
+A ColumnDescriptor is essentially an object that allows us to use jackson's polymorphic deserialization to add new and interesting methods of serialization with minimal impact to the code.  It consists of some metadata about the column (what type is it, is it multi-valued, etc.) and then a list of serde logic that can deserialize the rest of the binary.
+
+h2. Partitioning Segments
