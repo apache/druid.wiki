@@ -30,7 +30,7 @@ Be sure to look at the [[Concepts and Terminology]] page.
 
 h2. Composition of a Druid Cluster
 
-The durable/persisted data kept by Druid is in a form termed "segments" which can be on local disk and/or in a key-value store like S3 or HDFS.
+The durable/persisted data kept by Druid is in a form termed [[Segments]] which can be on local disk and/or in a key-value store like S3 or HDFS.
 
 A druid cluster is composed of various node types or services:
 
