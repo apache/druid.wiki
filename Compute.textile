@@ -18,7 +18,9 @@ The segment cache is also leveraged when a compute node is first started. On sta
 
 h2. Querying Segments
 
-Please see [[Querying]].
+Please see [[Querying]] for more information on querying compute nodes.
+
+For every query that a compute node services, it will log the query and report metrics on the time taken to run the query.
 
 h2. Running
 
