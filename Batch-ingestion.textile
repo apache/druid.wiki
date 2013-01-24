@@ -49,7 +49,9 @@ The interval is the "ISO8601 interval":http://en.wikipedia.org/wiki/ISO_8601#Tim
   "workingPath": "/tmp/path/on/hdfs",
   "segmentOutputPath": "s3n://billy-bucket/the/segments/go/here",
   "leaveIntermediate": "false",
-  "targetPartitionSize": 5000000,
+  "partitionsSpec": {
+    "targetPartitionSize": 5000000
+  },
   "updaterJobSpec": {
     "type":"db",
     "connectURI":"jdbc:mysql://localhost:7980/test_db",
@@ -76,8 +78,7 @@ h3. Hadoop indexer config
 | workingPath | the working path to use for intermediate results (results between Hadoop jobs) | yes |
 | segmentOutputPath | the path to dump segments into | yes |
 | leaveIntermediate | leave behind files in the workingPath when job completes or fails (debugging tool) | no |
-| targetPartitionSize | target number of rows to include in a partition, should be a number that targets segments of 700MB~1GB. absence of this property means that no partitioning will occur | no |
-| partitionDimension | the dimension to partition on, if partitioning is enabled. leave blank to select a dimension automatically | no |
+| partitionsSpec | a specification of how to partition each time bucket into segments, absence of this property means no partitioning will occur | no |
 | updaterJobSpec | a specification of how to update the metadata for the druid cluster these segments belong to | yes |
 | registererers | a list of serde handler classnames | no |
 
@@ -110,6 +111,17 @@ The indexing process has the ability to roll data up as it processes the incomin
 |_. property |_. description |_. required? |
 | aggs | specifies a list of aggregators to aggregate for each bucket (a bucket is defined by the tuple of the truncated timestamp and the dimensions).  Aggregators available here are the same as available when querying. | yes |
 | rollupGranularity | The granularity to use when truncating incoming timestamps for bucketization | yes |
+
+h3. Partitioning specification
+
+Segments are always partitioned based on timestamp (according to the granularitySpec) and may be further partitioned in some other way. For example, data for a day may be split by the dimension "last_name" into two segments: one with all values from A-M and one with all values from N-Z.
+
+To use this option, the indexer must be given a target partition size. It can then find a good set of partition ranges on its own.
+
+|_. property |_. description |_. required? |
+| targetPartitionSize | target number of rows to include in a partition, should be a number that targets segments of 700MB~1GB. | yes |
+| partitionDimension | the dimension to partition on, if partitioning is enabled. Leave blank to select a dimension automatically. | no |
+| assumeGrouped | assume input data has already been grouped on time and dimensions. This is faster, but can choose suboptimal partitions if the assumption is violated (default is false). | no |
 
 h3. Updater job spec
 
