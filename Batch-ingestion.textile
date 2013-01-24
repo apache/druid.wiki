@@ -10,11 +10,11 @@ The @HadoopDruidIndexerMain@ runs hadoop jobs in order to separate and index dat
 
 h2. HadoopDruidIndexer
 
-Located at @com.metamx.druid.indexer.HadoopDruidIndexer@ can be run like
+Located at @com.metamx.druid.indexer.HadoopDruidIndexerMain@ can be run like
 
 <pre>
 <code>
-java -cp hadoop_config_path:druid_indexer_selfcontained_jar_path com.metamx.druid.indexer.HadoopDruidIndexer  <config_file>
+java -cp hadoop_config_path:druid_indexer_selfcontained_jar_path com.metamx.druid.indexer.HadoopDruidIndexerMain  <config_file>
 </code>
 </pre>
 
