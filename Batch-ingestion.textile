@@ -120,7 +120,7 @@ To use this option, the indexer must be given a target partition size. It can th
 
 |_. property |_. description |_. required? |
 | targetPartitionSize | target number of rows to include in a partition, should be a number that targets segments of 700MB~1GB. | yes |
-| partitionDimension | the dimension to partition on, if partitioning is enabled. Leave blank to select a dimension automatically. | no |
+| partitionDimension | the dimension to partition on. Leave blank to select a dimension automatically. | no |
 | assumeGrouped | assume input data has already been grouped on time and dimensions. This is faster, but can choose suboptimal partitions if the assumption is violated (default is false). | no |
 
 h3. Updater job spec
