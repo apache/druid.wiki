@@ -76,8 +76,8 @@ h3. Hadoop indexer config
 | workingPath | the working path to use for intermediate results (results between Hadoop jobs) | yes |
 | segmentOutputPath | the path to dump segments into | yes |
 | leaveIntermediate | leave behind files in the workingPath when job completes or fails (debugging tool) | no |
-| partitionDimension | dimension to partition on, absence of this property means that no partitioning will occur | no |
-| targetPartitionSize | target number of rows to include in a partition, should be a number that targets segments of 700MB~1GB segments | no |
+| targetPartitionSize | target number of rows to include in a partition, should be a number that targets segments of 700MB~1GB. absence of this property means that no partitioning will occur | no |
+| partitionDimension | the dimension to partition on, if partitioning is enabled. leave blank to select a dimension automatically | no |
 | updaterJobSpec | a specification of how to update the metadata for the druid cluster these segments belong to | yes |
 | registererers | a list of serde handler classnames | no |
 
