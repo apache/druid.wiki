@@ -54,7 +54,7 @@ Interval load rules are of the form:
 <code>
 {
   "type" : "dropByInterval",
-  "interval" : "2012-01-01/2013-01-01",
+  "interval" : "2012-01-01/2013-01-01"
 }
 </code>
 </pre>
