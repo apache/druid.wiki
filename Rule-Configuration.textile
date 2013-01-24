@@ -77,7 +77,7 @@ Period drop rules are of the form:
 </code>
 </pre>
 
-type - this should always be "drp[ByPeriod"
+type - this should always be "dropByPeriod"
 period - A JSON Object representing ISO-8601 Periods
 
 The interval of a segment will be compared against the specified period. The rule matches if the period contains the interval.
