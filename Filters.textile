@@ -9,7 +9,7 @@ The grammar for a SELECTOR filter is as follows:
 <pre><code>
 "filter" : {
     "type": "selector",
-    "dimension": <dimension_string>
+    "dimension": <dimension_string>,
     "value" : <dimension_value_string>
 }
 </code></pre>
