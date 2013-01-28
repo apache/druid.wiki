@@ -13,6 +13,24 @@ Druid is especially useful if you are summarizing your data sets and then queryi
 
 We have more details about the general design of the system and why you might want to use it in our [[Design]] doc.
 
+
+h2. Getting Started, Configuration, and Setup
+
+The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See [[RealtimeStandaloneMain]] page for how to get started with this key part.  
+
+The most basic cluster setup of Druid requires the [[Compute]], [[Broker]] and [[Master]] servers listed above, a MySQL metadata server, and a "ZooKeeper":http://zookeeper.apache.org cluster.  A [[Realtime]] server can be added to enable real time queries.  See [[Cluster Setup]] for more details.
+
+For basic server configuration see the [[configuration|Configuration]] page and for a discussion of how to query a server, see the [[Querying]] page.
+
+h2. Data Ingestion
+
+Data ingestion can occur in either of two ways:
+
+# [[Realtime]]
+Rapid aggregation, indexing, and querying of recent data.  The indexed segments eventually become historical data.
+# [[Batch Ingestion]]
+Using Hadoop batch jobs to aggregate and index historical data.
+
 h2. Contributing and learning more
 
 If you would like to contribute to Druid or have any questions about usage or code, you can write to the mailing list(Google Group):
@@ -46,20 +64,3 @@ The realtime node is the data pathway for rapid indexing and querying of new dat
 The following diagram shows the data flow for queries without showing batch indexing:
 
 !https://raw.github.com/metamx/druid/master/doc/data_flow_simple.png(Simple Data Flow)!
-
-h2. Getting Started, Configuration, and Setup
-
-The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See [[RealtimeStandaloneMain]] page for how to get started with this key part.  
-
-The most basic cluster setup of Druid requires the [[Compute]], [[Broker]] and [[Master]] servers listed above, a MySQL metadata server, and a "ZooKeeper":http://zookeeper.apache.org cluster.  A [[Realtime]] server can be added to enable real time queries.  See [[Cluster Setup]] for more details.
-
-For basic server configuration see the [[configuration|Configuration]] page and for a discussion of how to query a server, see the [[Querying]] page.
-
-h2. Data Ingestion
-
-Data ingestion can occur in either of two ways:
-
-# [[Realtime]]
-Rapid aggregation, indexing, and querying of recent data.  The indexed segments eventually become historical data.
-# [[Batch Ingestion]]
-Using Hadoop batch jobs to aggregate and index historical data.
