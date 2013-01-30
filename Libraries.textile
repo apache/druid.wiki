@@ -2,4 +2,4 @@ Shhhhh.
 
 h1. Druid Client Libraries
 
-Ruby - [https://github.com/madvertise/ruby-druid]
+Ruby - "madvertise/ruby-druid":https://github.com/madvertise/ruby-druid
