@@ -1,9 +1,10 @@
-Aggregations are specifications of processing that should happen on the various metrics available in Druid. Available aggregations are detailed below.
+Aggregations are specifications of processing over metrics available in Druid.
+Available aggregations are:
 
-* *longSum* - This computes the sum of values as a 64-bit, signed integer. An example spec is <pre><code>{"type" : "longSum", "name" : "imps, "fieldName" : "impressions"}</code></pre>
-** *fieldName* is the name of the metric column to sum over and 
-** *name* is the output name for the summed value.
-* *doubleSum* - Same as "longSum" except the result is a 64-bit floating point.
-* *count* - Computes the row count that match the filters
-* *min* - Finds the minimum metric value
-* *max* - Finds the maximum metric value
+* *longSum*: computes the sum of values as a 64-bit, signed integer. An example spec is <pre><code>{"type" : "longSum", "name" : "imps, "fieldName" : "impressions"}</code></pre>
+** *fieldName: name of the metric column to sum over 
+** *name*: output name for the summed value.
+* *doubleSum*: computes the sum of values as 64-bit floating point. Works as *longSum*
+* *count*: computes the row count that match the filters
+* *min*: computes the minimum metric value
+* *max*: computes the maximum metric value
