@@ -22,6 +22,8 @@ The most basic cluster setup of Druid requires the [[Compute]], [[Broker]] and [
 
 For basic server configuration see the [[configuration|Configuration]] page and for a discussion of how to query a server, see the [[Querying]] page.
 
+[[Versioning and Releases]]
+
 h2. Data Ingestion
 
 Data ingestion can occur in either of two ways:
