@@ -3,3 +3,7 @@ Shhhhh.
 h1. Druid Client Libraries
 
 Ruby - "madvertise/ruby-druid":https://github.com/madvertise/ruby-druid
+
+h1. Druid Helper Libraries
+
+# "housejester/druid-test-harness":https://github.com/housejester/druid-test-harness a set of scripts to simplify standing up some servers and seeing how things work
