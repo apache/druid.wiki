@@ -24,6 +24,8 @@ For basic server configuration see the [[configuration|Configuration]] page and 
 
 [[Versioning and Releases]]
 
+[[Libraries]]
+
 h2. Data Ingestion
 
 Data ingestion can occur in either of two ways:
