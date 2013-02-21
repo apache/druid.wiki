@@ -7,8 +7,9 @@ post_aggregator: <arithmetic_aggregation>, <field_accessor>, <constant>
 
 arithmetic_aggregation: {
     "type":"arithmetic",
+    "name": <output_name>,
     "fn":<arithmetic_function>,
-    "field":[<post_aggregator>, <post_aggregator>, ...]
+    "fields":[<post_aggregator>, <post_aggregator>, ...]
 }
 field_accessor: {"type":"fieldAccess", "fieldName":<field_name>}
 constant: {"type":"constant", "value": <numerical_value>}
