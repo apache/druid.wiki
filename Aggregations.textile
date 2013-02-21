@@ -14,8 +14,8 @@ Available aggregations are:
   "type": "javascript",
   "name": "sum(log(x)/y)",
   "fieldNames": ["x", "y"],
-  "script": "function aggregate(current, a, b) { return current + (Math.log(a) * b) }
-             function combine(a,b)             { return a + b }
-             function reset()                  { return 10 }"
+  "script": "function aggregate(current, a, b) { return current + (Math.log(a) * b) };
+             function combine(a,b)             { return a + b };
+             function reset()                  { return 10 };"
 }
 </code></pre>
