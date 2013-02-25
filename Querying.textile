@@ -23,8 +23,8 @@ Here is the query in the examples/rand subproject (file is query.body), followed
     {  "type":"arithmetic",
        "name":"avg_random",
        "fn":"/",
-       "fields":[ {"type":"fieldAccess","name":"randomNumberSum","fieldName":"randomNumberSum"},
-                  {"type":"fieldAccess","name":"rows","fieldName":"rows"} ]}
+       "fields":[ {"type":"fieldAccess","fieldName":"randomNumberSum"},
+                  {"type":"fieldAccess","fieldName":"rows"} ]}
     ],
     "intervals":["2012-10-01T00:00/2020-01-01T00"]
 }
