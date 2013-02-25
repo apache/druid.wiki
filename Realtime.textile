@@ -4,7 +4,7 @@ Realtime nodes provide a realtime index.  Data indexed via these nodes is immedi
 
 h2. Running
 
-Realtime nodes can be run using the @com.metamx.druid.http.RealtimeMain@ class.
+Realtime nodes can be run using the @com.metamx.druid.realtime.RealtimeMain@ class.
 
 h2. Configuration
 
