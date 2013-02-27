@@ -46,18 +46,8 @@ druid.paths.indexCache=/tmp/druid/indexCache
 # Path on local FS for storage of segment metadata; dir. will be created if needed
 druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
 
-# Path to schema definition file
-# TODO: have these moved to spec file?
-# unknown # druid.realtime.dataSources=
-# unknown # druid.realtime.index.maxSize=500000
-# unknown # druid.realtime.persistPeriod=PT600S
-# unknown # druid.realtime.scheduledExec.threads=1
-# unknown # druid.realtime.uploadPeriod=PT3600S
-# unknown # druid.realtime.windowPeriod=PT600S
-
 druid.request.logging.dir=/tmp/druid/log
 
-#druid.server.maxSize=0
 druid.server.maxSize=300000000000
 # =realtime or =historical
 druid.server.type=
@@ -90,10 +80,8 @@ druid.http.numThreads=10
 # default is 5 min. (300000)
 #druid.http.maxIdleTimeMillis=300000
 
-# unknown # com.metamx.service=compute
 com.metamx.emitter.logging=true
-# unknown # com.metamx.emitter.logging.level=info
-# unknown # com.metamx.metrics.emitter.period=PT60S
+com.metamx.emitter.logging.level=debug
 
 # ZK quorum IPs; if empty, the use demo mode
 druid.zk.service.host=
