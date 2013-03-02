@@ -14,28 +14,28 @@ Here is the query in the examples/rand subproject (file is query.body), followed
     "dataSource": "randSeq",
     "granularity": "all",
     "dimensions": [],
-    "aggregations":[
-    { "type": "count", "name": "rows"},
-    { "type": "doubleSum", "fieldName": "events", "name": "e"},
-    { "type": "doubleSum", "fieldName": "outColumn", "name": "randomNumberSum"}
+    "aggregations": [
+        { "type": "count", "name": "rows" },
+        { "type": "doubleSum", "fieldName": "events", "name": "e" },
+        { "type": "doubleSum", "fieldName": "outColumn", "name": "randomNumberSum" }
     ],
-    "postAggregations":[
-    {  "type":"arithmetic",
-       "name":"avg_random",
-       "fn":"/",
-       "fields":[ {"type":"fieldAccess","fieldName":"randomNumberSum"},
-                  {"type":"fieldAccess","fieldName":"rows"} ]}
-    ],
-    "intervals":["2012-10-01T00:00/2020-01-01T00"]
+    "postAggregations": [{
+       "type": "arithmetic",
+       "name": "avg_random",
+       "fn": "/",
+       "fields": [
+            { "type": "fieldAccess", "fieldName": "randomNumberSum" },
+            { "type": "fieldAccess", "fieldName": "rows" }
+       ]
+    }],
+    "intervals": ["2012-10-01T00:00/2020-01-01T00"]
 }
-
 ```
 
 This query could be submitted via curl like so (assuming the query object is in a file "query.json").
 
 ```
 curl -X POST "http://host:port/druid/v2/?pretty" -H 'content-type: application/json' -d @query.json
-
 ```
 
 The "pretty" query parameter gets the results formatted a bit nicer.
@@ -61,27 +61,28 @@ The dimensions JSON field value is an array of zero or more fields as defined in
 ```
 A groupBy also requires the JSON field "aggregations" (See [[Aggregations]]), which are applied to the column specified by fieldName and the output of the aggregation will be named according to the value in the "name" field:
 ```javascript
-    "aggregations":[
-    { "type": "count", "name": "rows"},
-    { "type": "doubleSum", "fieldName": "events", "name": "e"},
-    { "type": "doubleSum", "fieldName": "outColumn", "name": "randomNumberSum"}
+    "aggregations": [
+        { "type": "count", "name": "rows" },
+        { "type": "doubleSum", "fieldName": "events", "name": "e" },
+        { "type": "doubleSum", "fieldName": "outColumn", "name": "randomNumberSum" }
     ],
 ```
 You can also specify postAggregations, which are applied after data has been aggregated for the current granularity and dimensions bucket.  See [[Post Aggregations]] for a detailed description.  In the rand example, an arithmetic type operation (division, as specified by "fn") is performed with the result "name" of "avg_random". The "fields" field specifies the inputs from the aggregation stage to this expression.  Note that identifiers corresponding to "name" JSON field inside the type "fieldAccess" are required but not used outside this expression, so they are prefixed with "dummy" for clarity:
 ```javascript
-    "postAggregations":[
-    {  "type":"arithmetic",
-       "name":"avg_random",
-       "fn":"/",
-       "fields":[ {"type":"fieldAccess","name":"dummyRandomNumberSum","fieldName":"randomNumberSum"},
-                  {"type":"fieldAccess","name":"dummyRows","fieldName":"rows"} ]}
-    ],
+    "postAggregations": [{
+       "type": "arithmetic",
+       "name": "avg_random",
+       "fn": "/",
+       "fields": [
+            { "type": "fieldAccess", "fieldName": "randomNumberSum" },
+            { "type": "fieldAccess", "fieldName": "rows" }
+       ]
+    }],
 ```
 The time range(s) of the query; data outside the specified intervals will not be used; this example specifies from October 1, 2012 until January 1, 2020: 
 ```javascript
-    "intervals":["2012-10-01T00:00/2020-01-01T00"]
+    "intervals": ["2012-10-01T00:00/2020-01-01T00"]
 }
-
 ```
 
 h2. Query Operators
