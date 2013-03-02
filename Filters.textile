@@ -7,21 +7,21 @@ The simplest filter is a selector filter. The selector filter will match a speci
 The grammar for a SELECTOR filter is as follows:
 
 <pre><code>
-"filter" : {
+"filter": {
     "type": "selector",
     "dimension": <dimension_string>,
-    "value" : <dimension_value_string>
+    "value": <dimension_value_string>
 }
 </code></pre>
 
-This is the equivalent of @WHERE <dimension_string> = '<dimension_value_string>'@
+This is the equivalent of @WHERE <dimension_string> = '<dimension_value_string>'@.
 
 h3. AND
 
 The grammar for an AND filter is as follows:
 
 <pre><code>
-"filter" : {
+"filter": {
     "type": "and",
     "fields": [<filter>, <filter>, ...]
 }
@@ -34,7 +34,7 @@ h3. OR
 The grammar for an OR filter is as follows:
 
 <pre><code>
-"filter" : {
+"filter": {
     "type": "or",
     "fields": [<filter>, <filter>, ...]
 }
@@ -47,7 +47,7 @@ h3. NOT
 The grammar for a NOT filter is as follows:
 
 <pre><code>
-"filter" : {
+"filter": {
     "type": "not",
     "field": <filter>
 }
