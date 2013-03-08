@@ -146,6 +146,8 @@ These properties specify the jdbc connection and other configuration around the 
 | @druid.database.password@ | The password to connect with | none |
 | @druid.database.poll.duration@ | The duration between polls the Master does for updates to the set of active segments.  Generally defines the amount of lag time it can take for the master to notice new segments | PT1M |
 | @druid.database.segmentTable@ | The table to use to look for segments.  | none |
+| @druid.database.ruleTable@ | The table to use to look for segment load/drop rules.  | none |
+| @druid.database.configTable@ | The table to use to look for configs.  | none |
 
 h3. Master properties
 
