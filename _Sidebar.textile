@@ -24,6 +24,10 @@ h2. Data Ingestion
 * [[Realtime]]
 * [[Batch|Batch Ingestion]]
 
+h2. Configuration
+* [[Configuration]]
+* [[Rule Configuration]]
+
 h2. Design
 * [[Design]]
 * [[Cluster Setup]]
@@ -40,6 +44,6 @@ h2. Development
 h2. Contributing
 
 * "Mailing List":https://groups.google.com/d/forum/druid-development
-* *IRC* @#druid-dev@ on @irc.freenode.net@
+* *IRC* @#druid-dev@ on irc.freenode.net
 
 * [[Libraries]]
