@@ -1,13 +1,30 @@
 h1. Contents
 
-[[Introduction|Home]]
+* [[Introduction|Home]]
 
 h2. Getting Started
 
+h2. Data Ingestion
+* [[Realtime]]
+* [[Batch|Batch Ingestion]]
+
+h2. Design
+* [[Design]]
+* [[Compute]]
+* [[Broker]]
+* [[Master]]
+* [[Realtime]]
+
+* [[Segments]]
+
+* [[Concepts and Terminology]]
+
 h2. Querying
 
-# [[Libraries]]
+* [[Querying]]
+* [[Libraries]]
 
 h2. Contributing
 
-# [[Versioning and Releases]]
+* [[Libraries]]
+* [[Versioning and Releases]]
