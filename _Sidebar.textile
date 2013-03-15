@@ -40,6 +40,7 @@ h2. Design
 
 h2. Development
 * [[Versioning and Releases]]
+* [[Segment Format|Segment format v9]]
 
 h2. Contributing
 
