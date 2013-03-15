@@ -28,7 +28,7 @@ h2. Configuration
 * [[Configuration]]
 * [[Rule Configuration]]
 
-h2. Design
+h2. Architecture
 * [[Design]]
 * [[Cluster Setup]]
 ** [[Compute]]
