@@ -18,7 +18,7 @@ We have more details about the general design of the system and why you might wa
 
 h2. Getting Started, Configuration, and Setup
 
-The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See [[RealtimeStandaloneMain]] page for how to get started with this key part.  
+The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See the [[Realtime Examples]] page for how to get started with this key part.  
 
 The most basic cluster setup of Druid requires the [[Compute]], [[Broker]] and [[Master]] servers listed above, a MySQL metadata server, and a "ZooKeeper":http://zookeeper.apache.org cluster.  A [[Realtime]] server can be added to enable real time queries.  See [[Cluster Setup]] for more details.
 
