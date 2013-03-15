@@ -1,11 +1,16 @@
-Shhhhh.
+h3. R
 
-h1. Druid Client Libraries
+* "RDruid":https://github.com/metamx/RDruid - Druid connector for R
 
-* R — "RDruid":https://github.com/metamx/RDruid
-* Ruby — "madvertise/ruby-druid":https://github.com/madvertise/ruby-druid
+h2. Community Libraries
 
-h1. Druid Helper Libraries
+Some great folks have written their own libraries to interact with Druid
+
+h4. Ruby
+* "madvertise/ruby-druid":https://github.com/madvertise/ruby-druid - A ruby client for Druid
+
+h4. Helper Libraries
 
 * "madvertise/druid-dumbo":https://github.com/madvertise/druid-dumbo scripts to help generate batch configs for the ingestion of data into Druid
+
 * "housejester/druid-test-harness":https://github.com/housejester/druid-test-harness a set of scripts to simplify standing up some servers and seeing how things work
