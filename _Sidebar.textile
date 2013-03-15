@@ -12,10 +12,11 @@ h2. Data Ingestion
 
 h2. Design
 * [[Design]]
-* [[Compute]]
-* [[Broker]]
-* [[Master]]
-* [[Realtime]]
+* [[Cluster Setup]]
+   * [[Compute]]
+   * [[Broker]]
+   * [[Master]]
+   * [[Realtime]]
 
 * [[Segments]]
 
