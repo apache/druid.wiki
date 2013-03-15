@@ -2,7 +2,8 @@ Shhhhh.
 
 h1. Druid Client Libraries
 
-Ruby - "madvertise/ruby-druid":https://github.com/madvertise/ruby-druid
+* R — "RDruid":https://github.com/metamx/RDruid
+* Ruby — "madvertise/ruby-druid":https://github.com/madvertise/ruby-druid
 
 h1. Druid Helper Libraries
 
