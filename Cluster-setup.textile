@@ -27,7 +27,7 @@ Local disk ("ephemeral" on AWS EC2) for caching is recommended over network moun
 
 h2. Absolute Minimum Physical Layout
 
-As a special case, the absolute minimum setup is one of the standalone examples for realtime ingestion and querying; see [[RealtimeStandaloneMain]] that can easily run on one machine with one core and 1GB RAM. 
+As a special case, the absolute minimum setup is one of the standalone examples for realtime ingestion and querying; see [[Realtime Examples]] that can easily run on one machine with one core and 1GB RAM. 
 
 h2. Minimum Physical Layout, for Experimental Testing with 4GB of RAM
 
@@ -115,5 +115,4 @@ The following table shows the possible services and fully qualified class for ma
 | [[ Master ]] |  com.metamx.druid.http.MasterMain |
 | [[ Broker ]] |  com.metamx.druid.http.BrokerMain |
 | [[ Compute ]] |  com.metamx.druid.http.ComputeMain |
-
 
