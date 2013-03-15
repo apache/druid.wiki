@@ -24,8 +24,10 @@ h2. Design
 ** [[Master]]
 ** [[Realtime]]
 ** [[Segments]]
-
 * [[Concepts and Terminology]]
+
+h2. Development
+* [[Versioning and Releases]]
 
 h2. Contributing
 
@@ -33,4 +35,3 @@ h2. Contributing
 * *IRC* @#druid-dev@ on @irc.freenode.net@
 
 * [[Libraries]]
-* [[Versioning and Releases]]
