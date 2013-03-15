@@ -1,8 +1,10 @@
 h1. Druid
 
-Druid is a distributed, column-oriented, real-time, interactive analytical datastore.  Buzzwords aside, it was originally created to resolve query latency issues seen with trying to use Hadoop to power an interactive service.  
+Druid is a distributed, column-oriented, real-time, interactive analytical datastore.
 
-Hadoop has shown the world that it's possible to house your data warehouse on commodity hardware for a fraction of the price of typical solutions.  As people adopt Hadoop for their data warehousing needs, they find two things.
+h2. Introduction
+
+Buzzwords aside, it was originally created to resolve query latency issues seen with trying to use Hadoop to power an interactive service. Hadoop has shown the world that it's possible to house your data warehouse on commodity hardware for a fraction of the price of typical solutions.  As people adopt Hadoop for their data warehousing needs, they find two things.
 
 # They can now query all of their data in a fairly flexible manner and answer any question they have
 # The queries take a long time
