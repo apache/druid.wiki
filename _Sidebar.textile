@@ -1,13 +1,13 @@
 h1. Contents
 
-[[Home]]
+[[Introduction|Home]]
 
 h2. Getting Started
 
-h2. Interacting
+h2. Querying
 
 # [[Libraries]]
 
 h2. Contributing
 
-# [[Versioning-and-releases]]
+# [[Versioning and Releases]]
