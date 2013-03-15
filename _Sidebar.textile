@@ -10,6 +10,14 @@ h2. Getting Started
 h2. Querying
 
 * [[Querying]]
+** [[Filters]]
+** [[Aggregations]]
+** [[Post Aggregations]]
+** [[Granularities]]
+* Query Types
+** [[TimeseriesQuery]]
+** [[GroupByQuery]]
+
 * [[Libraries]]
 
 h2. Data Ingestion
