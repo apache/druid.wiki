@@ -28,7 +28,7 @@ The regular expression filter is similar to the selector filter, but using regul
 }
 </code></pre>
 
-h3. Logical filters
+h3. Logical expressions
 
 h4. AND
 
