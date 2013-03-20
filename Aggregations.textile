@@ -12,7 +12,7 @@ Available aggregations are:
 <pre><code>
 {
   "type": "javascript",
-  "name": "sum(log(x)/y)",
+  "name": "sum(log(x)/y) + 10",
   "fieldNames": ["x", "y"],
   "script": "function aggregate(current, a, b)    { return current + (Math.log(a) * b); };
              function combine(partialA, partialB) { return partialA + partialB; };
