@@ -69,9 +69,9 @@ The grammar for a NOT filter is as follows:
 
 The filter specified at field can be any other filter defined on this page.
 
-h3. Javascript filter
+h3. JavaScript filter
 
-The Javascript filter matches a dimension against the specified Javascript function predicate. The filter matches values for which the function returns true.
+The JavaScript filter matches a dimension against the specified JavaScript function predicate. The filter matches values for which the function returns true.
 
 The function takes a single argument, the dimension value, and returns either true or false. 
 
