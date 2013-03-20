@@ -1,21 +1,83 @@
 Aggregations are specifications of processing over metrics available in Druid.
 Available aggregations are:
 
-* *longSum*: computes the sum of values as a 64-bit, signed integer. An example spec is <pre><code>{"type" : "longSum", "name" : "imps, "fieldName" : "impressions"}</code></pre>
-** *fieldName*: name of the metric column to sum over 
-** *name*: output name for the summed value.
-* *doubleSum*: computes the sum of values as 64-bit floating point. Works as *longSum*
-* *count*: computes the row count that match the filters
-* *min*: computes the minimum metric value
-* *max*: computes the maximum metric value
-* *javascript*: computes an arbitrary JavaScript function over a set of metrics. An example spec is
-<pre><code>
-{
+h3. Sum aggregators
+
+h4. @longSum@ aggregator
+
+computes the sum of values as a 64-bit, signed integer
+
+<pre><code>{
+    "type" : "longSum",
+    "name" : <output_name>,
+    "fieldName" : <metric_name>
+}</code></pre>
+
+@name@ – output name for the summed value
+@fieldName@ – name of the metric column to sum over
+
+h4. @doubleSum@ aggregator
+
+Computes the sum of values as 64-bit floating point value. Similar to @longSum@
+
+<pre><code>{
+    "type" : "doubleSum",
+    "name" : <output_name>,
+    "fieldName" : <metric_name>
+}</code></pre>
+
+h3. Count aggregator
+
+@count@ computes the row count that match the filters
+
+<pre><code>{
+    "type" : "count",
+    "name" : <output_name>,
+}</code></pre>
+
+h3. Min / Max aggregators
+
+h4. @min@ aggregator
+
+@min@ computes the minimum metric value
+
+<pre><code>{
+    "type" : "min",
+    "name" : <output_name>,
+    "fieldName" : <metric_name>
+}</code></pre>
+
+h4. @max@ aggregator
+
+@max@ computes the maximum metric value
+
+<pre><code>{
+    "type" : "max",
+    "name" : <output_name>,
+    "fieldName" : <metric_name>
+}</code></pre>
+
+h3. JavaScript aggregator
+
+Computes an arbitrary JavaScript function over a set of metrics.
+
+All JavaSript functions must return numerical values. 
+
+<pre><code>{
+  "type": "javascript",
+  "name": "<output_name>",
+  "fieldNames": [<metric_name_1>, <metric_name_2>, ... ],
+  "script": " function aggregate(current, metric1, metric2, ...) { <aggregates the current row> };
+              function combine(partialA, partialB) { <combines partial results> };
+              function reset() { <initial value> }; "
+}</code></pre>
+
+*Example*
+<pre><code>{
   "type": "javascript",
   "name": "sum(log(x)/y) + 10",
   "fieldNames": ["x", "y"],
   "script": "function aggregate(current, a, b)    { return current + (Math.log(a) * b); };
              function combine(partialA, partialB) { return partialA + partialB; };
              function reset()                     { return 10; };"
-}
-</code></pre>
+}</code></pre>
