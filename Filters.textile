@@ -1,4 +1,4 @@
-A filter is a JSON object indicating which rows of data should be included in the computation for a query.  It's essentially the equivalent of the WHERE clause in SQL. There are 5 types of filters.
+A filter is a JSON object indicating which rows of data should be included in the computation for a query.  It's essentially the equivalent of the WHERE clause in SQL. Druid supports the following types of filters.
 
 h3. Selector filter
 
@@ -28,7 +28,9 @@ The regular expression filter is similar to the selector filter, but using regul
 }
 </code></pre>
 
-h3. AND
+h3. Logical filters
+
+h4. AND
 
 The grammar for an AND filter is as follows:
 
@@ -41,7 +43,7 @@ The grammar for an AND filter is as follows:
 
 The filters in fields can be any other filter defined on this page.
 
-h3. OR
+h4. OR
 
 The grammar for an OR filter is as follows:
 
@@ -54,7 +56,7 @@ The grammar for an OR filter is as follows:
 
 The filters in fields can be any other filter defined on this page.
 
-h3. NOT
+h4. NOT
 
 The grammar for a NOT filter is as follows:
 
