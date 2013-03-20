@@ -84,13 +84,12 @@ The function takes a single argument, the dimension value, and returns either tr
 </code></pre>
 
 *Example*
-
 The following matches any dimension values for the dimension @name@ between @'bar'@ and @'foo'@
 
 <pre><code>
 {
     "type" : "javascript",
     "dimension" : "name",
-    "function" : "function(x) {return(x >= 'bar' && x <= 'foo') }
+    "function" : "function(x) { return(x >= 'bar' && x <= 'foo') }
 }
 </code></pre>
