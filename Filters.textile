@@ -6,8 +6,7 @@ The simplest filter is a selector filter. The selector filter will match a speci
 
 The grammar for a SELECTOR filter is as follows:
 
-<pre><code>
-"filter": {
+<pre><code>"filter": {
     "type": "selector",
     "dimension": <dimension_string>,
     "value": <dimension_value_string>
@@ -20,8 +19,7 @@ h3. Regular expression filter
 
 The regular expression filter is similar to the selector filter, but using regular expressions. It matches the specified dimension with the given pattern. The pattern can be any standard "Java regular expression":http://docs.oracle.com/javase/6/docs/api/java/util/regex/Pattern.html.
 
-<pre><code>
-"filter": {
+<pre><code>"filter": {
     "type": "regex",
     "dimension": <dimension_string>,
     "pattern": <pattern_string>
@@ -34,8 +32,7 @@ h4. AND
 
 The grammar for an AND filter is as follows:
 
-<pre><code>
-"filter": {
+<pre><code>"filter": {
     "type": "regex",
     "fields": [<filter>, <filter>, ...]
 }
@@ -47,8 +44,7 @@ h4. OR
 
 The grammar for an OR filter is as follows:
 
-<pre><code>
-"filter": {
+<pre><code>"filter": {
     "type": "or",
     "fields": [<filter>, <filter>, ...]
 }
@@ -60,8 +56,7 @@ h4. NOT
 
 The grammar for a NOT filter is as follows:
 
-<pre><code>
-"filter": {
+<pre><code>"filter": {
     "type": "not",
     "field": <filter>
 }
@@ -75,8 +70,7 @@ The JavaScript filter matches a dimension against the specified JavaScript funct
 
 The function takes a single argument, the dimension value, and returns either true or false. 
 
-<pre><code>
-{
+<pre><code>{
     "type" : "javascript",
     "dimension" : <dimension_string>,
     "function" : "function(value) { <...> }"
@@ -86,8 +80,7 @@ The function takes a single argument, the dimension value, and returns either tr
 *Example*
 The following matches any dimension values for the dimension @name@ between @'bar'@ and @'foo'@
 
-<pre><code>
-{
+<pre><code>{
     "type" : "javascript",
     "dimension" : "name",
     "function" : "function(x) { return(x >= 'bar' && x <= 'foo') }
