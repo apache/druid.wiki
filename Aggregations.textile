@@ -67,7 +67,9 @@ All JavaSript functions must return numerical values.
   "type": "javascript",
   "name": "<output_name>",
   "fieldNames": [<metric_name_1>, <metric_name_2>, ... ],
-  "script": " function aggregate(current, metric1, metric2, ...) { <aggregates the current row> };
+  "script": " function aggregate(current, metric1, metric2, ...) {
+                  <aggregates the current row>
+              };
               function combine(partialA, partialB) { <combines partial results> };
               function reset() { <initial value> }; "
 }</code></pre>
