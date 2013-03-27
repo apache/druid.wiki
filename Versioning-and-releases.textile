@@ -1,4 +1,4 @@
-This page discusses how we do Versioning and provides information on our stable releases.
+This page discusses how we do versioning and provides information on our stable releases.
 
 h1. Stable Release
 
