@@ -2,7 +2,7 @@ This page discusses how we do Versioning and provides information on our stable 
 
 h1. Stable Release
 
-The current stable tagged at version 0.3.2 ("https://github.com/metamx/druid/tree/druid-0.3.2":https://github.com/metamx/druid/tree/druid-0.3.2)
+The current stable tagged at version 0.3.27 ("https://github.com/metamx/druid/tree/druid-0.3.2":https://github.com/metamx/druid/tree/druid-0.3.27)
 
 h1. Versioning Strategy
 
