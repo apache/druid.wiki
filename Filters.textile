@@ -33,7 +33,7 @@ h4. AND
 The grammar for an AND filter is as follows:
 
 <pre><code>"filter": {
-    "type": "regex",
+    "type": "and",
     "fields": [<filter>, <filter>, ...]
 }
 </code></pre>
