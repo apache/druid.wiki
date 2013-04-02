@@ -46,7 +46,7 @@ This guide walks you through the steps to create the cluster and then how to cre
  
 
 
-   1. Click Continue to start creating your Druid Demo environment (this will bring up another dialog box indicating your environment is being created; click Close to take you to a more detailed view of the Stack creation process). Note: depending on AWS, this step could take over 15 minutes – initialization continues even after the instances are created. (So yes, now would be a good time to grab that cup of coffee). 
+1. Click Continue to start creating your Druid Demo environment (this will bring up another dialog box indicating your environment is being created; click Close to take you to a more detailed view of the Stack creation process). Note: depending on AWS, this step could take over 15 minutes – initialization continues even after the instances are created. (So yes, now would be a good time to grab that cup of coffee). 
 
 
 
@@ -57,25 +57,16 @@ This guide walks you through the steps to create the cluster and then how to cre
         
 
 
-   1. Click and expand the Events tab in the CloudFormation Stacks window to get a more detailed view of the Druid Demo cluster setup. 
-        
+1. Click and expand the Events tab in the CloudFormation Stacks window to get a more detailed view of the Druid Demo cluster setup.      
 
-   1. Get the IP address of your Druid Master Node:
+1. Get the IP address of your Druid Master Node:
    1. Go to the following URL: [https://console.aws.amazon.com/ec2](https://console.aws.amazon.com/ec2)
-   2. Click Instances in the left pane – you should see something similar to the following figure. 
-   3. Select the DruidMaster instance
-   4. Your IP address is right under the heading: EC2 Instance: DruidMaster. Select and copy that entire line, which ends with `amazonaws.com`.
+   1. Click Instances in the left pane – you should see something similar to the following figure. 
+   1. Select the DruidMaster instance
+   1. Your IP address is right under the heading: EC2 Instance: DruidMaster. Select and copy that entire line, which ends with `amazonaws.com`.
 
-
-
-
-
-   1. Check the status of the clusters: 
+1. Check the status of the clusters: 
    1. Use the following URL replacing IPAddressDruidMaster with the actual Druid Master IP address you noted down in the previous step: `http://IPAddressDruidMaster:8081/static/cluster.html`
-
-
-
-
 
    1. Data Query
    1. Use the following URL to bring up the Druid Demo Cluster query interface (again, replace IPAddressDruidMaster with the actual druid master IP Address): 
@@ -89,11 +80,6 @@ As you can see from the image below, there are default values in the Dimensions 
 
    1. Note: when the Query is in running the Execute button will be disabled and read: Fetching…
 
-
-
-
-
-
    1. You can add multiple Aggregation values, adjust Granularity, and Dimensions; query results will appear at the bottom of the window. 
 
 
@@ -101,5 +87,4 @@ Enjoy! And for sure, please send along your comments and feedback or, aspiration
 
 
 
-
-	All Copyright reserved by Metamarkets
+All Copyright reserved by Metamarkets
