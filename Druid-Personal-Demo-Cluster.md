@@ -65,26 +65,17 @@ This guide walks you through the steps to create the cluster and then how to cre
    1. Select the DruidMaster instance
    1. Your IP address is right under the heading: EC2 Instance: DruidMaster. Select and copy that entire line, which ends with `amazonaws.com`.
 
-1. Check the status of the clusters: 
-   1. Use the following URL replacing IPAddressDruidMaster with the actual Druid Master IP address you noted down in the previous step: `http://IPAddressDruidMaster:8081/static/cluster.html`
+## Querying Data
 
-   1. Data Query
-   1. Use the following URL to bring up the Druid Demo Cluster query interface (again, replace IPAddressDruidMaster with the actual druid master IP Address): 
-
+1. Use the following URL to bring up the Druid Demo Cluster query interface (again, replace IPAddressDruidMaster with the actual druid master IP Address):
 
 `http://IPAddressDruidMaster:8082/druid/v3/demoServlet`
 
-
-
 As you can see from the image below, there are default values in the Dimensions and Granularity fields. Clicking Execute will produce a basic query result. 
 
-   1. Note: when the Query is in running the Execute button will be disabled and read: Fetching…
+1. Note: when the Query is in running the Execute button will be disabled and read: Fetching…
 
-   1. You can add multiple Aggregation values, adjust Granularity, and Dimensions; query results will appear at the bottom of the window. 
-
-
-Enjoy! And for sure, please send along your comments and feedback or, aspirations on expanding and developing this demo. https://groups.google.com/d/forum/druid-development. Attention R users: we just open-sourced our R Druid connector: https://github.com/metamx/RDruid. 
+1. You can add multiple Aggregation values, adjust Granularity, and Dimensions; query results will appear at the bottom of the window. 
 
 
-
-All Copyright reserved by Metamarkets
+Enjoy! And for sure, please send along your comments and feedback or, aspirations on expanding and developing this demo. https://groups.google.com/d/forum/druid-development. Attention R users: we just open-sourced our R Druid connector: https://github.com/metamx/RDruid.
