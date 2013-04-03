@@ -5,6 +5,7 @@ h2. Getting Started
 * [[Cluster Setup]]
 * [[Configuration]]
 * [[Realtime Examples]]
+* [[Druid Personal Demo Cluster]]
 
 h2. Querying
 * [[Querying]]
