@@ -8,62 +8,54 @@ This guide walks you through the steps to create the cluster and then how to cre
 
 
 ## What’s in this Druid Demo Cluster?
+
 1. A single Master node is based on a preconfigured AWS AMI (Amazon Machine Image) and also contains the Zookeeper broker, the Indexer, and a MySQL instance which keeps track of system metadata. You can read more about Druid architecture here. 
+
 1. Three compute nodes based on another AWS AMI; these compute nodes, have been pre-configured to work with the Master node and already contain Wikipedia edit stream data (no specific setup is required). 
 
 ## Setup Instructions
 1. Log in to your AWS account: Start by logging into the [Console page](https://console.aws.amazon.com) of your AWS account; if you don’t have one, follow this link to sign up for one [http://aws.amazon.com/](http://aws.amazon.com/).
 
+![AWS Console Page](images/demo/setup-01-console.png)
+
 1. If you have a Key Pair already created you may skip this step. Note: this is required to create the demo cluster and is generally not used unless instances need to be accessed directly (e.g. via SSH). 
 
     1. Click EC2 to go to the EC2 Dashboard. From there, click Key Pairs under Network & Security. 
+    ![EC2 Dashboard](images/demo/setup-02a-keypair.png)
 
     1. Click on the button Create Key Pair. A dialog box will appear prompting you to enter a Key Pair name (as long as you remember it, the name is arbitrary, for this example we entered Druid). Click Create. You will be prompted to download a .pam; store this file in a safe place.
+    ![Create Key Pair](images/demo/setup-02b-keypair.png)
 
 1. Unless you’re there already, go back to the Console page, or follow this link: https://console.aws.amazon.com. Click CloudFormation under Deployment & Management.
+![CloudFormation](images/demo/setup-03-ec2.png)
 
 1. Click Create New Stack, which will bring up the Create Stack dialog.
+![Create New Stack](images/demo/setup-04-newstack.png)
 
 1. Enter a Stack Name (it’s arbitrary, we chose, `DruidStack`). Click on Provide a Template URL type in the following template URL: [https://s3.amazonaws.com/cf-templates-jm2ikmzj3y6x-us-east-1/2013081cA9-Druid04012013.template](https://s3.amazonaws.com/cf-templates-jm2ikmzj3y6x-us-east-1/2013081cA9-Druid04012013.template). Press Continue, this will take you to the Create Stack dialog.
-
-
-
-
+![Stack Name & URL](images/demo/setup-05-createstack.png)
 
 1. Enter `Druid` (or the Key Pair name you created in Step 2) in the `KeyPairName` field; click Continue. This should bring up another dialog prompting you to enter a Key and Value. 
-
-
-
-
-
-
-
-
+![Stack Parameters](images/demo/setup-06-parameters.png)
 
 1. While the inputs are arbitrary, it’s important to remember this information; we chose to enter `version` for Key and `1` for Value. Press Continue to bring up a confirmation dialog.
-
-
- 
-
+![Add Tags](images/demo/setup-07a-tags.png)
 
 1. Click Continue to start creating your Druid Demo environment (this will bring up another dialog box indicating your environment is being created; click Close to take you to a more detailed view of the Stack creation process). Note: depending on AWS, this step could take over 15 minutes – initialization continues even after the instances are created. (So yes, now would be a good time to grab that cup of coffee). 
-
-
-
-
-
-
-
-        
-
+![Review](images/demo/setup-07b-review.png)
+![Create Stack Complete](images/demo/setup-07c-complete.png)
 
 1. Click and expand the Events tab in the CloudFormation Stacks window to get a more detailed view of the Druid Demo cluster setup.      
+
+![CloudFormations](images/demo/setup-09-events.png)
 
 1. Get the IP address of your Druid Master Node:
    1. Go to the following URL: [https://console.aws.amazon.com/ec2](https://console.aws.amazon.com/ec2)
    1. Click Instances in the left pane – you should see something similar to the following figure. 
    1. Select the DruidMaster instance
    1. Your IP address is right under the heading: EC2 Instance: DruidMaster. Select and copy that entire line, which ends with `amazonaws.com`.
+
+![EC2 Instances](images/demo/setup-10-ip.png)
 
 ## Querying Data
 
@@ -72,8 +64,10 @@ This guide walks you through the steps to create the cluster and then how to cre
 `http://IPAddressDruidMaster:8082/druid/v3/demoServlet`
 
 As you can see from the image below, there are default values in the Dimensions and Granularity fields. Clicking Execute will produce a basic query result. 
+![Demo Query Interface](images/demo/query-1.png)
 
 1. Note: when the Query is in running the Execute button will be disabled and read: Fetching…
+![Demo Query](images/demo/query-2.gif)
 
 1. You can add multiple Aggregation values, adjust Granularity, and Dimensions; query results will appear at the bottom of the window. 
 
