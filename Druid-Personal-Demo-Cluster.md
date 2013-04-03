@@ -67,7 +67,7 @@ As you can see from the image below, there are default values in the Dimensions 
 ![Demo Query Interface](images/demo/query-1.png)
 
 1. Note: when the Query is in running the Execute button will be disabled and read: Fetching…
-![Demo Query](images/demo/query-2.gif)
+![Demo Query](images/demo/query-2.png)
 
 1. You can add multiple Aggregation values, adjust Granularity, and Dimensions; query results will appear at the bottom of the window. 
 
