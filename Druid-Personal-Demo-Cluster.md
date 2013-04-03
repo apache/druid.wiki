@@ -1,4 +1,4 @@
-# DRUID PERSONAL DEMO CLUSTER (DPDC)
+# Druid Person Demo Cluster (DPDC)
 
 ## Introduction
 To make it easy for you to get started with Druid, we created an AWS (Amazon Web Services) CloudFormation Template that allows you to create a small pre-configured Druid cluster using your own AWS account. The cluster contains a pre-loaded sample workload, the Wikipedia edit stream, and a basic query interface that gets you familiar with Druid capabilities like drill-downs and filters. 
