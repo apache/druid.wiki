@@ -115,12 +115,8 @@ druid.pusher.s3.baseKey=
 # next MUST be on command line, does not work here 
 druid.realtime.specFile=/Volumes/pebproject/platformD/ws/druid/realtime/demo_realtime.spec
 
-#
-#     Integration-Test Related
-#
-# is this for RAM?  which process? 
 druid.bard.cache.sizeInBytes=40000000
-#ignore#druid.bard.host=
+druid.master.merger.service=blah_blah
 </code>
 </pre>
 
