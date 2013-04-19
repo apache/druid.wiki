@@ -61,7 +61,7 @@ h3. JavaScript aggregator
 
 Computes an arbitrary JavaScript function over a set of metrics.
 
-All JavaSript functions must return numerical values. 
+All JavaScript functions must return numerical values. 
 
 <pre><code>{
   "type": "javascript",
