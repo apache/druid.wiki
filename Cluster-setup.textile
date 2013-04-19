@@ -111,8 +111,7 @@ java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/:druid-services/targe
 The following table shows the possible services and fully qualified class for main().
 
 |_. service |_. main class |
-| [[ Realtime ]] |  com.metamx.druid.http.RealtimeMain |
+| [[ Realtime ]] |  com.metamx.druid.realtime.RealtimeMain |
 | [[ Master ]] |  com.metamx.druid.http.MasterMain |
 | [[ Broker ]] |  com.metamx.druid.http.BrokerMain |
 | [[ Compute ]] |  com.metamx.druid.http.ComputeMain |
-
