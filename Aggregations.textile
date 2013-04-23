@@ -79,7 +79,7 @@ All JavaScript functions must return numerical values.
   "type": "javascript",
   "name": "sum(log(x)/y) + 10",
   "fieldNames": ["x", "y"],
-  "script": "function aggregate(current, a, b)    { return current + (Math.log(a) * b); };
-             function combine(partialA, partialB) { return partialA + partialB; };
-             function reset()                     { return 10; };"
+  "fnAggregate" : "function(current, a, b)      { return current + (Math.log(a) * b); }"
+  "fnCombine"   : "function(partialA, partialB) { return partialA + partialB; }"
+  "fnReset"     : "function reset()             { return 10; }"
 }</code></pre>
