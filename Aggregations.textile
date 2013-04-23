@@ -81,5 +81,5 @@ All JavaScript functions must return numerical values.
   "fieldNames": ["x", "y"],
   "fnAggregate" : "function(current, a, b)      { return current + (Math.log(a) * b); }"
   "fnCombine"   : "function(partialA, partialB) { return partialA + partialB; }"
-  "fnReset"     : "function reset()             { return 10; }"
+  "fnReset"     : "function()                   { return 10; }"
 }</code></pre>
