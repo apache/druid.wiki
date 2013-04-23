@@ -59,19 +59,20 @@ h4. @max@ aggregator
 
 h3. JavaScript aggregator
 
-Computes an arbitrary JavaScript function over a set of metrics.
+Computes an arbitrary JavaScript function over a set of columns (both metrics and dimensions).
 
 All JavaScript functions must return numerical values. 
 
 <pre><code>{
   "type": "javascript",
   "name": "<output_name>",
-  "fieldNames": [<metric_name_1>, <metric_name_2>, ... ],
-  "script": " function aggregate(current, metric1, metric2, ...) {
-                  <aggregates the current row>
-              };
-              function combine(partialA, partialB) { <combines partial results> };
-              function reset() { <initial value> }; "
+  "fieldNames"  : [ <column1>, <column2>, ... ],
+  "fnAggregate" : "function(current, column1, column2, ...) {
+                     <updates partial aggregate (current) based on the current row values>
+                     return <updated partial aggregate>
+                   }"
+  "fnCombine"   : "function(partialA, partialB) { return <combined partial results>; }"
+  "fnReset"     : "function()                   { return <initial value>; }"
 }</code></pre>
 
 *Example*
