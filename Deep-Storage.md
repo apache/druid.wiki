@@ -17,9 +17,11 @@ S3 configuration parameters are
 
 A local mount can be used for storage of segments as well.  This allows you to use just your local file system or anything else that can be mount locally like NFS, Ceph, etc.
 
-In order to use a local mount for deep storage, you need to set the following configuration
+In order to use a local mount for deep storage, you need to set the following configuration on your realtime nodes.
 
     druid.pusher.local=true
     druid.pusher.local.storageDirectory=<directory for storing segments>
 
 Note that you should generally set `druid.pusher.local.storageDirectory` to something different from `druid.paths.indexCache`.
+
+If you are using the Hadoop indexer in local mode, then just give it a local file as your output directory and it will work.
