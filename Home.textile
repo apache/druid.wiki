@@ -2,7 +2,15 @@ h1. Druid
 
 Druid is a distributed, column-oriented, real-time, interactive analytical datastore.
 
-h2. Introduction
+h2. What Druid cares about
+* Analytics
+* Interactive and As-it-happens
+* Always up, all the time, for years and years
+* Predictable/Fast - fast results every time
+* Efficient - As little storage and CPU as possible
+* Scale - Billions of events and terabytes of data per day and growing
+
+h2. Why Druid Exists
 
 Buzzwords aside, it was originally created to resolve query latency issues seen with trying to use Hadoop to power an interactive service. Hadoop has shown the world that it's possible to house your data warehouse on commodity hardware for a fraction of the price of typical solutions.  As people adopt Hadoop for their data warehousing needs, they find two things.
 
