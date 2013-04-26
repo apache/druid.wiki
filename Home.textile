@@ -20,7 +20,7 @@ Buzzwords aside, it was originally created to resolve query latency issues seen 
 
 The first one is the joy that everyone feels the first time they get Hadoop running.  The latter is what they realize after they have used Hadoop interactively for a while because Hadoop is optimized for throughput, not latency.  Druid is a system that you can set up in your organization next to Hadoop.  It provides the ability to access your data in an interactive slice-and-dice fashion.  It trades off some query flexibility and takes over the storage format in order to provide the speed. 
 
-Druid is especially useful if you are summarizing your data sets and then querying the summarizations.  If you put your summarizations into Druid, you will get quick queryability out of a system that you can be confident will scale up as your data volumes increase (as far as we are aware, the largest running Druid cluster houses 20TB of queryable data).
+Druid is especially useful if you are summarizing your data sets and then querying the summarizations.  If you put your summarizations into Druid, you will get quick queryability out of a system that you can be confident will scale up as your data volumes increase.  Deployments have scaled up to 2TB of data per hour at peak ingested and aggregated in real-time.
 
 We have more details about the general design of the system and why you might want to use it in our [[Design]] doc.
 
