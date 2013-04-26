@@ -4,7 +4,7 @@ Druid is a distributed, column-oriented, real-time, interactive analytical datas
 
 h2. What Druid cares about
 * *Analytics* - Druid supports pluggable analytics. Different users have developed things like top N, Histograms etc but the key is that they all scale linearly and return quickly by leveraging Druid's core.
-* *Interactive and as-it-happens* - The major Druid users leverage it for dynamic exploratory querying of data that is being updated in real time. 
+* *Interactive and as-it-happens* - The major Druid users leverage it for dynamic exploratory querying of data that is being ingested in real time. 
 * *Always up, all the time, period* - Druid is used to back SaaS implementations that need to be up all the time.
 * *Predictable/Fast* - fast results every time
 * *Scale* - Billions of events and terabytes of data per day and growing
