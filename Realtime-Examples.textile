@@ -4,7 +4,7 @@ There are two easy to run examples of the realtime service that provide a quick 
 
 h2. Getting Started
 
-First, either clone the repo and run @./build.sh@ to build the project and subprojects; or "download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz Druid.
+First, either "download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz Druid; or clone the repo and run @./build.sh@ to build the project and subprojects.
 
 h2. Rand Example
 
