@@ -1,6 +1,6 @@
 Deep storage is where segments are stored.  It is a storage mechanism that Druid does not provide.  This deep storage infrastructure defines the level of durability of your data, as long as Druid nodes can see this storage infrastructure and get at the segments stored on it, you will not lose data no matter how many Druid nodes you lose.  If segments disappear from this storage layer, then you will lose whatever data those segments represented.
 
-There are currently two supported types of deep storage.  S3-compatible or local mount.
+The currently supported types of deep storage follow.
 
 ## S3-compatible
 
