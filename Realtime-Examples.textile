@@ -30,3 +30,21 @@ In a terminal window, start the server with:  @cd examples/rand; ./run_server.sh
 In another terminal window:  @cd examples/rand; ./run_client.sh@
 
 The result of the client query is in JSON format.  The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default.
+
+h2. Standalone Download
+
+You can also "download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz a stand-alone tarball and run it:
+
+<pre><code>mkdir druid
+mv druid-twitter-demo.tar.gz druid/
+cd druid
+tar -xzf druid-twitter-demo.tar.gz
+</code></pre>
+
+And then to run the server
+
+@./run_server.sh@
+
+And the client
+
+@./run_client.sh@
