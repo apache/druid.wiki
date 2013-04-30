@@ -4,12 +4,36 @@ There are two easy to run examples of the realtime service that provide a quick 
 
 h2. Getting Started
 
+h2. Installing Standalone Druid
+
+There are two options for installing standalone Druid. Building from source, and downloading the Druid Standalone Kit (DSK).
+
+H3. Building from source
+
 First, clone Druid and build it:
 
 <pre><code>git clone https://github.com/metamx/druid.git druid
 cd druid
 ./build.sh
 </code></pre>
+
+H3. Downloading the DSK (Druid Standalone Kit)
+
+"download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz a stand-alone tarball and run it:
+
+<pre><code>mkdir druid
+mv druid-twitter-demo.tar.gz druid/
+cd druid
+tar -xzf druid-twitter-demo.tar.gz
+</code></pre>
+
+And then to run the server
+
+@./run_server.sh@
+
+And the client
+
+@./run_client.sh@
 
 h2. Twitter Example
 
@@ -30,21 +54,3 @@ In a terminal window, start the server with:  @cd examples/rand; ./run_server.sh
 In another terminal window:  @cd examples/rand; ./run_client.sh@
 
 The result of the client query is in JSON format.  The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default.
-
-h2. Standalone Download
-
-You can also "download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz a stand-alone tarball and run it:
-
-<pre><code>mkdir druid
-mv druid-twitter-demo.tar.gz druid/
-cd druid
-tar -xzf druid-twitter-demo.tar.gz
-</code></pre>
-
-And then to run the server
-
-@./run_server.sh@
-
-And the client
-
-@./run_client.sh@
