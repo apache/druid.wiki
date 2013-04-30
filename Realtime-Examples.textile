@@ -4,7 +4,7 @@ There are two easy to run examples of the realtime service that provide a quick 
 
 h2. Getting Started
 
-The examples on this page are setup in order to give you a feel for what Druid does in practice. While you wouldn't run it this way in production you should be able to see how ingestion works and the kind of exploratory queries that are possible. The idea is that everything that can be done on your box here can be scaled out to 10's of billions of events and terabytes of data per day in a production cluster while still giving the snappy responsive exploratory queries.
+The examples on this page are setup in order to give you a feel for what Druid does in practice. While you wouldn't run it this way in production you should be able to see how ingestion works and the kind of exploratory queries that are possible. Everything that can be done on your box here can be scaled out to 10's of billions of events and terabytes of data per day in a production cluster while still giving the snappy responsive exploratory queries.
 
 h2. Installing Standalone Druid
 
