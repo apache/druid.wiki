@@ -8,7 +8,7 @@ h2. Installing Standalone Druid
 
 There are two options for installing standalone Druid. Building from source, and downloading the Druid Standalone Kit (DSK).
 
-H3. Building from source
+h3. Building from source
 
 First, clone Druid and build it:
 
@@ -17,7 +17,7 @@ cd druid
 ./build.sh
 </code></pre>
 
-H3. Downloading the DSK (Druid Standalone Kit)
+h3. Downloading the DSK (Druid Standalone Kit)
 
 "download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz a stand-alone tarball and run it:
 
