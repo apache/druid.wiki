@@ -31,7 +31,7 @@ cd druid
 tar -xzf druid-twitter-demo.tar.gz
 </code></pre>
 
-We are working on cleaning up the kit a bit. No directories exist yet. The scripts are all in the home directory for now.
+NOTE: We are working on cleaning up the kit a bit. No directories exist yet. The scripts are all in the home directory for now.
 
 h2. Twitter Example
 
