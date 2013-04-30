@@ -10,7 +10,7 @@ There are two options for installing standalone Druid. Building from source, and
 
 h3. Building from source
 
-First, clone Druid and build it:
+Clone Druid and build it:
 
 <pre><code>git clone https://github.com/metamx/druid.git druid
 cd druid
@@ -19,7 +19,7 @@ cd druid
 
 h3. Downloading the DSK (Druid Standalone Kit)
 
-"download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz a stand-alone tarball and run it:
+"Download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz a stand-alone tarball and run it:
 
 <pre><code>mkdir druid
 mv druid-twitter-demo.tar.gz druid/
