@@ -6,7 +6,7 @@ Druid is an open source, real-time analytical data store that supports fast ad-h
 * Check out some [[Examples|Realtime-Examples]]
 
 h2. What Druid cares about
-* *Analytics* - Druid supports pluggable analytics. Different users have developed things like top N, Histograms etc but the key is that they all scale linearly and return quickly by leveraging Druid's core.
+* *Analytics* - Druid is for exploratory analytics. It supports a variety of filters, aggregators and query types as well as pluggable analytics. Different users have developed things like top N, Histograms etc but the key is that they all scale linearly and return quickly by leveraging Druid's core.
 * *Interactive and as-it-happens* - Druid users leverage it for exploratory querying of real-time ingested data. 
 * *Always up, all the time, period* - Druid is used to back SaaS implementations that need to be up all the time. No downtime for upgrades or scaling.
 * *Predictable/Fast* - fast results every time
