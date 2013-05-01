@@ -16,7 +16,7 @@ Clone Druid and build it:
 
 <pre><code>git clone https://github.com/metamx/druid.git druid
 cd druid
-git pull --tags
+git fetch --tags
 git checkout druid-0.3.27.2
 ./build.sh
 </code></pre>
