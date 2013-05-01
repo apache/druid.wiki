@@ -40,6 +40,7 @@ h2. Architecture
 
 h2. Development
 * [[Versioning and Releases]]
+* [[Contribution/Code Style FAQ]]
 * [[Segment Format|Segment Format v9]]
 
 h2. Contributing
