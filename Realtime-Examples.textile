@@ -35,7 +35,7 @@ NOTE: We are working on cleaning up the kit a bit. No directories exist yet. The
 
 h2. Twitter Example
 
-This example has @"TwitterSpritzerFirehoseFactory":https://github.com/metamx/druid/blob/master/examples/twitter/src/main/java/druid/examples/twitter/TwitterSpritzerFirehoseFactory.java@ which will sample the Twitter.com tweet stream.  A normal twitter user login is required to run it.  The credentials are saved in the file twitter.properties and this file is removed when the run_server.sh script finishes. If twitter.properties already exists, then run_server.sh will not prompt and will not remove twitter.properties, so you can avoid entering the credentials by copying the twitter.properties to, say, twitter.properties.bak and after run_server.sh finishes (perhaps due via control-C), you can rename twitter.properties.bak to twitter.properties so it can be found next time. 
+This example has "TwitterSpritzerFirehoseFactory":https://github.com/metamx/druid/blob/master/examples/twitter/src/main/java/druid/examples/twitter/TwitterSpritzerFirehoseFactory.java which will sample the Twitter.com tweet stream.  A normal twitter user login is required to run it.  The credentials are saved in the file twitter.properties and this file is removed when the run_server.sh script finishes. If twitter.properties already exists, then run_server.sh will not prompt and will not remove twitter.properties, so you can avoid entering the credentials by copying the twitter.properties to, say, twitter.properties.bak and after run_server.sh finishes (perhaps due via control-C), you can rename twitter.properties.bak to twitter.properties so it can be found next time. 
 
 In a terminal window, start the server with:  @cd examples/twitter; ./run_server.sh@
 
