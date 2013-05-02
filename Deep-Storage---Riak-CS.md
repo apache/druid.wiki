@@ -1,3 +1,4 @@
+This page describes how to use Riak-CS for deep storage instead of S3.  We are still setting up some of the peripheral stuff (file downloads, etc.).
 
 This guide shows how to install druid with riak. In this case we have used a minimal centos installation but you can use any other compatible installation. You must follow these steps:
 
