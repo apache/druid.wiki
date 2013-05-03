@@ -38,7 +38,7 @@ h2. Twitter Example
 Environments are generating ton's of data about everything from what's happening in sensors, to event output from applications in production, and of course AdTech data around clicks, impressions, bids etc. This Example is using a feature of Twitter that allows for sampling of it's stream. We sample the Twitter stream via our "TwitterSpritzerFirehoseFactory":https://github.com/metamx/druid/blob/master/examples/twitter/src/main/java/druid/examples/twitter/TwitterSpritzerFirehoseFactory.java class and use it to simulate the kinds of data you might ingest into Druid. Then, with the client part, the sample shows what kinds of analytics explorations you can do during and after the data is loaded.
 
 h3. What you'll learn
-* See how large amounts of data gets ingested in real-time
+* See how large amounts of data gets ingested into Druid in real-time
 * Learn how to do fast, interactive, analytics queries on that real-time data
 
 h3. What you need
