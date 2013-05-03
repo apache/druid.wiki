@@ -55,7 +55,7 @@ In another terminal window:
 
 @cd examples/twitter; ./run_client.sh@
 
-This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways. Probably worth reading the [[Query]] docs. 
+This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways. Probably worth reading the [[Querying]] docs. 
 
 h2. Rand Example
 
