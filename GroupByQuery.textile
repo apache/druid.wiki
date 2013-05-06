@@ -83,7 +83,7 @@ There are 7 main parts to a groupBy query:
 | queryType | This String should always be "groupBy"; this is the first thing Druid looks at to figure out how to interpret the query | yes |
 | dataSource | A String defining the data source to query, very similar to a table in a relational database | yes |
 | dimensions | A JSON list of dimensions to do the groupBy over | yes |
-| limitSpec | See [[LimitSpec]] | yes |
+| limitSpec | See [[LimitSpec]] | no |
 | granularity | Defines the granularity of the query. See [[Granularities]] | yes |
 | filter | See [[Filters]] | no |
 | aggregations | See [[Aggregations]] | yes |
