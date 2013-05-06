@@ -49,3 +49,4 @@ h2. Contributing
 * *IRC* @#druid-dev@ on irc.freenode.net
 * *Twitter* @#druidio@ 
 * [[Libraries]]
+* "About Pull Requests":https://help.github.com/articles/using-pull-requests
