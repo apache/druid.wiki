@@ -17,18 +17,17 @@ Clone Druid and build it:
 <pre><code>git clone https://github.com/metamx/druid.git druid
 cd druid
 git fetch --tags
-git checkout druid-0.3.27.2
+git checkout druid-0.4.6
 ./build.sh
 </code></pre>
 
 h3. Downloading the DSK (Druid Standalone Kit)
 
-"Download":http://static.druid.io/data/examples/druid-twitter-demo.tar.gz a stand-alone tarball and run it:
+"Download":http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz a stand-alone tarball and run it:
 
-<pre><code>mkdir druid
-mv druid-twitter-demo.tar.gz druid/
-cd druid
-tar -xzf druid-twitter-demo.tar.gz
+<pre><code>
+tar -xzf druid-services-0.X.X-SNAPSHOT-bin.tar.gz
+cd druid-services-0.X.X-SNAPSHOT
 </code></pre>
 
 NOTE: We are working on cleaning up the kit a bit. No directories exist yet. The scripts are all in the home directory for now.
