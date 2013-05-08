@@ -68,7 +68,7 @@ In a terminal window, (NOTE: If you are using the cloned Github repository these
 
 In another terminal window:  
 
-@c./run_example_client.sh@
+@./run_example_client.sh@
 @# type rand when prompted@
 
 The result of the client query is in JSON format.  The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default.
