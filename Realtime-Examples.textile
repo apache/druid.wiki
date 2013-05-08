@@ -1,6 +1,6 @@
 h1. Examples
 
-There are two easy to run examples of the realtime service that provide a quick demo of Druid based on "RealtimeStandaloneMain":https://github.com/metamx/druid/blob/master/examples/twitter/src/main/java/druid/examples/RealtimeStandaloneMain.java which is designed to run without Zookeeper, MySQL, the master node, broker node, and compute nodes. 
+There are two easy to run examples of the realtime service that provide a quick demo of Druid based on "RealtimeStandaloneMain":https://github.com/metamx/druid/blob/master/examples/twitter/src/main/java/druid/examples/RealtimeStandaloneMain.java. These examples are designed to run standalone. I.e. without Zookeeper, MySQL, the master node, broker node, and compute nodes. 
 
 h2. Getting Started
 
