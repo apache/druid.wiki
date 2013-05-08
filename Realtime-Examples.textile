@@ -49,13 +49,13 @@ h3. What you'll do
 
 In a terminal window, start the server with:  
 
-@./run_server.sh@
+@./bin/run_example_server.sh@
 
 This starts Druid with the Twitter stream ingester which immediately starts loading Tweet data.
 
 In another terminal window:  
 
-@./run_client.sh@
+@./bin/run_example_client.sh@
 
 This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways. Probably worth reading the [[Querying]] docs. 
 
