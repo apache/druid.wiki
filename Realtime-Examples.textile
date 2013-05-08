@@ -30,7 +30,6 @@ tar -xzf druid-services-0.X.X-SNAPSHOT-bin.tar.gz
 cd druid-services-0.X.X-SNAPSHOT
 </code></pre>
 
-NOTE: We are working on cleaning up the kit a bit. No directories exist yet. The scripts are all in the home directory for now.
 
 h2. Twitter Example
 
@@ -50,13 +49,13 @@ h3. What you'll do
 
 In a terminal window, start the server with:  
 
-@cd examples/twitter; ./run_server.sh@
+@./run_server.sh@
 
 This starts Druid with the Twitter stream ingester which immediately starts loading Tweet data.
 
 In another terminal window:  
 
-@cd examples/twitter; ./run_client.sh@
+@./run_client.sh@
 
 This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways. Probably worth reading the [[Querying]] docs. 
 
