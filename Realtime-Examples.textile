@@ -1,10 +1,6 @@
 h1. Examples
 
-There are two easy to run examples of using Druid for real-time exploratory querying. They are quick demos of Druid based on "RealtimeStandaloneMain":https://github.com/metamx/druid/blob/master/examples/twitter/src/main/java/druid/examples/RealtimeStandaloneMain.java. These examples are designed to run standalone. I.e. without Zookeeper, MySQL, the master node, broker node, and compute nodes. While the ingestion and queries are what you might do in production the topology is not.
-
-h2. Getting Started
-
-The examples on this page are setup in order to give you a feel for what Druid does in practice. While you wouldn't run it this way in production you should be able to see how ingestion works and the kind of exploratory queries that are possible. Everything that can be done on your box here can be scaled out to 10's of billions of events and terabytes of data per day in a production cluster while still giving the snappy responsive exploratory queries.
+The examples on this page are setup in order to give you a feel for what Druid does in practice. They are quick demos of Druid based on "RealtimeStandaloneMain":https://github.com/metamx/druid/blob/master/examples/twitter/src/main/java/druid/examples/RealtimeStandaloneMain.java. While you wouldn't run it this way in production you should be able to see how ingestion works and the kind of exploratory queries that are possible. Everything that can be done on your box here can be scaled out to 10's of billions of events and terabytes of data per day in a production cluster while still giving the snappy responsive exploratory queries.
 
 h2. Installing Standalone Druid
 
