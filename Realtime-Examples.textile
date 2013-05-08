@@ -46,7 +46,7 @@ h3. What you'll do
 In a terminal window, start the server with (NOTE: If you are using the cloned Github repository these scripts are in ./examples/bin:  
 
 @./run_example_server.sh@
-@ # type twitter when prompted@
+@# type twitter when prompted@
 
 This starts Druid with the Twitter stream ingester which immediately starts loading Tweet data.
 
