@@ -47,7 +47,7 @@ NOTE: The credentials are saved in the file twitter.properties and this file is 
 
 h3. What you'll do
 
-In a terminal window, start the server with (NOTE: If you are using the cloned Github repository these scripts are in ./bin:  
+In a terminal window, start the server with (NOTE: If you are using the cloned Github repository these scripts are in ./examples/bin:  
 
 @./run_example_server.sh@
 
