@@ -61,8 +61,14 @@ h2. Rand Example
 
 This uses @RandomFirehoseFactory@ which emits a stream of random numbers (outColumn, a positive double) with timestamps along with an associated token (target).  This provides a timeseries that requires no network access for demonstration, characterization, and testing. The generated tuples can be thought of as asynchronously produced triples (timestamp, outColumn, target) where the timestamp varies depending on speed of processing.
 
-In a terminal window, start the server with:  @cd examples/rand; ./run_server.sh@
+In a terminal window, (NOTE: If you are using the cloned Github repository these scripts are in ./examples/bin) start the server with:  
 
-In another terminal window:  @cd examples/rand; ./run_client.sh@
+@./run_example_server.sh@
+@# type rand when prompted@
+
+In another terminal window:  
+
+@c./run_example_client.sh@
+@# type rand when prompted@
 
 The result of the client query is in JSON format.  The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default.
