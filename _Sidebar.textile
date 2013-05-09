@@ -17,7 +17,7 @@ h2. Querying
 * Query Types
 ** [[TimeseriesQuery]]
 ** [[GroupByQuery]]
-
+*** [[LimitSpec]]
 * [[Libraries]]
 
 h2. Data Ingestion
