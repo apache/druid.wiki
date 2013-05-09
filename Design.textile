@@ -1,3 +1,5 @@
+For a comprehensive look at the architecture of Druid, you can read the white paper:http://static.druid.io/docs/druid.pdf
+
 h1. What is Druid?
 
 Druid is a system built to allow fast ("real-time") access to large sets of seldom-changing data.  It was designed with the intent of being a service and maintaining 100% uptime in the face of code deployments, machine failures and other eventualities of a production system.  It can be useful for back-office use cases as well, but design decisions were made explicitly targetting an always-up service.
@@ -77,4 +79,3 @@ h3. In-memory?
 Druid is not always and only in-memory.  When we first built it, it is true that it was all in-memory all the time, but as time went on the price-performance tradeoff ended up swinging towards keeping all of our customers data in memory all the time a non-starter.  We then added the ability to memory map data and allow the OS to handle paging data in and out of memory on demand.  Our production cluster is primarily configured to operate with this memory mapping behavior and we are definitely over-subscribed in terms of memory available vs. data a node is serving.  
 
 As you read some of the old blog posts or other literature about the project, you will see "in-memory" often touted as that is the history of where Druid came from, but the technical reality is that there is a spectrum of price vs. performance and being able to slide along it from all in-memory (high cost, great performance) to mostly on disk (low cost, low performance) is the important knob to be able to adjust.
-
