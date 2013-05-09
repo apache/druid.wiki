@@ -1,0 +1,7 @@
+Time boundary queries return the earliest and latest data points of a data set. The grammar is:
+<pre><code>
+{
+    "queryType" : "timeBoundary",
+    "dataSource": "sample_datasource"
+}
+</code></pre>
