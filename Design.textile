@@ -1,4 +1,4 @@
-For a comprehensive look at the architecture of Druid, you can read the white paper:http://static.druid.io/docs/druid.pdf
+For a comprehensive look at the architecture of Druid, read the "White Paper":http://static.druid.io/docs/druid.pdf
 
 h1. What is Druid?
 
