@@ -24,6 +24,7 @@ h2. Querying
 h2. Data Ingestion
 * [[Realtime]]
 * [[Batch|Batch Ingestion]]
+* [[Indexer]]
 
 h2. Configuration
 * [[Configuration]]
