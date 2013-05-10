@@ -4,11 +4,51 @@ There are several different types of tasks.
 
 h2. Append Task
 
+Append tasks append a list of segments together into a single segment (one after the other). The grammar is:
+
+<pre>
+{
+    "id": <task_id>,
+    "dataSource": <task_datasource>,
+    "segments": <JSON list of DataSegment objects to append> 
+}
+</pre>
+
 h2. Merge Task
+
+Merge tasks merge a list of segments together. Any common timestamps are merged. The grammar is:
+
+<pre>
+{
+    "id": <task_id>,
+    "dataSource": <task_datasource>,
+    "segments": <JSON list of DataSegment objects to append> 
+}
+</pre>
 
 h2. Delete Task
 
+Delete tasks create empty segments with no data. The grammar is:
+
+<pre>
+{
+    "id": <task_id>,
+    "dataSource": <task_datasource>,
+    "segments": <JSON list of DataSegment objects to append> 
+}
+</pre>
+
 h2. Kill Task
+
+Kill tasks delete all information about a segment and removes it from deep storage. Killable segments must be disabled (used==0) in the Druid segment table. The available grammar is:
+
+<pre>
+{
+    "id": <task_id>,
+    "dataSource": <task_datasource>,
+    "segments": <JSON list of DataSegment objects to append> 
+}
+</pre>
 
 h2. Index Task
 
