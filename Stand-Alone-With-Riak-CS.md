@@ -97,7 +97,7 @@ This just walks through getting the relevant software installed and running.  Yo
         export LANG=en_US
         ./build.sh
         mkdir -p /var/lib/druid/app
-        cp ./druid-services/target/druid-services-*-selfcontained.jar /var/lib/druid/app
+        cp ./services/target/druid-services-*-selfcontained.jar /var/lib/druid/app
         ln -s /var/lib/druid/app/druid-services-*-selfcontained.jar /var/lib/druid/app/druid-services.jar
         popd
 
