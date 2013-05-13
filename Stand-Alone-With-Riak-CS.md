@@ -56,8 +56,10 @@ And here are the instructions to get everything setup from scratch.
 
 1. Clone the git repository for druid and checkout a "stable" tag. 
 
-        git clone https://github.com/metamx/druid.git
+        git clone https://github.com/metamx/druid.git druid
+        cd druid
         git checkout druid-0.4.8
+        cd ..
 
 1. Install maven
 
