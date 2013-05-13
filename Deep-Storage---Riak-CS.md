@@ -2,12 +2,22 @@ This page describes how to use Riak-CS for deep storage instead of S3.  We are s
 
 This guide provided by Pablo Nebrara, thanks!
 
-This guide shows how to install druid with riak. In this case we have used a minimal centos installation but you can use any other compatible installation. You must follow these steps:
+## The VMWare instance
 
-* Install CentOS-6.4-x86_64-minimal.iso 
-* The provided vmware machine has access with the following credentials:
+We have a VMWare [image](http://static.druid.io/artifacts/vmware/druid_riak.tgz) built with all of these instructions available for download.
+
+The provided vmware machine has access with the following credentials:
+
 username: root
 password: riakdruid
+
+
+## The Setup
+
+We started with a minimal CentOS installation but you can use any other compatible installation. The steps to follow are:
+
+1. Install `CentOS-6.4-x86_64-minimal.iso` or your favorite Linux OS (if you use a different OS, some of the installation instructions for peripheral services might differ, please adjust them according to the system you are using).
+
 
 * Configure the network. At this case we have used dhcp executing:
 dhclient eth0
