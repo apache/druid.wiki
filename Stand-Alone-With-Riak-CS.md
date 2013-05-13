@@ -61,8 +61,8 @@ And here are the instructions to get everything setup from scratch.
         pushd /usr/local
         sudo ln -s apache-maven-3.0.5 maven
         popd
-        echo "export M2_HOME=/usr/local/maven" >> /etc/profile.d/maven.sh
-        echo "export PATH=${M2_HOME}/bin:${PATH}" >> /etc/profile.d/maven.sh
+        echo 'export M2_HOME=/usr/local/maven' >> /etc/profile.d/maven.sh
+        echo 'export PATH=${M2_HOME}/bin:${PATH}' >> /etc/profile.d/maven.sh
         source /etc/profile.d/maven.sh
 
 1. Clone the git repository for druid, checkout a "stable" tag and build 
