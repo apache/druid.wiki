@@ -9,9 +9,9 @@ This guide walks you through the steps to create the cluster and then how to cre
 
 ## What’s in this Druid Demo Cluster?
 
-1. A single Master node is based on a preconfigured AWS AMI (Amazon Machine Image) and also contains the Zookeeper broker, the Indexer, and a MySQL instance which keeps track of system metadata. You can read more about Druid architecture [here](https://github.com/metamx/druid/wiki/Design). 
+1. A single "Master" node.  This node co-locates the [[Master]] process, the [[Broker]] process, Zookeeper, and the MySQL instance. You can read more about Druid architecture [[Design]].
 
-1. Three compute nodes based on another AWS AMI; these compute nodes, have been pre-configured to work with the Master node and already contain Wikipedia edit stream data (no specific setup is required). 
+1. Three compute nodes; these compute nodes, have been pre-configured to work with the Master node and should automatically load up the Wikipedia edit stream data (no specific setup is required). 
 
 ## Setup Instructions
 1. Log in to your AWS account: Start by logging into the [Console page](https://console.aws.amazon.com) of your AWS account; if you don’t have one, follow this link to sign up for one [http://aws.amazon.com/](http://aws.amazon.com/).
