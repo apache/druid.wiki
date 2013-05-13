@@ -6,7 +6,7 @@ The indexing service is composed of two main components, a coordinator node that
 
 h2. Indexer Coordinator Node
 
-The indexer coordinator node exposes HTTP endpoints where tasks can be submitted by posting a JSON blob to specific endpoints.
+The indexer coordinator node exposes HTTP endpoints where tasks can be submitted by posting a JSON blob to specific endpoints. It can be started by launching IndexerCoordinatorMain.java. The indexer coordinator node can operate in local mode or remote mode. In local mode, the coordinator and worker run in the same JVM. In remote mode, worker processes exist on external JVMs and tasks are submitted via Zookeeper.
 
 Tasks can be submitted via POST requests to:
 <pre>http://<COORDINATOR_IP>:8080/mmx/merger/v1/task</pre>
@@ -22,6 +22,10 @@ Task segments can be retrieved via GET requests to:
 <pre>http://<COORDINATOR_IP>:8080/mmx/merger/v1/task/{taskId}/segments</pre>
 
 When a task is submitted, the coordinator creates a lock over the data source and interval of the task. The coordinator also stores the task is a MySQL database. The database is read at startup time to bootstrap any tasks that may have been submitted to the coordinator but may not yet have been executed.
+
+h2. Worker Node
+
+The worker node executes submitted tasks. It can be started manually via WorkerNode.java or the indexer coordinator can automatically create workers if it is running in remote mode and autoscaling is enabled.
 
 h4. Task Execution
 
