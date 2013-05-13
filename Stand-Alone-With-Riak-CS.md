@@ -71,7 +71,7 @@ This just walks through getting the relevant software installed and running.  Yo
 1. Install erlang
 
         wget http://binaries.erlang-solutions.com/rpm/centos/6/x86_64/esl-erlang-R15B01-1.x86_64.rpm
-        yum localinstall esl-erlang-R15B01-1.x86_64.rpm
+        yum localinstall -y esl-erlang-R15B01-1.x86_64.rpm
 
 ### Install Kafka And Zookeeper
 
@@ -101,7 +101,7 @@ This just walks through getting the relevant software installed and running.  Yo
         wget http://s3.amazonaws.com/downloads.basho.com/riak-cs/1.3/1.3.1/rhel/6/riak-cs-1.3.1-1.el6.x86_64.rpm
         wget http://s3.amazonaws.com/downloads.basho.com/stanchion/1.3/1.3.1/rhel/6/stanchion-1.3.1-1.el6.x86_64.rpm
         wget http://s3.amazonaws.com/downloads.basho.com/riak-cs-control/1.0/1.0.0/rhel/6/riak-cs-control-1.0.0-1.el6.x86_64.rpm
-        yum localinstall riak-*.rpm stanchion-*.rpm
+        yum localinstall -y riak-*.rpm stanchion-*.rpm
 
 ### Install Druid
 
