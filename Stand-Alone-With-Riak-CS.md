@@ -73,7 +73,7 @@ This just walks through getting the relevant software installed and running.  Yo
         wget http://binaries.erlang-solutions.com/rpm/centos/6/x86_64/esl-erlang-R15B01-1.x86_64.rpm
         yum localinstall esl-erlang-R15B01-1.x86_64.rpm
 
-### Install Services
+### Install Kafka And Zookeeper
 
 1. Install kafka and zookeeper:
 
@@ -85,6 +85,25 @@ This just walks through getting the relevant software installed and running.  Yo
         mkdir -p /var/lib/kafka
         rsync -a * /var/lib/kafka/
         popd
+
+### Install Riak-CS
+
+1. Install s3cmd to manage riak s3
+
+        wget http://downloads.sourceforge.net/project/s3tools/s3cmd/1.5.0-alpha3/s3cmd-1.5.0-alpha3.tar.gz
+        tar xzvf s3cmd-1.5.0-alpha3.tar.gz
+        cd s3cmd-1.5.0-alpha3
+        cp -r s3cmd S3 /usr/local/bin/
+
+1. Install riak, riak-cs and stanchion.  Note: riak-cs-control is optional
+
+        wget http://s3.amazonaws.com/downloads.basho.com/riak/1.3/1.3.1/rhel/6/riak-1.3.1-1.el6.x86_64.rpm
+        wget http://s3.amazonaws.com/downloads.basho.com/riak-cs/1.3/1.3.1/rhel/6/riak-cs-1.3.1-1.el6.x86_64.rpm
+        wget http://s3.amazonaws.com/downloads.basho.com/stanchion/1.3/1.3.1/rhel/6/stanchion-1.3.1-1.el6.x86_64.rpm
+        wget http://s3.amazonaws.com/downloads.basho.com/riak-cs-control/1.0/1.0.0/rhel/6/riak-cs-control-1.0.0-1.el6.x86_64.rpm
+        yum localinstall riak-*.rpm stanchion-*.rpm
+
+### Install Druid
 
 1. Clone the git repository for druid, checkout a "stable" tag and build 
 
@@ -101,20 +120,8 @@ This just walks through getting the relevant software installed and running.  Yo
         ln -s /var/lib/druid/app/druid-services-*-selfcontained.jar /var/lib/druid/app/druid-services.jar
         popd
 
-1. Install s3cmd to manage riak s3
 
-        wget http://downloads.sourceforge.net/project/s3tools/s3cmd/1.5.0-alpha3/s3cmd-1.5.0-alpha3.tar.gz
-        tar xzvf s3cmd-1.5.0-alpha3.tar.gz
-        cd s3cmd-1.5.0-alpha3
-        cp -r s3cmd S3 /usr/local/bin/
-
-1. Install riak, riak-cs and stanchion.  Note: riak-cs-control is optional
-
-        wget http://s3.amazonaws.com/downloads.basho.com/riak/1.3/1.3.1/rhel/6/riak-1.3.1-1.el6.x86_64.rpm
-        wget http://s3.amazonaws.com/downloads.basho.com/riak-cs/1.3/1.3.1/rhel/6/riak-cs-1.3.1-1.el6.x86_64.rpm
-        wget http://s3.amazonaws.com/downloads.basho.com/stanchion/1.3/1.3.1/rhel/6/stanchion-1.3.1-1.el6.x86_64.rpm
-        wget http://s3.amazonaws.com/downloads.basho.com/riak-cs-control/1.0/1.0.0/rhel/6/riak-cs-control-1.0.0-1.el6.x86_64.rpm
-        yum localinstall riak-*.rpm stanchion-*.rpm
+### Configure stuff
 
 1. Add this line to /etc/hosts
 
