@@ -54,13 +54,6 @@ And here are the instructions to get everything setup from scratch.
         rsync -a * /var/lib/kafka/
         popd
 
-1. Clone the git repository for druid and checkout a "stable" tag. 
-
-        git clone https://github.com/metamx/druid.git druid
-        cd druid
-        git checkout druid-0.4.8
-        cd ..
-
 1. Install maven
 
         wget http://apache.rediris.es/maven/maven-3/3.0.5/binaries/apache-maven-3.0.5-bin.tar.gz
@@ -72,9 +65,11 @@ And here are the instructions to get everything setup from scratch.
         cat "export PATH=${M2_HOME}/bin:${PATH}" >> /etc/profile.d/maven.sh
         source /etc/profile.d/maven.sh
 
-1. Build druid with:
+1. Clone the git repository for druid, checkout a "stable" tag and build 
 
-        pushd druid	
+        git clone https://github.com/metamx/druid.git druid
+        pushd druid
+        git checkout druid-0.4.8
         export LANGUAGE=C
         export LC_MESSAGE=C
         export LC_ALL=C
