@@ -61,8 +61,8 @@ And here are the instructions to get everything setup from scratch.
         pushd /usr/local
         sudo ln -s apache-maven-3.0.5 maven
         popd
-        cat "export M2_HOME=/usr/local/maven" >> /etc/profile.d/maven.sh
-        cat "export PATH=${M2_HOME}/bin:${PATH}" >> /etc/profile.d/maven.sh
+        echo "export M2_HOME=/usr/local/maven" >> /etc/profile.d/maven.sh
+        echo "export PATH=${M2_HOME}/bin:${PATH}" >> /etc/profile.d/maven.sh
         source /etc/profile.d/maven.sh
 
 1. Clone the git repository for druid, checkout a "stable" tag and build 
@@ -102,7 +102,7 @@ And here are the instructions to get everything setup from scratch.
 
 1. Add this line to /etc/hosts
 
-        cat "127.0.0.1   s3.amazonaws.com bucket.s3.amazonaws.com druid-riak" >> /etc/hosts
+        echo "127.0.0.1   s3.amazonaws.com bucket.s3.amazonaws.com druid-riak" >> /etc/hosts
 
     NOTE: the hostname of the server we setup is druid-riak. Replace with yours.
     NOTE: the bucket name in this case is "bucket", but you might need to update it to your bucket name if you want to use a different bucket name.
