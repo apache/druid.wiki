@@ -146,6 +146,7 @@ This just walks through getting the relevant software installed and running.  Yo
     You can check riak status using:
 
         riak-admin member-status
+        
 
 1. Create riak-cs user and yoink out credentials.
 
