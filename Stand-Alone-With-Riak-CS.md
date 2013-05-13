@@ -125,19 +125,10 @@ This just walks through getting the relevant software installed and running.  Yo
 
 1. Add this line to /etc/hosts
 
-        echo "127.0.0.1   s3.amazonaws.com bucket.s3.amazonaws.com druid-riak" >> /etc/hosts
+        echo "127.0.0.1   s3.amazonaws.com bucket.s3.amazonaws.com `hostname`" >> /etc/hosts
 
     NOTE: the hostname of the server we setup is druid-riak. Replace with yours.
     NOTE: the bucket name in this case is "bucket", but you might need to update it to your bucket name if you want to use a different bucket name.
-
-1. Start MySQL server
-
-        service mysqld start
-        chkconfig mysqld on
-        /usr/bin/mysqladmin -u root password 'riakdruid'
-
-    NOTE: If you don't like "riakdruid" as your password, feel free to change it around.
-    NOTE: If you have used root user to connect to database. It should be changed by other user but I have used this one to simplify it
 
 1. Download and extract run scripts and configuration files: 
 
@@ -197,6 +188,15 @@ This just walks through getting the relevant software installed and running.  Yo
     You can verify that the bucket is created with:
 
         s3cmd ls
+
+1. Start MySQL server
+
+        service mysqld start
+        chkconfig mysqld on
+        /usr/bin/mysqladmin -u root password 'riakdruid'
+
+    NOTE: If you don't like "riakdruid" as your password, feel free to change it around.
+    NOTE: If you have used root user to connect to database. It should be changed by other user but I have used this one to simplify it
 
 1. Start zookeeper and kafka
 
