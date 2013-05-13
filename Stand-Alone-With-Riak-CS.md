@@ -2,6 +2,11 @@ This page describes how to use Riak-CS for deep storage instead of S3.  We are s
 
 This guide provided by Pablo Nebrera, thanks!
 
+    \(
+    curl -H 'Content-Type: application/json' -X POST http://127.0.0.1:8088/riak-cs/user --data '{"email":"example@domain.com", "name":"admin"}' >> /tmp/riak_user.json
+    export RIAK_KEY_ID=`sed 's/.*"key_id":"()".*/\1/'`
+    export RIAK_KEY_SECRET=`sed 's/.*"key_secret":"\([^"]*\)".*/\1/'`
+
 ## The VMWare instance
 
 A VMWare [image](http://static.druid.io/artifacts/vmware/druid_riak.tgz) based on Druid 0.3.27.2 and built according to the instructions below has also been provided by Pablo Nebrera.
@@ -161,8 +166,8 @@ This just walks through getting the relevant software installed and running.  Yo
 1. Create riak-cs user and yoink out credentials.
 
         curl -H 'Content-Type: application/json' -X POST http://127.0.0.1:8088/riak-cs/user --data '{"email":"example@domain.com", "name":"admin"}' >> /tmp/riak_user.json
-        export RIAK_KEY_ID=`sed 's/.*"key_id":"\([^"]*\)".*/\1/'`
-        export RIAK_KEY_SECRET=`sed 's/.*"key_secret":"\([^"]*\)".*/\1/'`
+        export RIAK_KEY_ID=`sed 's/.*"key_id":"([^"]*)".*/\1/'`
+        export RIAK_KEY_SECRET=`sed 's/.*"key_secret":"([^"]*)".*/\1/'`
         sed -i "s/<%=[ ]*@key_id[ ]*%>/${RIAK_KEY_ID}/" /etc/riak-cs/app.config /etc/riak-cs-control/app.config /etc/stanchion/app.config /etc/druid/config.sh /etc/druid/base.properties /root/.s3cfg
         sed -i "s/<%=[ ]*@key_secret[ ]*%>/${RIAL_KEY_SECRET}/' /etc/riak-cs/app.config /etc/riak-cs-control/app.config /etc/stanchion/app.config /etc/druid/config.sh /etc/druid/base.properties /root/.s3cfg
 
