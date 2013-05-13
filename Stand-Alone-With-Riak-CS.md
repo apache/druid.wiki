@@ -133,7 +133,7 @@ This just walks through getting the relevant software installed and running.  Yo
 
         wget http://static.druid.io/artifacts/scripts/druid_scripts_nebrera.tar /
         pushd /
-        tar xzvf ~/druid_scripts_nebrera.tar
+        tar xvf ~/druid_scripts_nebrera.tar
         popd
 
 
