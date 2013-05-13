@@ -6,7 +6,6 @@ h2. Getting Started
 * [[Configuration]]
 * [[Realtime Examples]]
 * "housejester/druid-test-harness":https://github.com/housejester/druid-test-harness
-* [[Druid Personal Demo Cluster]]
 
 h2. Querying
 * [[Querying]]
