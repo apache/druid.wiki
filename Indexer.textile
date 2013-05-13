@@ -23,10 +23,6 @@ Task segments can be retrieved via GET requests to:
 
 When a task is submitted, the coordinator creates a lock over the data source and interval of the task. The coordinator also stores the task is a MySQL database. The database is read at startup time to bootstrap any tasks that may have been submitted to the coordinator but may not yet have been executed.
 
-h2. Worker Node
-
-The worker node executes submitted tasks. It can be started manually via WorkerNode.java or the indexer coordinator can automatically create workers if it is running in remote mode and autoscaling is enabled.
-
 h4. Task Execution
 
 The coordinator retrieves worker setup metadata from the Druid MySQL config table. This metadata contains information about the version of workers to create, the maximum and minimum number of workers in the cluster at one time, and additional information required to automatically create workers.
@@ -72,8 +68,52 @@ An example config for an indexer coordinator node with annotations about what ea
 -Ddruid.merger.hadoopWorkingPath=/tmp/druid-indexing [Only used for local task workers, but is still a required config, this is technically a bug]
 </pre>
 
-
 h4. Console
 
 The indexer console can be used to view pending tasks, running tasks, available workers, and recent worker creation and termination. The console can be accessed at:
 <pre>http://<COORDINATOR_IP>:8080/static/console.html</pre>
+
+h2. Worker Node
+
+The worker node executes submitted tasks. It can be started manually via WorkerNode.java or the indexer coordinator can automatically create workers if it is running in remote mode and autoscaling is enabled.
+
+h4. Configuration
+
+An example config for an worker node with annotations about what each config parameters does is provided below:
+
+*Note: Some of these configurations may change in the nearish future. The indexer was formerly called the merger and not all the configs have been adjusted yet.
+
+<pre>
+-Ddruid.host=localhost:8088 [Host name]
+-Ddruid.port=8088 [Port number]
+-Ddruid.worker.ip=localhost
+-Ddruid.service=druid/sample/scv
+-Ddruid.zk.service.host=10.4.214.175,10.6.134.41,10.140.17.215
+-Ddruid.paths.indexCache=/opt/mnt/persistent/zk_druid/
+-Ddruid.zk.paths.announcementsPath=/fjdev/druid/announcements
+-Ddruid.zk.paths.discoveryPath=/test/discovery
+-Ddruid.zk.paths.indexer.announcementsPath=/fjdev/druid/indexer/announcements
+-Ddruid.zk.paths.indexer.leaderLatchPath=/fjdev/druid/indexer/leaderLatchPath
+-Ddruid.zk.paths.indexer.statusPath=/fjdev/druid/indexer/status
+-Ddruid.zk.paths.indexer.tasksPath=/fjdev/druid/indexer/tasks
+-Ddruid.zk.paths.servedSegmentsPath=/fjdev/druid/servedSegments
+-Dcom.metamx.aws.accessKey=xxxx
+-Dcom.metamx.aws.secretKey=xxxx
+-Ddruid.emitter.period=PT60S
+-Dcom.metamx.emitter.http=false
+-Dcom.metamx.emitter.http.url=http://in.metamx.com/
+-Dcom.metamx.emitter.logging=false
+-Ddruid.database.connectURI=xxxx
+-Ddruid.database.user=metamx
+-Ddruid.database.password=xxxx
+-Ddruid.database.segmentTable=fjdev_segments
+-Ddruid.database.poll.duration=PT1M
+-Ddruid.merger.threads=3
+-Ddruid.merger.taskDir=/opt/mnt/persistent/task/
+-Ddruid.pusher.s3.bucket=metamx-druid-merger
+-Ddruid.pusher.s3.baseKey=fjtest
+-Ddruid.worker.version=0.0.1
+-Ddruid.worker.capacity=1
+-Ddruid.merger.hadoopWorkingPath=/tmp/druid-indexing
+-Ddruid.worker.masterService=druid:fjy:merger
+</pre>
