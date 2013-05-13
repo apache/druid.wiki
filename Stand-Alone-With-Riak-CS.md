@@ -127,7 +127,6 @@ This just walks through getting the relevant software installed and running.  Yo
 
         echo "127.0.0.1   s3.amazonaws.com bucket.s3.amazonaws.com `hostname`" >> /etc/hosts
 
-    NOTE: the hostname of the server we setup is druid-riak. Replace with yours.
     NOTE: the bucket name in this case is "bucket", but you might need to update it to your bucket name if you want to use a different bucket name.
 
 1. Download and extract run scripts and configuration files: 
