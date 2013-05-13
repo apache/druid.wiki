@@ -41,7 +41,7 @@ And here are the instructions to get everything setup from scratch.
 
 1. Install necessary software with yum
 
-        yum install java-1.7.0-openjdk-devel git wget mysql-server
+        yum install -y java-1.7.0-openjdk-devel git wget mysql-server
 
 1. Install kafka and zookeeper:
 
