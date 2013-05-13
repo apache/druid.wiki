@@ -26,7 +26,7 @@ We started with a minimal CentOS installation but you can use any other compatib
 
 This just walks through getting the relevant software installed and running.  You will then need to configure the [[Realtime]] node to take in your data.
 
-And here are the instructions to get everything setup from scratch.
+### Configure System
 
 1. Install `CentOS-6.4-x86_64-minimal.iso` ("RedHat v6.4" is the name of the AWS AMI) or your favorite Linux OS (if you use a different OS, some of the installation instructions for peripheral services might differ, please adjust them according to the system you are using).  The rest of these instructions assume that you have a running instance and are running as the root user.
 
