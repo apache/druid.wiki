@@ -137,24 +137,33 @@ This just walks through getting the relevant software installed and running.  Yo
         popd
 
 
-1. Starting services:
+1. Start Riak in order to create a user:
 
         /etc/init.d/riak start 
         /etc/init.d/riak-cs start
         /etc/init.d/stanchion start
 
-
-1. To check riak you can execute:
+    You can check riak status using:
 
         riak-admin member-status
 
-1. Create riak-cs user:
+1. Create riak-cs user and yoink out credentials.
 
-        curl -H 'Content-Type: application/json' -X POST http://127.0.0.1:8088/riak-cs/user --data '{"email":"example@domain.com", "name":"admin"}'
+        curl -H 'Content-Type: application/json' -X POST http://127.0.0.1:8088/riak-cs/user --data '{"email":"example@domain.com", "name":"admin"}' >> /tmp/riak_user.json
+        export RIAK_KEY_ID=`sed 's/.*"key_id":"\([^"]*\)".*/\1/'`
+        export RIAK_KEY_SECRET=`sed 's/.*"key_secret":"\([^"]*\)".*/\1/'`
+        sed -i "s/<%=[ ]*@key_id[ ]*%>/${RIAK_KEY_ID}/" /etc/riak-cs/app.config /etc/riak-cs-control/app.config /etc/stanchion/app.config /etc/druid/config.sh /etc/druid/base.properties /root/.s3cfg
+        sed -i "s/<%=[ ]*@key_secret[ ]*%>/${RIAL_KEY_SECRET}/' /etc/riak-cs/app.config /etc/riak-cs-control/app.config /etc/stanchion/app.config /etc/druid/config.sh /etc/druid/base.properties /root/.s3cfg
 
-    You will get a result like this
+    This will store the result of creating the user into `/tmp/riak_user.json`.  You can look at it if you are interested.  It will look something like this
 
-        {"email":"example@domain.com","display_name":"example","name":"admin","key_id":"DOXKZYR_QM2S-7HSKAEU","key_secret":"GtvVJow068RM-_viHIYR9DWMAXsFcL1SmjuNfA==","id":"4c5b5468c180f3efafd531b6cd8e2bb24371d99640aad5ced5fbbc0604fc473d","status":"enabled"} 
+        {"email":"example@domain.com",
+         "display_name":"example",
+         "name":"admin",
+         "key_id":"DOXKZYR_QM2S-7HSKAEU",
+         "key_secret":"GtvVJow068RM-_viHIYR9DWMAXsFcL1SmjuNfA==",
+         "id":"4c5b5468c180f3efafd531b6cd8e2bb24371d99640aad5ced5fbbc0604fc473d",
+         "status":"enabled"} 
 
     Copy out the key_id and key_secret.  These are required as your "access key" and "secret key".
 
@@ -163,11 +172,6 @@ This just walks through getting the relevant software installed and running.  Yo
         /etc/init.d/riak-cs stop
         /etc/init.d/stanchion stop
         /etc/init.d/riak stop
-
-1. Replace the key and secret for various files with the following commands (you must swap in your key_id and key_secret):
-
-        sed -i 's/<%=[ ]*@key_id[ ]*%>/your_key_id_here/' /etc/riak-cs/app.config /etc/riak-cs-control/app.config /etc/stanchion/app.config /etc/druid/config.sh /etc/druid/base.properties /root/.s3cfg
-        sed -i 's/<%=[ ]*@key_secret[ ]*%>/your_key_secret_here/' /etc/riak-cs/app.config /etc/riak-cs-control/app.config /etc/stanchion/app.config /etc/druid/config.sh /etc/druid/base.properties /root/.s3cfg
 
 1. Disable anonymous user creation
 
