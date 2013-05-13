@@ -8,8 +8,8 @@ A VMWare [image](http://static.druid.io/artifacts/vmware/druid_riak.tgz) based o
 
 The provided vmware machine has access with the following credentials:
 
-username: root
-password: riakdruid
+    username: root
+    password: riakdruid
 
 
 ## The Setup
@@ -19,11 +19,12 @@ We started with a minimal CentOS installation but you can use any other compatib
 1. A Kafka Broker
 1. A single-node Zookeeper ensemble
 1. A single-node Riak-CS cluster
-1. A Druid Master
-1. A Druid Broker
-1. A Druid Compute
-1. A Druid Realtime node
+1. A Druid [[Master]]
+1. A Druid [[Broker]]
+1. A Druid [[Compute]]
+1. A Druid [[Realtime]]
 
+This just walks through getting the relevant software installed and running.  You will then need to configure the [[Realtime]] node to take in your data.
 
 And here are the instructions to get everything setup from scratch.
 
