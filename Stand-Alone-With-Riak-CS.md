@@ -39,20 +39,23 @@ And here are the instructions to get everything setup from scratch.
         service iptables stop
         chkconfig iptables off
 
+1. Change the limits on the number of open files a process can have:
+
+        cat >> /etc/security/limits.conf <<- _RBEOF_
+        # ulimit settings for Riak CS
+        root soft nofile 65536
+        root hard nofile 65536
+        riak soft nofile 65536
+        riak hard nofile 65536
+        _RBEOF_
+
+        ulimit -n 65536
+
+### Install base software packages
+
 1. Install necessary software with yum
 
         yum install -y java-1.7.0-openjdk-devel git wget mysql-server
-
-1. Install kafka and zookeeper:
-
-        wget http://apache.rediris.es/incubator/kafka/kafka-0.7.2-incubating/kafka-0.7.2-incubating-src.tgz
-        tar zxvf kafka-0.7.2-incubating-src.tgz
-        pushd kafka-0.7.2-incubating-src/
-        ./sbt update 
-        ./sbt package
-        mkdir -p /var/lib/kafka
-        rsync -a * /var/lib/kafka/
-        popd
 
 1. Install maven
 
@@ -64,6 +67,24 @@ And here are the instructions to get everything setup from scratch.
         echo 'export M2_HOME=/usr/local/maven' >> /etc/profile.d/maven.sh
         echo 'export PATH=${M2_HOME}/bin:${PATH}' >> /etc/profile.d/maven.sh
         source /etc/profile.d/maven.sh
+
+1. Install erlang
+
+        wget http://binaries.erlang-solutions.com/rpm/centos/6/x86_64/esl-erlang-R15B01-1.x86_64.rpm
+        yum localinstall esl-erlang-R15B01-1.x86_64.rpm
+
+### Install Services
+
+1. Install kafka and zookeeper:
+
+        wget http://apache.rediris.es/incubator/kafka/kafka-0.7.2-incubating/kafka-0.7.2-incubating-src.tgz
+        tar zxvf kafka-0.7.2-incubating-src.tgz
+        pushd kafka-0.7.2-incubating-src/
+        ./sbt update 
+        ./sbt package
+        mkdir -p /var/lib/kafka
+        rsync -a * /var/lib/kafka/
+        popd
 
 1. Clone the git repository for druid, checkout a "stable" tag and build 
 
@@ -86,11 +107,6 @@ And here are the instructions to get everything setup from scratch.
         tar xzvf s3cmd-1.5.0-alpha3.tar.gz
         cd s3cmd-1.5.0-alpha3
         cp -r s3cmd S3 /usr/local/bin/
-
-1. Install erlang
-
-        wget http://binaries.erlang-solutions.com/rpm/centos/6/x86_64/esl-erlang-R15B01-1.x86_64.rpm
-        yum localinstall esl-erlang-R15B01-1.x86_64.rpm
 
 1. Install riak, riak-cs and stanchion.  Note: riak-cs-control is optional
 
@@ -116,7 +132,6 @@ And here are the instructions to get everything setup from scratch.
     NOTE: If you don't like "riakdruid" as your password, feel free to change it around.
     NOTE: If you have used root user to connect to database. It should be changed by other user but I have used this one to simplify it
 
-
 1. Download and extract run scripts and configuration files: 
 
         wget http://static.druid.io/artifacts/scripts/druid_scripts_nebrera.tar /
@@ -124,18 +139,6 @@ And here are the instructions to get everything setup from scratch.
         tar xzvf druid_scripts_nebrera.tar
         popd
 
-
-1. Change the limits on the number of open files a process can have:
-
-        cat >> /etc/security/limits.conf <<- _RBEOF_
-        # ulimit settings for Riak CS
-        root soft nofile 65536
-        root hard nofile 65536
-        riak soft nofile 65536
-        riak hard nofile 65536
-        _RBEOF_
-
-        ulimit -n 65536
 
 1. Starting services:
 
