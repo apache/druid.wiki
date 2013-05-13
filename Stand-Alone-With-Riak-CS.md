@@ -147,6 +147,16 @@ This just walks through getting the relevant software installed and running.  Yo
 
         riak-admin member-status
         
+    You should expect results like
+
+        Attempting to restart script through sudo -H -u riak
+        ================================= Membership ==================================
+        Status     Ring    Pending    Node
+        -------------------------------------------------------------------------------
+        valid     100.0%      --      'riak@127.0.0.1'
+        -------------------------------------------------------------------------------
+        Valid:1 / Leaving:0 / Exiting:0 / Joining:0 / Down:0
+
 
 1. Create riak-cs user and yoink out credentials.
 
