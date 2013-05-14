@@ -37,7 +37,9 @@ h2. Architecture
 ** [[Master]]
 ** [[Realtime]]
 ** [[Segments]]
-* [[Deep Storage]]
+* External Dependencies
+** [[Deep Storage]]
+** [[MySQL]]
 * [[Concepts and Terminology]]
 
 h2. Development
