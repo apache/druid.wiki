@@ -2,9 +2,9 @@ Druid uses ZooKeeper (ZK) for management of current cluster state.  The operatio
 
 # [[Master]] leader election
 # Segment "publishing" protocol from [[Compute]] and [[Realtime]]
-# Segment Load/Drop communication protocol between [[Master]]<->[[Compute]]
+# Segment Load/Drop communication protocol between [[Master]] and [[Compute]]
 
-h2. Property Configuration
+h3. Property Configuration
 
 ZooKeeper paths are set via the @runtime.properties@ configuration file.  Druid will automatically create paths that do not exist, so typos in config files is a very easy way to become split-brained.
 
@@ -24,13 +24,13 @@ druid.zk.paths.indexer.tasksPath=${druid.zk.paths.base}/indexer/tasks
 druid.zk.paths.indexer.statusPath=${druid.zk.paths.base}/indexer/status
 druid.zk.paths.indexer.leaderLatchPath=${druid.zk.paths.base}/indexer/leaderLatchPath
 
-h2. Master Leader Election
+h3. Master Leader Election
 
 We use the Curator LeadershipLatch recipe to do leader election at path
 
 bc. ${druid.zk.paths.masterPath}/_MASTER
 
-h2. Segment "publishing" protocol from [[Compute]] and [[Realtime]]
+h3. Segment "publishing" protocol from Compute and Realtime
 
 The @announcementsPath@ and @servedSegmentsPath@ are used for this.
 
@@ -48,7 +48,7 @@ bc. ${druid.zk.paths.servedSegmentsPath}/${druid.host}/_segment_identifier_
 
 Nodes like the [[Master]] and [[Broker]] can then watch these paths to see which nodes are currently serving which segments. 
 
-h2. Segment Load/Drop communication protocol between Master<->Compute
+h3. Segment Load/Drop communication protocol between Master<->Compute
 
 The @loadQueuePath@ is used for this.
 
