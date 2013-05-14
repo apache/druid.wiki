@@ -109,7 +109,7 @@ This just walks through getting the relevant software installed and running.  Yo
 
         git clone https://github.com/metamx/druid.git druid
         pushd druid
-        git checkout druid-0.4.8
+        git checkout druid-0.4.12
         export LANGUAGE=C
         export LC_MESSAGE=C
         export LC_ALL=C
