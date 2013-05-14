@@ -104,16 +104,7 @@ h3. Master properties
 
 h3. Zk properties
 
-These properties define the ZK cluster and a number of paths that the various nodes look at to communicate with each other.  More than anything, these properties define a cluster.  All nodes that share these paths will end up as a cluster.  The paths will *not* be automatically created, if they do not yet exist, then the system will not start up (paranoid of typos).
-
-|_. Property |_. Description |_. Default |
-| @druid.zk.service.host@ | ZK quorum IPs; if empty, the use demo mode | none |
-| @druid.zk.paths.announcementsPath@ | ZK path for discovering other nodes within the cluster | none |
-| @druid.zk.paths.loadQueuePath@ | ZK path for segment load/drop protocol between Master/Compute | none |
-| @druid.zk.paths.servedSegmentsPath@ | ZK path for publishing served segments | none |
-| @druid.zk.paths.masterPath@ | ZK path for Master leadership election | none |
-| @druid.zk.paths.indexesPath@ | Legacy path, must be set, but can be ignored | none |
-| @druid.zk.service.connectionTimeout@ | Amount of time to wait before timing out a connection attempt to a ZK node.  Milliseconds. High value means tolerate slow zk nodes, default is to wait about 3 weeks | Integer.MAX_VALUE |
+See [[ZooKeeper]] for a description of these properties.
 
 h3. Service properties
 
