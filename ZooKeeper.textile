@@ -2,7 +2,7 @@ Druid uses ZooKeeper (ZK) for management of current cluster state.  The operatio
 
 # [[Master]] leader election
 # Segment "publishing" protocol from [[Compute]] and [[Realtime]]
-# Segment Load/Drop communication protocol between [[Master]] and [[Compute]]
+# Segment load/drop protocol between [[Master]] and [[Compute]]
 
 h3. Property Configuration
 
@@ -48,7 +48,7 @@ bc. ${druid.zk.paths.servedSegmentsPath}/${druid.host}/_segment_identifier_
 
 Nodes like the [[Master]] and [[Broker]] can then watch these paths to see which nodes are currently serving which segments. 
 
-h3. Segment Load/Drop communication protocol between Master<->Compute
+h3. Segment load/drop protocol between Master and Compute
 
 The @loadQueuePath@ is used for this.
 
