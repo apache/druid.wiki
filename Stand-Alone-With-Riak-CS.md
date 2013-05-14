@@ -176,8 +176,6 @@ This just walks through getting the relevant software installed and running.  Yo
          "id":"4c5b5468c180f3efafd531b6cd8e2bb24371d99640aad5ced5fbbc0604fc473d",
          "status":"enabled"} 
 
-    Copy out the key_id and key_secret.  These are required as your "access key" and "secret key".
-
 1. Stop riak-cs:
 
         /etc/init.d/riak-cs stop
