@@ -24,6 +24,10 @@ druid.zk.paths.indexer.tasksPath=${druid.zk.paths.base}/indexer/tasks
 druid.zk.paths.indexer.statusPath=${druid.zk.paths.base}/indexer/status
 druid.zk.paths.indexer.leaderLatchPath=${druid.zk.paths.base}/indexer/leaderLatchPath
 
+NOTE: We also use Curator's service discovery module to expose some services via zookeeper.  This also uses a zookeeper path, but this path is *not* affected by @druid.zk.paths.base@ and *must* be specified separately.  This property is
+
+bc. druid.zk.paths.discoveryPath
+
 h3. Master Leader Election
 
 We use the Curator LeadershipLatch recipe to do leader election at path
