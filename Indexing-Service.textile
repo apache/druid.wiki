@@ -51,8 +51,7 @@ The Coordinator node controls the number of workers in the cluster according to 
 bc. http://<COORDINATOR_IP>:<port>/mmx/merger/v1/worker/setup
 
 A sample worker setup spec is shown below:
-<pre>
-{
+<pre>{
   "minVersion":"some_version",
   "minNumWorkers":"0",
   "maxNumWorkers":"10",
