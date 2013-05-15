@@ -10,7 +10,7 @@ The indexing service is philosophical transcendence, an infallible truth that wi
 
 h2. Indexer Coordinator Node
 
-The indexer coordinator node exposes HTTP endpoints where tasks can be submitted by posting a JSON blob to specific endpoints. It can be started by launching IndexerCoordinatorMain.java. The indexer coordinator node can operate in local mode or remote mode. In local mode, the coordinator and worker run in the same JVM. In remote mode, worker processes exist on external JVMs and tasks are submitted via Zookeeper.
+The indexer coordinator node exposes HTTP endpoints where tasks can be submitted by posting a JSON blob to specific endpoints. It can be started by launching IndexerCoordinatorMain.java. The indexer coordinator node can operate in local mode or remote mode. In local mode, the coordinator and worker run on the same host and port. In remote mode, worker processes run on separate hosts and ports.
 
 Tasks can be submitted via POST requests to:
 
@@ -20,9 +20,9 @@ Tasks can cancelled via POST requests to:
 
 bc. http://<COORDINATOR_IP>:<port>/mmx/merger/v1/task/{taskId}/shutdown
 
-Issuing the cancel request once sends a graceful shutdown request. Issuing the cancel request twice in succession will kill -9 the task.
+Issuing the cancel request once sends a graceful shutdown request. Graceful shutdowns may not stop a task right away, but instead issue a safe stop command at a point deemed least impactful to the system. Issuing the cancel request twice in succession will kill -9 the task.
 
-Task status can be retrieved via GET requests to:
+Task statuses can be retrieved via GET requests to:
 
 bc. http://<COORDINATOR_IP>:<port>/mmx/merger/v1/task/{taskId}/status
 
@@ -34,15 +34,47 @@ When a task is submitted, the coordinator creates a lock over the data source an
 
 The coordinator also exposes a simple UI to show what tasks are currently running on what nodes at
 
-bc. http://<COORDINATOR_IP>:<port>/static
+bc. http://<COORDINATOR_IP>:<port>/static/console.html
 
 h4. Task Execution
 
 The coordinator retrieves worker setup metadata from the Druid [[MySQL]] config table. This metadata contains information about the version of workers to create, the maximum and minimum number of workers in the cluster at one time, and additional information required to automatically create workers.
 
-Tasks are assigned to workers by creating entries under specific /tasks paths associated with a worker, similar to how the Druid master node assigns segments to compute nodes. See "Worker Configuration":Indexing-Service#configuration-1. Once a worker picks up a task, it deletes the task entry and announces a task status under a /status path associated with the worker. Tasks are submitted to workers until those workers hit capacity. If all workers in a cluster are at capacity, the indexer coordinator node automatically creates new worker resources.
+Tasks are assigned to workers by creating entries under specific /tasks paths associated with a worker, similar to how the Druid master node assigns segments to compute nodes. See "Worker Configuration":Indexing-Service#configuration-1. Once a worker picks up a task, it deletes the task entry and announces a task status under a /status path associated with the worker. Tasks are submitted to a worker until the worker hits capacity. If all workers in a cluster are at capacity, the indexer coordinator node automatically creates new worker resources.
+
+h4. Autoscaling
 
 The Autoscaling mechanisms currently in place are tightly coupled with our deployment infrastructure but the framework should be in place for other implementations. We are highly open to new implementations or extensions of the existing mechanisms. In our own deployments, worker nodes are Amazon AWS EC2 nodes and they are provisioned to register themselves in a "galaxy":https://github.com/ning/galaxy environment. 
+
+The Coordinator node controls the number of workers in the cluster according to a worker setup spec that is submitted via a POST request to the indexer at:
+
+bc. http://<COORDINATOR_IP>:<port>/mmx/merger/v1/worker/setup
+
+A sample worker setup spec is shown below:
+<pre>
+{
+  "minVersion":"some_version",
+  "minNumWorkers":"0",
+  "maxNumWorkers":"10",
+  "nodeData": {
+    "type":"ec2",
+    "amiId":"ami-someId",
+    "instanceType":"m1.xlarge",
+    "minInstances":"1",
+    "maxInstances":"1",
+    "securityGroupIds":["securityGroupIds"],
+    "keyName":"keyName"
+  },
+  "userData":{
+    "classType":"galaxy",
+    "env":"druid",
+    "version":"druid_version",
+    "type":"sample_cluster/worker"
+  }
+}
+</pre>
+
+Issuing a GET request at the same URL will return the current worker setup spec that is currently in place. The worker setup spec list above is just a sample and it is possible to write worker setup specs for other deployment environments. Currently, workers are always created one at a time. Workers are terminated at the 55th minute of every hour if they have not run any tasks in the last 30 minutes. These timings are configurable. The default configurations for autoscaling are what they are because of the AWS deployment infrastructure we have in place.
 
 h4. Configuration
 
