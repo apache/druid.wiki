@@ -34,9 +34,7 @@ Here is the query in the examples/rand subproject (file is query.body), followed
 
 This query could be submitted via curl like so (assuming the query object is in a file "query.json").
 
-```
-curl -X POST "http://host:port/druid/v2/?pretty" -H 'content-type: application/json' -d @query.json
-```
+bc. curl -X POST "http://host:port/druid/v2/?pretty" -H 'content-type: application/json' -d @query.json
 
 The "pretty" query parameter gets the results formatted a bit nicer.
 
