@@ -51,7 +51,7 @@ The Coordinator node controls the number of workers in the cluster according to 
 bc. http://<COORDINATOR_IP>:<port>/mmx/merger/v1/worker/setup
 
 A sample worker setup spec is shown below:
-<pre>{
+<pre><code>{
   "minVersion":"some_version",
   "minNumWorkers":"0",
   "maxNumWorkers":"10",
@@ -71,7 +71,7 @@ A sample worker setup spec is shown below:
     "type":"sample_cluster/worker"
   }
 }
-</pre>
+</code></pre>
 
 Issuing a GET request at the same URL will return the current worker setup spec that is currently in place. The worker setup spec list above is just a sample and it is possible to write worker setup specs for other deployment environments. Currently, workers are always created one at a time. Workers are terminated at the 55th minute of every hour if they have not run any tasks in the last 30 minutes. These timings are configurable. The default configurations for autoscaling are what they are because of the AWS deployment infrastructure we have in place.
 
