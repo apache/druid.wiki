@@ -8,7 +8,7 @@ h3. Property Configuration
 
 ZooKeeper paths are set via the @runtime.properties@ configuration file.  Druid will automatically create paths that do not exist, so typos in config files is a very easy way to become split-brained.
 
-There is a prefix path that is required and can be used as the only path-related zookeeper configuration parameter (everything else will be a default based on the prefix):
+There is a prefix path that is required and can be used as the only (well, kinda, see the note below) path-related zookeeper configuration parameter (everything else will be a default based on the prefix):
 
 bc. druid.zk.paths.base
 
