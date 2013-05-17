@@ -16,6 +16,7 @@ h2. Querying
 * Query Types
 ** [[GroupByQuery]]
 *** [[LimitSpec]]
+** [[SearchQuery]]
 ** [[SegmentMetadataQuery]]
 ** [[TimeBoundaryQuery]]
 ** [[TimeseriesQuery]]
