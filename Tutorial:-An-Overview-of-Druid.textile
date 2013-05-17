@@ -38,7 +38,6 @@ Periodically, you'll also see messages such as:
 
 These messages indicate you are ingesting events. The Druid real time node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. Persisting to disk generates a whole bunch of logs:
 <pre><code>
-013-05-17 23:06:35,928 INFO [chief-twitterstream] druid.examples.twitter.TwitterSpritzerFirehoseFactory - nextRow() has returned 6,000 InputRows
 2013-05-17 23:06:40,918 INFO [chief-twitterstream] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - Submitting persist runnable for dataSource[twitterstream]
 2013-05-17 23:06:40,920 INFO [twitterstream-incremental-persist] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - DataSource[twitterstream], Interval[2013-05-17T23:00:00.000Z/2013-05-18T00:00:00.000Z], persisting Hydrant[FireHydrant{index=com.metamx.druid.index.v1.IncrementalIndex@126212dd, queryable=com.metamx.druid.index.IncrementalIndexSegment@64c47498, count=0}]
 2013-05-17 23:06:40,937 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexMerger - Starting persist for interval[2013-05-17T23:00:00.000Z/2013-05-17T23:07:00.000Z], rows[4,666]
@@ -78,10 +77,10 @@ These messages indicate you are ingesting events. The Druid real time node inges
 2013-05-17 23:06:41,521 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_total_statuses_count_LITTLE_ENDIAN.drd]
 2013-05-17 23:06:41,521 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_tweets_LITTLE_ENDIAN.drd]
 2013-05-17 23:06:41,522 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[time_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,528 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Skipped files[[index.drd, inverted.drd]]
+2013-05-17 23:06:41,528 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Skipped files[index.drd, inverted.drd]
 </code></pre>
 
-If you are interested in the motivations of our real-time architecture, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
+The logs concern building different columns of our data set. If you are interested in the details of our real-time architecture, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
 
 Okay, we know this hasn't been the most interesting information, but things are about to get real. To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
