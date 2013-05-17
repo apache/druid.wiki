@@ -82,3 +82,6 @@ These messages indicate you are ingesting events. The Druid real time node inges
 </code></pre>
 
 If you are interested in the motivations of our real-time architecture, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
+
+Okay, we know this hasn't been the most interesting information, but things are about to get real. To query the real-time node you've spun up, you can issue:
+<pre>./run_example_client.sh</pre>
