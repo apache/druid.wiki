@@ -141,6 +141,8 @@ If you issue the query:
 
 You should hopefully see an answer to our question. Feel free to tweak other query parameters to answer questions you may be thinking of right now.
 
+h2. Additional Information
+
 If you are interested in more information about Druid, including setting up a more sophisticated Druid cluster, please read the other links in our wiki.
 
-That concludes our journey traveler, I hope we can meet again in other adventures!
+That concludes our journey dear traveler, hopefully you learned a thing or two about Druid real-time ingestion, querying Druid, and how Druid can be used to solve problems. I hope we can meet again in other adventures!
