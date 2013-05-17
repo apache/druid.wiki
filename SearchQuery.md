@@ -1,0 +1,1 @@
+A search query is a query against the dimensions indexed by Druid. 
