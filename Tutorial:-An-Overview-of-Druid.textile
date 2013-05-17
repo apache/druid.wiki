@@ -30,3 +30,10 @@ Once the node starts up you will see a bunch of logs about setting up properties
 2013-05-17 23:04:41,578 INFO [Twitter Stream consumer-1[Establishing connection]] druid.examples.twitter.TwitterSpritzerFirehoseFactory - Connected_to_Twitter
 2013-05-17 23:04:41,578 INFO [Twitter Stream consumer-1[Establishing connection]] twitter4j.TwitterStreamImpl - Receiving status stream.
 </code></pre>
+
+Periodically, you'll also see messages such as:
+<pre><code>
+2013-05-17 23:04:59,793 INFO [chief-twitterstream] druid.examples.twitter.TwitterSpritzerFirehoseFactory - nextRow() has returned 1,000 InputRows
+</code></pre>
+
+These messages indicate you are ingesting events. The Druid real time node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the motivations of our real-time architecture, I suggest you read our "White Paper":static.druid.io/docs/druid.pdf.
