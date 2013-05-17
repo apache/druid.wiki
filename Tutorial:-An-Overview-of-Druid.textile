@@ -1,4 +1,4 @@
-Greetings curious traveler! We see you've taken an interest in Druid. That's awesome! Hopefully this tutorial will help  explain some core Druid concepts. We will go through one of the [[Realtime-Examples]] and issue some basic Druid queries. The data source we'll be working with is the "Twitter Spritzer stream":https://dev.twitter.com/docs/streaming-apis/streams/public.
+Greetings curious traveler! We see you've taken an interest in Druid. That's awesome! Hopefully this tutorial will help  explain some core Druid concepts. We will go through one of the [[Realtime-Examples]] and issue some basic Druid queries. The data source we'll be working with is the "Twitter spritzer stream":https://dev.twitter.com/docs/streaming-apis/streams/public.
 
 h2. Setting Up
 
@@ -31,12 +31,12 @@ Once the node starts up you will see a bunch of logs about setting up properties
 2013-05-17 23:04:41,578 INFO [Twitter Stream consumer-1[Establishing connection]] twitter4j.TwitterStreamImpl - Receiving status stream.
 </code></pre>
 
-Periodically, you'll also see messages of the form:
+If you see crazy exceptions, you probably typed in your login information incorrectly. Periodically, you'll also see messages of the form:
 <pre><code>
 2013-05-17 23:04:59,793 INFO [chief-twitterstream] druid.examples.twitter.TwitterSpritzerFirehoseFactory - nextRow() has returned 1,000 InputRows
 </code></pre>
 
-These messages indicate you are ingesting events. The Druid real time node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. Persisting to disk generates a whole bunch of logs:
+These messages indicate you are ingesting events. The Druid real time-node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. Persisting to disk generates a whole bunch of logs:
 <pre><code>
 2013-05-17 23:06:40,918 INFO [chief-twitterstream] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - Submitting persist runnable for dataSource[twitterstream]
 2013-05-17 23:06:40,920 INFO [twitterstream-incremental-persist] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - DataSource[twitterstream], Interval[2013-05-17T23:00:00.000Z/2013-05-18T00:00:00.000Z], persisting Hydrant[FireHydrant{index=com.metamx.druid.index.v1.IncrementalIndex@126212dd, queryable=com.metamx.druid.index.IncrementalIndexSegment@64c47498, count=0}]
@@ -80,7 +80,7 @@ These messages indicate you are ingesting events. The Druid real time node inges
 2013-05-17 23:06:41,528 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Skipped files[index.drd, inverted.drd]
 </code></pre>
 
-The logs concern building different columns of our data set. If you are interested in the details of our real-time architecture, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
+The logs concern building different columns of our data set. If you are interested in the details of our real-time architecture and why we do this, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
 
 Okay, we know this hasn't been the most interesting information, but things are about to get real (-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
@@ -88,3 +88,20 @@ Okay, we know this hasn't been the most interesting information, but things are 
 Select "twitter" once again. This script issues [[GroupByQuery]]s to the twitter data we've been ingesting. The result is completely unreadable unless you are a computer. If you are a computer, well, greetings to you search engine robot. The groupBy query is a bit complicated and we'll return to it later. For the time being, just make sure you are getting some blocks of data back.
 
 h2. Querying Druid
+
+In your favorite editor, create the file:
+<pre>time_boundary_query.body</pre>
+
+Druid queries are JSON blobs which are relatively painless to create programmatically, but an absolute pain to write by hand. So anyway, we are going to create a Druid query by hand.
+<pre><code>{ 
+  “queryType”:”timeBoundary”,
+ ”dataSource”:”twitterstream”
+}
+</code></pre>
+
+The [[TimeBoundaryQuery]] is one of the simplest Druid queries. To run the query, you can issue:
+<pre> curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @time_boundary_query.body</pre>
+
+Hopefully you'll get a JSON object back. That's the result. What information do you think the result is conveying? We'll give you a minute...
+...
+If you said the result is indicating the maximum and minimum timestamps we've seen thus far to a minutely granularity, you are absolutely correct. I can see you are no mere traveler and are legitimately interested in learning about Druid.
