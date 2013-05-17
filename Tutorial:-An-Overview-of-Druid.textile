@@ -58,34 +58,15 @@ These messages indicate you are ingesting events. The Druid real time-node inges
 2013-05-17 23:06:41,438 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Dimension[htags] has null rows.
 2013-05-17 23:06:41,438 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Dimension[htags] has no null value in the dictionary, expanding...
 2013-05-17 23:06:41,502 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[dim_lang.drd]
-2013-05-17 23:06:41,505 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Dimension[lang] is single value, converting...
-2013-05-17 23:06:41,510 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[dim_utc_offset.drd]
-2013-05-17 23:06:41,511 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Dimension[utc_offset] is single value, converting...
-2013-05-17 23:06:41,515 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[index.drd]
-2013-05-17 23:06:41,515 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[inverted.drd]
-2013-05-17 23:06:41,515 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_max_follower_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,518 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_max_friends_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,519 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_max_retweet_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,519 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_max_statuses_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,519 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_min_follower_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,519 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_min_friends_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,520 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_min_retweet_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,520 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_min_statuses_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,520 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_total_follower_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,521 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_total_friends_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,521 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_total_retweet_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,521 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_total_statuses_count_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,521 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[met_tweets_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,522 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Processing file[time_LITTLE_ENDIAN.drd]
-2013-05-17 23:06:41,528 INFO [twitterstream-incremental-persist] com.metamx.druid.index.v1.IndexIO$DefaultIndexIOHandler - Skipped files[index.drd, inverted.drd]
+... ETC
 </code></pre>
 
-The logs concern building different columns of our data set. If you are interested in the details of our real-time architecture and why we do this, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
+The logs are about building different columns, probably not the most exciting stuff (they might as well be in Vulcan) if are you learning about Druid for the first time. Nevertheless, if you are interested in the details of our real-time architecture and why we persist, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
 
-Okay, we know this hasn't been the most interesting information, but things are about to get real (-time). To query the real-time node you've spun up, you can issue:
+Okay, things are about to get real (-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
 
-Select "twitter" once again. This script issues [[GroupByQuery]]s to the twitter data we've been ingesting. The result is completely unreadable unless you are a computer. If you are a computer, well, greetings to you search engine robot. The groupBy query is a bit complicated and we'll return to it later. For the time being, just make sure you are getting some blocks of data back.
+Select "twitter" once again. This script issues [[GroupByQuery]]s to the twitter data we've been ingesting. The result is completely unreadable unless you are a computer. If you are a computer, well, greetings to you search engine robot. The groupBy query is a bit complicated and we'll return to it later. For the time being, just make sure you are getting some blocks of data back. Control+C to break out of the client script.
 
 h2. Querying Druid
 
@@ -122,5 +103,14 @@ We are going to make a slightly more complicated query, the [[TimeseriesQuery]].
 }
 </code></pre>
 
-You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is summing some metrics over some span of time. To issue the query:
+You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is summing over some metrics over some span of time. To issue the query:
 <pre>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</pre>
+
+Once again, you should get a JSON blob of text back with your results. If you issue the query again, you should notice your results updating.
+
+Right now all the results you are getting back are being aggregated into a single timestamp bucket. What if we wanted to see our aggregations on a per minute basis? What field can we change in the query to accomplish this?
+...
+...
+If you loudly exclaimed "we can change granularity to minute", you are absolutely correct again! We can specify different granularities to bucket our results.
+
+
