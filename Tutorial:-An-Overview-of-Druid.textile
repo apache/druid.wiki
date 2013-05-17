@@ -14,3 +14,10 @@ You should see a bunch of files:
 * run_example_server.sh
 * run_example_client.sh
 * LICENSE, config, examples, lib directories
+
+h2. Running Example Scripts
+
+Now that the boring stuff is out of the way, we can actually start doing stuff. You can start a Druid [[Realtime]] node by issuing:
+<pre>./run_example_server.sh</pre>
+
+Select "twitter". You'll need your twitter login information because the public Twitter API only allows one twitter account per standing connection. You can check out the script to make sure we aren't doing anything nefarious.
