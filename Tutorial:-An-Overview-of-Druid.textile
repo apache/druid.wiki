@@ -109,4 +109,27 @@ Right now all the results you are getting back are being aggregated into a singl
 ...
 If you loudly exclaimed "we can change granularity to minute", you are absolutely correct again! We can specify different granularities to bucket our results.
 
+h2. Solving a Problem
 
+One of Druid's main abilities is to provide answers to problems. Let's pose a problem. What if we wanted to know the top hash tags by tweets where the language is english over the last few minutes you've been reading this tutorial? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results....
+...
+...
+... and it turns out we can! Let's create the file:
+<pre>group_by_query.body</pre>
+and put the following in there:
+<pre><code>
+{
+    "queryType": "groupBy",
+    "dataSource": "twitterstream",
+    "granularity": "all",
+    "dimensions": ["htags"],
+    "limitSpec": {"type":"default", "columns":[{"dimension": "tweets", "direction":"DESCENDING"}], "limit":5},
+    "aggregations":[
+      { "type": "longSum", "fieldName": "tweets", "name": "tweets"}
+    ],
+    "filter": {
+      {"type": "selector", "dimension": "lang", "value": "en" }      
+    },
+    "intervals":["2012-10-01T00:00/2020-01-01T00"]
+}
+</code></pre>
