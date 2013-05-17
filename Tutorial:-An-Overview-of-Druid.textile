@@ -133,3 +133,14 @@ and put the following in there:
     "intervals":["2012-10-01T00:00/2020-01-01T00"]
 }
 </code></pre>
+
+Woah! Our query just got a way more complicated. Now we have these [[Filters]] things and this [[LimitSpec]] thing. It turns out the new objects we've introduced to our query can help define the format of our results and answer our question.
+
+If you issue the query:
+<pre> curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</pre>
+
+You should hopefully see an answer to our question. Feel free to tweak other query parameters to answer questions you may be thinking of right now.
+
+If you are interested in more information about Druid, including setting up a more sophisticated Druid cluster, please read the other links in our wiki.
+
+That concludes our journey traveler, I hope we can meet again in other adventures!
