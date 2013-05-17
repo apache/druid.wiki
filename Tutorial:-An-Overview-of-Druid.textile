@@ -7,7 +7,7 @@ We've built a tarball that contains everything you'll need. You'll find it here:
 You can extract the awesomeness within by issuing:
 <pre>tar -zxvf druid-services-0.4.6.tar.gz</pre>
 
-Not too bad so far right? If you cd into the directory:
+Not too lost so far right? That's great! If you cd into the directory:
 <pre>cd druid-services-0.4.6-SNAPSHOT</pre>
 
 You should see a bunch of files:
