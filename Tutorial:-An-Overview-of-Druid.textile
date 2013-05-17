@@ -20,9 +20,9 @@ h2. Running Example Scripts
 Now that the boring stuff is out of the way, we can actually start doing stuff. You can start a Druid [[Realtime]] node by issuing:
 <pre>./run_example_server.sh</pre>
 
-Select "twitter". You'll need your twitter login information because the public Twitter API only allows one twitter account per standing connection. You can check out the script to make sure we aren't doing anything nefarious.
+Select "twitter". You'll need your twitter login information because the public Twitter API only allows one twitter account per standing connection. You can check out the script to make sure we aren't doing anything nefarious like stealing your password and selling into to the Russian mafia.
 
-Once the node starts up you will see a bunch of logs about setting up properties and connecting to the datasource. If everything was successful, you should see messages such as:
+Once the node starts up you will see a bunch of logs about setting up properties and connecting to the data source. If everything was successful, you should see messages of the form:
 <pre><code>
 2013-05-17 23:04:40,934 INFO [main] org.mortbay.log - Started SelectChannelConnector@0.0.0.0:8080
 2013-05-17 23:04:40,935 INFO [main] com.metamx.common.lifecycle.Lifecycle$AnnotationBasedHandler - Invoking start method[public void com.metamx.druid.http.FileRequestLogger.start()] on object[com.metamx.druid.http.FileRequestLogger@42bb0406].
@@ -31,7 +31,7 @@ Once the node starts up you will see a bunch of logs about setting up properties
 2013-05-17 23:04:41,578 INFO [Twitter Stream consumer-1[Establishing connection]] twitter4j.TwitterStreamImpl - Receiving status stream.
 </code></pre>
 
-Periodically, you'll also see messages such as:
+Periodically, you'll also see messages of the form:
 <pre><code>
 2013-05-17 23:04:59,793 INFO [chief-twitterstream] druid.examples.twitter.TwitterSpritzerFirehoseFactory - nextRow() has returned 1,000 InputRows
 </code></pre>
@@ -82,5 +82,9 @@ These messages indicate you are ingesting events. The Druid real time node inges
 
 The logs concern building different columns of our data set. If you are interested in the details of our real-time architecture, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
 
-Okay, we know this hasn't been the most interesting information, but things are about to get real. To query the real-time node you've spun up, you can issue:
+Okay, we know this hasn't been the most interesting information, but things are about to get real (-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
+
+Select "twitter" once again. This script issues [[GroupByQuery]]s to the twitter data we've been ingesting. The result is completely unreadable unless you are a computer. If you are a computer, well, greetings to you search engine robot. The groupBy query is a bit complicated and we'll return to it later. For the time being, just make sure you are getting some blocks of data back.
+
+h2. Querying Druid
