@@ -36,4 +36,4 @@ Periodically, you'll also see messages such as:
 2013-05-17 23:04:59,793 INFO [chief-twitterstream] druid.examples.twitter.TwitterSpritzerFirehoseFactory - nextRow() has returned 1,000 InputRows
 </code></pre>
 
-These messages indicate you are ingesting events. The Druid real time node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the motivations of our real-time architecture, I suggest you read our "White Paper":static.druid.io/docs/druid.pdf.
+These messages indicate you are ingesting events. The Druid real time node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the motivations of our real-time architecture, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
