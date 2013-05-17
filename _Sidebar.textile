@@ -14,10 +14,11 @@ h2. Querying
 ** [[Post Aggregations]]
 ** [[Granularities]]
 * Query Types
-** [[TimeBoundaryQuery]]
-** [[TimeseriesQuery]]
 ** [[GroupByQuery]]
 *** [[LimitSpec]]
+** [[SegmentMetadataQuery]]
+** [[TimeBoundaryQuery]]
+** [[TimeseriesQuery]]
 * [[Libraries]]
 
 h2. Data Ingestion
