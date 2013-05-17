@@ -5,10 +5,10 @@ h2. Setting Up
 We've built a tarball that contains everything you'll need. You'll find it here: "http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz":http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz. Download this bad boy to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
-bc. tar -zxvf druid-services-0.4.6.tar.gz
+<pre>tar -zxvf druid-services-0.4.6.tar.gz</pre>
 
 Not too bad so far right? If you cd into the directory:
-bc. cd druid-services-0.4.6-SNAPSHOT
+<pre>cd druid-services-0.4.6-SNAPSHOT</pre>
 
 You should see a bunch of files:
 * run_example_server.sh
