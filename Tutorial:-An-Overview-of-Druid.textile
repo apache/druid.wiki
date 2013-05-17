@@ -10,6 +10,7 @@ bc. tar -zxvf druid-services-0.4.6.tar.gz
 Not too bad so far right? If you cd into the directory:
 bc. cd druid-services-0.4.6-SNAPSHOT
 
+bc. http://<COORDINATOR_IP>:<port>/mmx/merger/v1/task
 You should see a bunch of files:
 * run_example_server.sh
 * run_example_client.sh
