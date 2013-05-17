@@ -104,4 +104,20 @@ The [[TimeBoundaryQuery]] is one of the simplest Druid queries. To run the query
 
 Hopefully you'll get a JSON object back. That's the result. What information do you think the result is conveying? We'll give you a minute...
 ...
-If you said the result is indicating the maximum and minimum timestamps we've seen thus far to a minutely granularity, you are absolutely correct. I can see you are no mere traveler and are legitimately interested in learning about Druid.
+If you said the result is indicating the maximum and minimum timestamps we've seen thus far to a minutely granularity, you are absolutely correct. I can see you are no mere traveler and you are legitimately interested in learning about Druid. Let's continue our journey.
+
+Return to your favorite editor and create the file:
+<pre> timeseries_query.body</pre>
+
+We are going to make a slightly more complicated query, the [[TimeseriesQuery]]. Copy and paste into the file:
+<pre><code>{
+  "queryType":"timeseries",
+  "dataSource":"twitterstream",
+  "intervals":["2010-01-01/2020-01-01"],
+  "granularity":"all",
+  "aggregations":[
+      { "type": "count", "name": "rows"},
+      { "type": "doubleSum", "fieldName": "tweets", "name": "tweets"}
+  ]
+}
+</code></pre>
