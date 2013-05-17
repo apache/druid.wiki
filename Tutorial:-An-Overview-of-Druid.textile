@@ -121,3 +121,6 @@ We are going to make a slightly more complicated query, the [[TimeseriesQuery]].
   ]
 }
 </code></pre>
+
+You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is summing some metrics over some span of time. To issue the query:
+<pre>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</pre>
