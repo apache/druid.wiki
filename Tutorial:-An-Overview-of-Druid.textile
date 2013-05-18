@@ -2,7 +2,8 @@ Greetings curious traveler! We see you've taken an interest in Druid. That's awe
 
 h2. Setting Up
 
-We've built a tarball that contains everything you'll need. You'll find it here: "http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz":http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz. Download this bad boy to a directory of your choosing.
+We've built a tarball that contains everything you'll need. You'll find it here: "http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz":http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz.
+Download this bad boy to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
 <pre>tar -zxvf druid-services-0.4.6.tar.gz</pre>
@@ -17,12 +18,12 @@ You should see a bunch of files:
 
 h2. Running Example Scripts
 
-So far so good? Cool! Let's start doing stuff. You can start a Druid [[Realtime]] node by issuing:
+Let's start doing stuff. You can start a Druid [[Realtime]] node by issuing:
 <pre>./run_example_server.sh</pre>
 
 Select "twitter". You'll need your twitter login information because the public Twitter API only allows one twitter account per standing connection. You can check out the script to make sure we aren't doing anything nefarious like stealing your password and selling into to the Russian mafia.
 
-Once the node starts up you will see a bunch of logs about setting up properties and connecting to the data source. If everything was successful, you should see messages of the form:
+Once the node starts up you will see a bunch of logs about setting up properties and connecting to the data source. If everything was successful, you should see messages of the form shown below. If you see crazy exceptions, you probably typed in your login information incorrectly.
 <pre><code>
 2013-05-17 23:04:40,934 INFO [main] org.mortbay.log - Started SelectChannelConnector@0.0.0.0:8080
 2013-05-17 23:04:40,935 INFO [main] com.metamx.common.lifecycle.Lifecycle$AnnotationBasedHandler - Invoking start method[public void com.metamx.druid.http.FileRequestLogger.start()] on object[com.metamx.druid.http.FileRequestLogger@42bb0406].
@@ -31,7 +32,7 @@ Once the node starts up you will see a bunch of logs about setting up properties
 2013-05-17 23:04:41,578 INFO [Twitter Stream consumer-1[Establishing connection]] twitter4j.TwitterStreamImpl - Receiving status stream.
 </code></pre>
 
-If you see crazy exceptions, you probably typed in your login information incorrectly. Periodically, you'll also see messages of the form:
+Periodically, you'll also see messages of the form:
 <pre><code>
 2013-05-17 23:04:59,793 INFO [chief-twitterstream] druid.examples.twitter.TwitterSpritzerFirehoseFactory - nextRow() has returned 1,000 InputRows
 </code></pre>
@@ -57,7 +58,7 @@ These messages indicate you are ingesting events. The Druid real time-node inges
 ... ETC
 </code></pre>
 
-The logs are about building different columns, probably not the most exciting stuff (they might as well be in Vulcan) if are you learning about Druid for the first time. Nevertheless, if you are interested in the details of our real-time architecture and why we persist, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
+The logs are about building different columns, probably not the most exciting stuff (they might as well be in Vulcan) if are you learning about Druid for the first time. Nevertheless, if you are interested in the details of our real-time architecture and why we persist indexes to disk, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
 
 Okay, things are about to get real (-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
@@ -69,10 +70,10 @@ h2. Querying Druid
 In your favorite editor, create the file:
 <pre>time_boundary_query.body</pre>
 
-Druid queries are JSON blobs which are relatively painless to create programmatically, but an absolute pain to write by hand. So anyway, we are going to create a Druid query by hand.
+Druid queries are JSON blobs which are relatively painless to create programmatically, but an absolute pain to write by hand. So anyway, we are going to create a Druid query by hand. Add the following to the file you just created:
 <pre><code>{ 
-  “queryType”:”timeBoundary”,
- ”dataSource”:”twitterstream”
+  "queryType"  : "timeBoundary",
+  "dataSource" : "twitterstream"
 }
 </code></pre>
 
@@ -81,12 +82,12 @@ The [[TimeBoundaryQuery]] is one of the simplest Druid queries. To run the query
 
 Hopefully you'll get a JSON object back. That's the result. What information do you think the result is conveying? We'll give you a minute...
 ...
-If you said the result is indicating the maximum and minimum timestamps we've seen thus far to a minutely granularity, you are absolutely correct. I can see you are no mere traveler and you are legitimately interested in learning about Druid. Let's continue our journey.
+If you said the result is indicating the maximum and minimum timestamps we've seen thus far (summarized to a minutely granularity), you are absolutely correct. I can see you are no mere traveler and you are legitimately interested in learning about Druid. Let's continue our journey and dive deeper into the rabbit hole.
 
 Return to your favorite editor and create the file:
-<pre> timeseries_query.body</pre>
+<pre>timeseries_query.body</pre>
 
-We are going to make a slightly more complicated query, the [[TimeseriesQuery]]. Copy and paste into the file:
+We are going to make a slightly more complicated query, the [[TimeseriesQuery]]. Copy and paste the following into the file:
 <pre><code>{
   "queryType":"timeseries",
   "dataSource":"twitterstream",
@@ -99,7 +100,8 @@ We are going to make a slightly more complicated query, the [[TimeseriesQuery]].
 }
 </code></pre>
 
-You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is summing over some metrics over some span of time. To issue the query:
+You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is aggregating some metrics over some span of time. 
+To issue the query and get some results, run the following in your command line:
 <pre>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</pre>
 
 Once again, you should get a JSON blob of text back with your results. If you issue the query again, you should notice your results updating.
@@ -111,14 +113,13 @@ If you loudly exclaimed "we can change granularity to minute", you are absolutel
 
 h2. Solving a Problem
 
-One of Druid's main abilities is to provide answers to problems. Let's pose a problem. What if we wanted to know the top hash tags by tweets where the language is english over the last few minutes you've been reading this tutorial? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results....
+One of Druid's main abilities is to provide answers to problems. Let's pose a problem. What if we wanted to know what the top hash tags are by the number tweets where the language is english over the last few minutes you've been reading this tutorial? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results....
 ...
 ...
 ... and it turns out we can! Let's create the file:
 <pre>group_by_query.body</pre>
 and put the following in there:
-<pre><code>
-{
+<pre><code>{
     "queryType": "groupBy",
     "dataSource": "twitterstream",
     "granularity": "all",
@@ -134,15 +135,15 @@ and put the following in there:
 }
 </code></pre>
 
-Woah! Our query just got a way more complicated. Now we have these [[Filters]] things and this [[LimitSpec]] thing. It turns out the new objects we've introduced to our query can help define the format of our results and answer our question.
+Woah! Our query just got a way more complicated. Now we have these [[Filters]] things and this [[LimitSpec]] thing. Fear not, it turns out the new objects we've introduced to our query can help define the format of our results and provide an answer to our question.
 
 If you issue the query:
 <pre> curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</pre>
 
-You should hopefully see an answer to our question. Feel free to tweak other query parameters to answer questions you may be thinking of right now.
+You should hopefully see an answer to our question. Feel free to tweak other query parameters to answer other questions you may have about the data.
 
 h2. Additional Information
 
 If you are interested in more information about Druid, including setting up a more sophisticated Druid cluster, please read the other links in our wiki.
 
-That concludes our journey dear traveler, hopefully you learned a thing or two about Druid real-time ingestion, querying Druid, and how Druid can be used to solve problems. I hope we can meet again in other adventures!
+That concludes our journey dear traveler, hopefully you learned a thing or two about Druid real-time ingestion, querying Druid, and how Druid can be used to solve problems. If you have additional questions, feel free to post in our "google groups page":http://www.groups.google.com/forum/#!forum/druid-development. I hope we can meet again in other adventures!
