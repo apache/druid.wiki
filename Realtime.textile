@@ -6,6 +6,10 @@ h2. Running
 
 Realtime nodes can be run using the @com.metamx.druid.realtime.RealtimeMain@ class.
 
+h2. Segment Propagation
+
+The segment propagation diagram of real-time data ingestion can be seen "here":https://github.com/metamx/druid/blob/master/doc/segment_propagation.png.
+
 h2. Configuration
 
 Realtime nodes take a mix of base server configuration and spec files that describe how to connect, process and expose the realtime feed.  See [[Configuration]] for information about general server configuration.
