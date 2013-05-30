@@ -1,6 +1,6 @@
 This page discusses how we do versioning and provides information on our stable releases.
 
-h1. Versioning Strategy
+h2. Versioning Strategy
 
 We generally follow "semantic versioning":http://semver.org/.  The general idea is 
 
@@ -14,6 +14,6 @@ One exception for right now, while we are still in major version 0, we are consi
 
 For external deployments, we recommend running the stable release tag.  Releases are considered stable after we have deployed them into our production environment and they have operated bug-free for some time.
 
-h1. Tagging strategy
+h2. Tagging strategy
 
 Tags of the codebase are equivalent to release candidates.  We tag the code every time we want to take it through our release process, which includes some QA cycles and deployments.  So, it is not safe to assume that a tag is a stable release, it is a solidification of the code as it goes through our production QA cycle and deployment.  Tags will never change, but we often go through a number of iterations of tags before actually getting a stable release onto production.  So, it is recommended that if you are not aware of what is on a tag, to stick to the stable releases listed on this page.
