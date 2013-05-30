@@ -1,9 +1,5 @@
 This page discusses how we do versioning and provides information on our stable releases.
 
-h1. Stable Release
-
-The current stable tagged at version "0.4.12.2":https://github.com/metamx/druid/tree/druid-0.4.12.2.
-
 h1. Versioning Strategy
 
 We generally follow "semantic versioning":http://semver.org/.  The general idea is 
