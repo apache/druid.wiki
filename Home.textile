@@ -24,7 +24,7 @@ h2. Key Features
 * *Highly Available* - Druid is used to back SaaS implementations that need to be up all the time. Your data is still available and queryable during system updates. Scale up or down without data loss. 
 * *Scalable* - Existing Druid deployments handle billions of events and terabytes of data per day. Druid is designed to be petabyte scale.
 
-<!--
+notextile. <!--
 h2. Getting Started, Configuration, and Setup
 
 The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See the [[Realtime Examples]] page for how to get started with this key part. If you want to learn more about what is going on in the examples and how to query druid, check out our Getting Started [[Tutorial|Tutorial: An Overview of Druid]].
