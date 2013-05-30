@@ -33,13 +33,14 @@ h2. Querying
 
 h2. Architecture
 * [[Design]]
-* [[Cluster Setup]]
+* [[Segments]]
+** [[Segment Format|Segment Format v9]]
+* Cluster
 ** [[Compute]]
 ** [[Broker]]
 ** [[Master]]
 *** [[Rule Configuration]]
 ** [[Realtime]]
-** [[Segments]]
 * External Dependencies
 ** [[Deep Storage]]
 ** [[MySQL]]
@@ -48,5 +49,3 @@ h2. Architecture
 
 h2. Development
 * [[Versioning and Releases]]
-* [[Contribution/Code Style FAQ]]
-* [[Segment Format|Segment Format v9]]
