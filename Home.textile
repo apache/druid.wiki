@@ -1,20 +1,19 @@
 h1. Druid
 
-Druid is an open source, real-time analytical data store that supports fast ad-hoc queries on large-scale data sets.
+Druid is an open-source analytics database designed for fast ad-hoc queries on large-scale data sets. Druid supports streaming data ingestion and complex data exploration.
 
-* Learn more by reading the "White Paper":http://static.druid.io/docs/druid.pdf
 * Check out some [[Examples|Realtime-Examples]]
+* Try out Druid with our Getting Started [[Tutorial|Tutorial: An Overview of Druid]]
+* Learn more by reading the "White Paper":http://static.druid.io/docs/druid.pdf
 
 h2. Key Features
 
-* *Analytical* - Druid is built for exploratory analytics for OLAP workflows. It supports a variety of filters, aggregators and query types as well as pluggable analytics. Users have developed features such as top K queries and histograms by leveraging Druid's query infrastructure.
-* *Interactive* - Druid users leverage the system for exploratory querying of recently ingested data. Druid's low latency data ingestion framework allows events to be queried milliseconds after they are created. 
+* *Designed for Analytics* - Druid is built for exploratory analytics for OLAP workflows. It supports a variety of filters, aggregators and query types and provides a framework for plugging in new functionality. Users have leveraged Druid's infrastructure to develop features such as top K queries and histograms.
+* *Interactive Queries* - Druid's low latency data ingestion architecture allows events to be queried milliseconds after they are created. Druid's query latency is optimized by only reading and scanning exactly what is needed. Aggregate and filter on data without sitting around waiting for results.
 * *Highly Available* - Druid is used to back SaaS implementations that need to be up all the time. Your data is still available and queryable during system updates. Scale up or down without data loss. 
-* *Predictable/Fast* - Aggregate and filter on data without sitting around waiting for results
-* *Scalable* - Druid handles billions of events and terabytes of data per day and is designed to be petabyte scale.
-* *Efficient* - Druid uses as little storage and CPU as possible. Due to the high data volumes Druid is designed for, efficiency is key to achieving sub-second speeds and effectively managing cost.
+* *Scalable* - Existing Druid deployments handle billions of events and terabytes of data per day. Druid is designed to be petabyte scale.
 
-h2. Why Druid Exists
+h2. Why Druid?
 
 Druid was originally created to resolve query latency issues seen with trying to use Hadoop to power an interactive service. Hadoop has shown the world that it's possible to house your data warehouse on commodity hardware for a fraction of the price of typical solutions.  As people adopt Hadoop for their data warehousing needs, they find two things.
 
@@ -25,11 +24,11 @@ The first one is the joy that everyone feels the first time they get Hadoop runn
 
 Druid is especially useful if you are summarizing your data sets and then querying the summarizations.  If you put your summarizations into Druid, you will get quick queryability out of a system that you can be confident will scale up as your data volumes increase.  Deployments have scaled up to 2TB of data per hour at peak ingested and aggregated in real-time.
 
-We have more details about the general design of the system and why you might want to use it in our [[Design]] doc.
+We have more details about the general design of the system and why you might want to use it in our "White Paper":http://static.druid.io/docs/druid.pdf or in our [[Design]] doc.
 
 h2. Getting Started, Configuration, and Setup
 
-The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See the [[Realtime Examples]] page for how to get started with this key part.  
+The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See the [[Realtime Examples]] page for how to get started with this key part. If you want to learn more about what is going on in the examples and how to query druid, check out our Getting Started [[Tutorial|Tutorial: An Overview of Druid]].
 
 The most basic cluster setup of Druid requires the [[Compute]], [[Broker]] and [[Master]] servers listed above, a MySQL metadata server, and a "ZooKeeper":http://zookeeper.apache.org cluster.  A [[Realtime]] server can be added to enable real time queries.  See [[Cluster Setup]] for more details.
 
@@ -59,7 +58,7 @@ We are also squatting in channel #druid-dev on irc.freenode.net.
 
 On Twitter we are #druidio
 
-If you are interested in contributing to the code, we accept pull requests.  Note, that we have only just completed decoupling our Metamarkets-specific code from the code base and we took some short-cuts in interface design to make it happen.  So, there are a number of interfaces that exist right now which are likely to be in flux.  If you are embedding Druid in your system, it will be safest for the time being to only extend/implement interfaces that this wiki describes, as those are intended as stable (unless otherwise mentioned).
+If you are interested in contributing to the code, we accept pull requests.  Note: we have only just completed decoupling our Metamarkets-specific code from the code base and we took some short-cuts in interface design to make it happen.  So, there are a number of interfaces that exist right now which are likely to be in flux.  If you are embedding Druid in your system, it will be safest for the time being to only extend/implement interfaces that this wiki describes, as those are intended as stable (unless otherwise mentioned).
 
 For issue tracking, we are using the github issue tracker.  Please fill out an issue from the Issues tab on the github screen.
 
