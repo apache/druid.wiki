@@ -47,4 +47,4 @@ h2. Architecture
 * [[Concepts and Terminology]]
 
 h2. Development
-* [[Versioning and Releases]]
+* [[Versioning]]
