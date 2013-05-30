@@ -34,7 +34,6 @@ h2. Querying
 h2. Architecture
 * [[Design]]
 * [[Segments]]
-** [[Segment Format|Segment Format v9]]
 * Cluster
 ** [[Compute]]
 ** [[Broker]]
