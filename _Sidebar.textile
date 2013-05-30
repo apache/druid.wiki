@@ -10,6 +10,11 @@ h2. Getting Started
 * [[Cluster Setup]]
 * [[Configuration]]
 
+h2. Data Ingestion
+* [[Realtime]]
+* [[Batch|Batch Ingestion]]
+* [[Indexing Service]]
+
 h2. Querying
 * [[Querying]]
 ** [[Filters]]
@@ -25,11 +30,6 @@ h2. Querying
 ** [[TimeBoundaryQuery]]
 ** [[TimeseriesQuery]]
 * [[Libraries]]
-
-h2. Data Ingestion
-* [[Realtime]]
-* [[Batch|Batch Ingestion]]
-* [[Indexing Service]]
 
 h2. Architecture
 * [[Design]]
