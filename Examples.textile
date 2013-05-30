@@ -29,6 +29,8 @@ cd druid-services-0.X.X-SNAPSHOT
 
 h2. Twitter Example
 
+For a full tutorial based on the twitter example, check out this [[Tutorial]]. 
+
 Environments are generating ton's of data about everything from what's happening in sensors, to event output from applications in production, and of course AdTech data around clicks, impressions, bids etc. This Example is using a feature of Twitter that allows for sampling of it's stream. We sample the Twitter stream via our "TwitterSpritzerFirehoseFactory":https://github.com/metamx/druid/blob/master/examples/src/main/java/druid/examples/twitter/TwitterSpritzerFirehoseFactory.java class and use it to simulate the kinds of data you might ingest into Druid. Then, with the client part, the sample shows what kinds of analytics explorations you can do during and after the data is loaded.
 
 h3. What you'll learn
@@ -56,8 +58,6 @@ In another terminal window:
 @# type twitter when prompted@
 
 This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways.
-
-For a full tutorial based on the twitter example, check out [[Tutorial]]. 
 
 h2. Rand Example
 
