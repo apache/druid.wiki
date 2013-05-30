@@ -1,7 +1,7 @@
 Druid is an open-source analytics database designed for fast ad-hoc queries on large-scale data sets. Druid supports streaming data ingestion and complex data exploration.
 
-* Check out some [[Examples|Realtime-Examples]]
-* Try out Druid with our Getting Started [[Tutorial|Tutorial: An Overview of Druid]]
+* Check out some [[Examples]]
+* Try out Druid with our Getting Started [[Tutorial]]
 * Learn more by reading the "White Paper":http://static.druid.io/docs/druid.pdf
 
 h2. Why Druid?
