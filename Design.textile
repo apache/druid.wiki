@@ -25,7 +25,7 @@ The node types that currently exist are:
 * *Realtime* nodes ingest data in real-time, they are in charge of listening to a stream of incoming data and making it available immediately inside the Druid system.  As data they have ingested ages, they hand it off to the compute nodes.
 * *Master* nodes act as coordinators.  They look over the grouping of computes and make sure that data is available, replicated and in a generally "optimal" configuration.
 * *Broker* nodes understand the topology of data across all of the other nodes in the cluster and re-write and route queries accordingly
-* *Indexer* nodes form a cluster of workers to load batch and real-time data into the system as well as allow for alterations to the data stored in the system (as of 11/2012, these nodes are still a work in progress)
+* *Indexer* nodes form a cluster of workers to load batch and real-time data into the system as well as allow for alterations to the data stored in the system (also known as the Indexing Service)
 
 This separation allows each node to only care about what it is best at.  By separating Compute and Realtime, we separate the memory concerns of listening on a real-time stream of data and processing it for entry into the system.  By separating the Master and Broker, we separate the needs for querying from the needs for maintaining "good" data distribution across the cluster.
 
@@ -36,7 +36,6 @@ Aside from these nodes, there are 3 external dependencies to the system:
 # A running "ZooKeeper":http://zookeeper.apache.org/ cluster for cluster service discovery and maintenance of current data topology
 # A MySQL instance for maintenance of metadata about the data segments that should be served by the system
 # A "deep storage" LOB store/file system to hold the stored segments
-
 
 h3. Data Storage
 
@@ -73,6 +72,10 @@ A query first enters the Broker, where the broker will match the query with the 
 For filters at a more granular level than what the Broker can prune based on, the indexing structures inside each segment allows the compute nodes to figure out which (if any) rows match the filter set before looking at any row of data.  It can do all of the boolean algebra of the filter on the bitmap indices and never actually look directly at a row of data.
 
 Once it knows the rows that match the current query, it can access the columns it cares about for those rows directly without having to load data that it is just going to throw away.
+
+The following diagram shows the data flow for queries without showing batch indexing:
+
+!https://raw.github.com/metamx/druid/master/doc/data_flow_simple.png(Simple Data Flow)!
 
 h3. In-memory?
 
