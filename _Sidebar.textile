@@ -29,7 +29,6 @@ h2. Querying
 ** [[SegmentMetadataQuery]]
 ** [[TimeBoundaryQuery]]
 ** [[TimeseriesQuery]]
-* [[Libraries]]
 
 h2. Architecture
 * [[Design]]
@@ -48,3 +47,4 @@ h2. Architecture
 
 h2. Development
 * [[Versioning]]
+* [[Libraries]]
