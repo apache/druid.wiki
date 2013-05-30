@@ -39,6 +39,7 @@ h2. Architecture
 ** [[Master]]
 *** [[Rule Configuration]]
 ** [[Realtime]]
+*** [[Firehose]]
 * External Dependencies
 ** [[Deep Storage]]
 ** [[MySQL]]
