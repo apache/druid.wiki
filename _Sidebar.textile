@@ -8,7 +8,6 @@ h2. Getting Started
 * [[Examples]]
 * [[Tutorial]]
 * [[Cluster Setup]]
-** "Housejester's Simple Cluster Setup":https://github.com/housejester/druid-test-harness
 * [[Configuration]]
 
 h2. Querying
@@ -32,16 +31,13 @@ h2. Data Ingestion
 * [[Batch|Batch Ingestion]]
 * [[Indexing Service]]
 
-h2. Configuration
-* [[Configuration]]
-* [[Rule Configuration]]
-
 h2. Architecture
 * [[Design]]
 * [[Cluster Setup]]
 ** [[Compute]]
 ** [[Broker]]
 ** [[Master]]
+*** [[Rule Configuration]]
 ** [[Realtime]]
 ** [[Segments]]
 * External Dependencies
@@ -54,10 +50,3 @@ h2. Development
 * [[Versioning and Releases]]
 * [[Contribution/Code Style FAQ]]
 * [[Segment Format|Segment Format v9]]
-
-h2. Contributing
-* "Mailing List":https://groups.google.com/d/forum/druid-development
-* *IRC* @#druid-dev@ on irc.freenode.net
-* *Twitter* @#druidio@ 
-* [[Libraries]]
-* "About Pull Requests":https://help.github.com/articles/using-pull-requests
