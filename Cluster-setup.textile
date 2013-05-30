@@ -1,15 +1,32 @@
-h1. Cluster composition
+h2. Cluster Composition
 
-h2. Logical Composition
+The durable/persisted data kept by Druid are known as [[Segments]] which can be on local disk and/or in a key-value store like S3 or HDFS.
 
-The general logical composition of a Druid cluster is:
+A druid cluster is composed of various node types or services:
+
+# [[Compute]]
+The workhorse of the cluster, downloads segments and makes them available for querying.
+# [[Broker]]
+The query broker, understands the data topology and routes queries to the correct compute/real-time nodes.
+# [[Master]]
+The coordinator node, makes sure that all segments are being served, replicated and balanced.  General custodian for the cluster
+# [[Real-time]]
+The real-time node ingests data from an event stream, makes the data available for querying, and periodically builds segments to hand off to compute nodes.
+
+The following diagram shows the data flow for queries (without showing batch indexing):
+
+!https://raw.github.com/metamx/druid/master/doc/data_flow_simple.png(Simple Data Flow)!
+
+h2. Setting up a Basic Cluster
+
+The simple composition of a Druid cluster is:
 
 # [[Compute]] daemons (at least 2, but the more, the merrier; reads from block store)
 # [[Master]] daemons (at least one, two for high availability, 3 or more for capacity)
 # [[Broker]] daemons (at least one, two for high availability, 3 or more for capacity)
 # @Zookeeper@ daemons (at least one, 3 for high availability, 5 for jumbo)
 # @MySQL@ (or equiv.) for metadata service (at least one, 2 for a hot backup)
-# blob store for holding data segments (such as S3)
+# A [[Deep Storage]]/block store for holding data segments (such as S3 or HDFS)
 # optional [[Realtime]] (1 or more for real-time data ingestion, writes to block store)
 # optional, periodic or episodic indexer [[Batch-ingestion]] (writes to block store) 
 
