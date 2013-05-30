@@ -1,5 +1,6 @@
 h1. Contents
 * [[Introduction|Home]]
+* [[Support]]
 
 h2. Getting Started
 * [[Cluster Setup]]

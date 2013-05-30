@@ -1,6 +1,11 @@
-Numerous backend engineers at "Metamarkets":http://www.metamarkets.com work on Druid full-time. If you any questions about usage or code, you can write to the mailing list(Google Group):
+Numerous backend engineers at "Metamarkets":http://www.metamarkets.com work on Druid full-time. If you any questions about usage or code, feel free to contact any of us.
 
+h1. Google Groups Mailing List
+
+The best place for questions is through our mailing list:
 "druid-development@googlegroups.com":mailto:druid-development@googlegroups.com
 "https://groups.google.com/d/forum/druid-development":https://groups.google.com/d/forum/druid-development
 
-We are also squatting in channel #druid-dev on irc.freenode.net and on Twitter @druidio.
+h1. IRC
+
+Several of us also hang out channel #druid-dev on irc.freenode.net.
