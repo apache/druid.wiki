@@ -13,7 +13,7 @@ Clone Druid and build it:
 <pre><code>git clone https://github.com/metamx/druid.git druid
 cd druid
 git fetch --tags
-git checkout druid-0.4.12
+git checkout druid-0.4.30
 ./build.sh
 </code></pre>
 
@@ -55,7 +55,9 @@ In another terminal window:
 @./run_example_client.sh@
 @# type twitter when prompted@
 
-This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways. Probably worth reading the [[Querying]] docs. 
+This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways.
+
+For a full tutorial based on the twitter example, check out [[Tutorial]]. 
 
 h2. Rand Example
 

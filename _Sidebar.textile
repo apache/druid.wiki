@@ -5,11 +5,11 @@ h1. Contents
 * [[Contribute]]
 
 h2. Getting Started
+* [[Examples]]
+* [[Tutorial]]
 * [[Cluster Setup]]
 ** "Housejester's Simple Cluster Setup":https://github.com/housejester/druid-test-harness
 * [[Configuration]]
-* [[Realtime Examples]]
-* [[Tutorial: An Overview of Druid]]
 
 h2. Querying
 * [[Querying]]
