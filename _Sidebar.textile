@@ -1,6 +1,6 @@
 h1. Contents
 * [[Introduction|Home]]
-* [[Downloads]]
+* [[Download]]
 * [[Support]]
 * [[Contribute]]
 
