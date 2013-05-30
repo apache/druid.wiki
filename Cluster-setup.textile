@@ -1,63 +1,21 @@
-h2. Cluster Composition
+A Druid cluster consists of various node types that need to be set up depending on your use case. See our [[Design]] docs for a description of the different node types.
 
-The durable/persisted data kept by Druid are known as [[Segments]] which can be on local disk and/or in a key-value store like S3 or HDFS.
+h2. Minimum Physical Layout: Absolute Minimum
 
-A druid cluster is composed of various node types or services:
+As a special case, the absolute minimum setup is one of the standalone examples for realtime ingestion and querying; see [[Examples]] that can easily run on one machine with one core and 1GB RAM. This layout can be set up to try some basic queries with Druid.
 
-# [[Compute]]
-The workhorse of the cluster, downloads segments and makes them available for querying.
-# [[Broker]]
-The query broker, understands the data topology and routes queries to the correct compute/real-time nodes.
-# [[Master]]
-The coordinator node, makes sure that all segments are being served, replicated and balanced.  General custodian for the cluster
-# [[Realtime]]
-The realtime node ingests data from an event stream, makes the data available for querying, and periodically builds segments to hand off to compute nodes.
+h2. Minimum Physical Layout: Experimental Testing with 4GB of RAM
 
-The following diagram shows the data flow for queries (without showing batch indexing):
-
-!https://raw.github.com/metamx/druid/master/doc/data_flow_simple.png(Simple Data Flow)!
-
-h2. Setting up a Basic Cluster
-
-The simple composition of a Druid cluster is:
-
-# [[Compute]] daemons (at least 2, but the more, the merrier; reads from block store)
-# [[Master]] daemons (at least one, two for high availability, 3 or more for capacity)
-# [[Broker]] daemons (at least one, two for high availability, 3 or more for capacity)
-# @Zookeeper@ daemons (at least one, 3 for high availability, 5 for jumbo)
-# @MySQL@ (or equiv.) for metadata service (at least one, 2 for a hot backup)
-# A [[Deep Storage]]/block store for holding data segments (such as S3 or HDFS)
-# optional [[Realtime]] (1 or more for real-time data ingestion, writes to block store)
-# optional, periodic or episodic indexer [[Batch-ingestion]] (writes to block store) 
-
-h2. Sizing for Cores and RAM
-
-The Compute and Broker nodes will use as many cores as are available, depending on usage, so it is best to keep these on dedicated machines.  The upper limit of effectively utilized cores is not well characterized yet and would depend on types of queries, query load, and the schema.  Compute daemons should have a heap a size of at least 1GB per core for normal usage, but could be squeezed into a smaller heap for testing.  Since in-memory caching is essential for good performance, even more RAM is better.  Broker nodes will use RAM for caching, so they do more than just route queries.
-
-The effective utilization of cores by Zookeeper, MySQL, and Master nodes is likely to be between 1 and 2 for each process/daemon, so these could potentially share a machine with lots of cores.  These daemons work with heap a size between 500MB and 1GB.
-
-h2. Storage
-
-Indexed segments should be kept in a permanent store accessible by all nodes like AWS S3 or HDFS or equivalent.  Currently Druid supports S3, but this will be extended soon.
-
-Local disk ("ephemeral" on AWS EC2) for caching is recommended over network mounted storage (example of mounted: AWS EBS, Elastic Block Store) in order to avoid network delays during times of heavy usage.  If your data center is suitably provisioned for networked storage, perhaps with separate LAN/NICs just for storage, then mounted might work fine.
-
-h2. Absolute Minimum Physical Layout
-
-As a special case, the absolute minimum setup is one of the standalone examples for realtime ingestion and querying; see [[Examples]] that can easily run on one machine with one core and 1GB RAM. 
-
-h2. Minimum Physical Layout, for Experimental Testing with 4GB of RAM
-
-A minimal physical layout for a 1 or 2 core machine with 4GB of RAM, no realtime, and single user, experimental use is:
+This layout can be used to load some data from deep storage onto a Druid compute node for the first time. A minimal physical layout for a 1 or 2 core machine with 4GB of RAM is:
 
 # node1: [[Master]] + metadata service + zookeeper + [[Compute]]
 # transient nodes: indexer
 
-The Broker is not required when there is only one Compute (the Compute daemon can service queries directly).  Obviously, more cores, up to 4, will improve single-user request latency performance.
+This setup is only reasonable to prove that a configuration works.  It would not be worthwhile to use this layout for performance measurement. 
 
-This setup is only reasonable to prove that a configuration works.  It would not be worthwhile to use this layout for performance measurement, of course, and the active data set size is minimal. 
+h2. Comfortable Physical Layout: Pilot Project with Multiple Machines
 
-h2. Comfortable Physical Layout, for Pilot Project on AWS-EC2 "small" or larger machines
+_The machine size "flavors" are using AWS/EC2 terminology for descriptive purposes only and is not meant to imply that AWS/EC2 is required or recommended. Another cloud provider or your own hardware can also work._
 
 A minimal physical layout not constrained by cores that demonstrates parallel querying and realtime, using AWS-EC2 "small"/m1.small (one core,  with 1.7GB of RAM) or larger, no realtime, is:
 
@@ -70,29 +28,39 @@ A minimal physical layout not constrained by cores that demonstrates parallel qu
 # node7: [[Realtime]] (m1.small or m1.medium or m1.large)
 # transient nodes: indexer
 
-This layout naturally lends itself to adding more RAM and core to Compute nodes, and to adding many more Compute nodes.  Depending on the actual load, the Master, metadata server, and zookeeper might need to use larger machines.
-
-_The machine size "flavors" are using AWS/EC2 terminology for descriptive purposes only and is not meant to imply that AWS/EC2 is required or recommended. Another cloud provider or your own hardware can also work._
+This layout naturally lends itself to adding more RAM and core to Compute nodes, and to adding many more Compute nodes.  Depending on the actual load, the Master, metadata server, and Zookeeper might need to use larger machines.
 
 h2. High Availability Physical Layout
+
+_The machine size "flavors" are using AWS/EC2 terminology for descriptive purposes only and is not meant to imply that AWS/EC2 is required or recommended. Another cloud provider or your own hardware can also work._
 
 An HA layout allows full rolling restarts and heavy volume:
 
 # node1: [[Master]] (m1.small or m1.medium or m1.large)
-# node2: [[Master]] (m1.small or m1.medium or m1.large)
+# node2: [[Master]] (m1.small or m1.medium or m1.large) (backup)
 # node3: metadata service (c1.medium or m1.large)
-# node4: metadata service (c1.medium or m1.large)
+# node4: metadata service (c1.medium or m1.large) (backup)
 # node5: zookeeper (c1.medium)
 # node6: zookeeper (c1.medium)
 # node7: zookeeper (c1.medium)
 # node8: [[Broker]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
-# node9: [[Broker]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
+# node9: [[Broker]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge) (backup)
 # node10: [[Compute]]  (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
 # node11: [[Compute]]  (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
 # node12: [[Realtime]] (m1.small or m1.medium or m1.large or m2.xlarge or m2.2xlarge or m2.4xlarge)
 # transient nodes: indexer
 
-_The machine size "flavors" are using AWS/EC2 terminology for descriptive purposes only and is not meant to imply that AWS/EC2 is required or recommended. Another cloud provider or your own hardware can also work._
+h2. Sizing for Cores and RAM
+
+The Compute and Broker nodes will use as many cores as are available, depending on usage, so it is best to keep these on dedicated machines. The upper limit of effectively utilized cores is not well characterized yet and would depend on types of queries, query load, and the schema.  Compute daemons should have a heap a size of at least 1GB per core for normal usage, but could be squeezed into a smaller heap for testing.  Since in-memory caching is essential for good performance, even more RAM is better.  Broker nodes will use RAM for caching, so they do more than just route queries.
+
+The effective utilization of cores by Zookeeper, MySQL, and Master nodes is likely to be between 1 and 2 for each process/daemon, so these could potentially share a machine with lots of cores.  These daemons work with heap a size between 500MB and 1GB.
+
+h2. Storage
+
+Indexed segments should be kept in a permanent store accessible by all nodes like AWS S3 or HDFS or equivalent.  Currently Druid supports S3, but this will be extended soon.
+
+Local disk ("ephemeral" on AWS EC2) for caching is recommended over network mounted storage (example of mounted: AWS EBS, Elastic Block Store) in order to avoid network delays during times of heavy usage.  If your data center is suitably provisioned for networked storage, perhaps with separate LAN/NICs just for storage, then mounted might work fine. 
 
 h2. Setup
 
