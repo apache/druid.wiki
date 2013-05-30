@@ -1,17 +1,8 @@
-h1. Druid
-
 Druid is an open-source analytics database designed for fast ad-hoc queries on large-scale data sets. Druid supports streaming data ingestion and complex data exploration.
 
 * Check out some [[Examples|Realtime-Examples]]
 * Try out Druid with our Getting Started [[Tutorial|Tutorial: An Overview of Druid]]
 * Learn more by reading the "White Paper":http://static.druid.io/docs/druid.pdf
-
-h2. Key Features
-
-* *Designed for Analytics* - Druid is built for exploratory analytics for OLAP workflows. It supports a variety of filters, aggregators and query types and provides a framework for plugging in new functionality. Users have leveraged Druid's infrastructure to develop features such as top K queries and histograms.
-* *Interactive Queries* - Druid's low latency data ingestion architecture allows events to be queried milliseconds after they are created. Druid's query latency is optimized by only reading and scanning exactly what is needed. Aggregate and filter on data without sitting around waiting for results.
-* *Highly Available* - Druid is used to back SaaS implementations that need to be up all the time. Your data is still available and queryable during system updates. Scale up or down without data loss. 
-* *Scalable* - Existing Druid deployments handle billions of events and terabytes of data per day. Druid is designed to be petabyte scale.
 
 h2. Why Druid?
 
@@ -26,6 +17,14 @@ Druid is especially useful if you are summarizing your data sets and then queryi
 
 We have more details about the general design of the system and why you might want to use it in our "White Paper":http://static.druid.io/docs/druid.pdf or in our [[Design]] doc.
 
+h2. Key Features
+
+* *Designed for Analytics* - Druid is built for exploratory analytics for OLAP workflows. It supports a variety of filters, aggregators and query types and provides a framework for plugging in new functionality. Users have leveraged Druid's infrastructure to develop features such as top K queries and histograms.
+* *Interactive Queries* - Druid's low latency data ingestion architecture allows events to be queried milliseconds after they are created. Druid's query latency is optimized by only reading and scanning exactly what is needed. Aggregate and filter on data without sitting around waiting for results.
+* *Highly Available* - Druid is used to back SaaS implementations that need to be up all the time. Your data is still available and queryable during system updates. Scale up or down without data loss. 
+* *Scalable* - Existing Druid deployments handle billions of events and terabytes of data per day. Druid is designed to be petabyte scale.
+
+<!--
 h2. Getting Started, Configuration, and Setup
 
 The best place to get started, and for demonstration purposes, is the demo of a Realtime node running standalone.  The query process, index building, and realtime ingestion features are exercised without the complication of multiple processes on multiple machines.  See the [[Realtime Examples]] page for how to get started with this key part. If you want to learn more about what is going on in the examples and how to query druid, check out our Getting Started [[Tutorial|Tutorial: An Overview of Druid]].
@@ -47,22 +46,6 @@ Rapid aggregation, indexing, and querying of recent data.  The indexed segments 
 # [[Batch Ingestion]]
 Using Hadoop batch jobs to aggregate and index historical data.
 
-h2. Contributing and learning more
-
-If you would like to contribute to Druid or have any questions about usage or code, you can write to the mailing list(Google Group):
-
-"druid-development@googlegroups.com":mailto:druid-development@googlegroups.com
-"https://groups.google.com/d/forum/druid-development":https://groups.google.com/d/forum/druid-development
-
-We are also squatting in channel #druid-dev on irc.freenode.net.
-
-On Twitter we are #druidio
-
-If you are interested in contributing to the code, we accept pull requests.  Note: we have only just completed decoupling our Metamarkets-specific code from the code base and we took some short-cuts in interface design to make it happen.  So, there are a number of interfaces that exist right now which are likely to be in flux.  If you are embedding Druid in your system, it will be safest for the time being to only extend/implement interfaces that this wiki describes, as those are intended as stable (unless otherwise mentioned).
-
-For issue tracking, we are using the github issue tracker.  Please fill out an issue from the Issues tab on the github screen.
-
-We also have a [[Libraries]] page that lists external libraries that people have created for working with Druid.
 
 Be sure to look at the [[Concepts and Terminology]] page.
 
@@ -84,3 +67,4 @@ The realtime node is the data pathway for rapid indexing and querying of new dat
 The following diagram shows the data flow for queries without showing batch indexing:
 
 !https://raw.github.com/metamx/druid/master/doc/data_flow_simple.png(Simple Data Flow)!
+-->
