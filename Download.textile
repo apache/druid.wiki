@@ -1,3 +1,5 @@
+A version may be declared as a release candidate if it has been deployed to a sizable production cluster. Release candidates are declared as stable after we feel fairly confident there are no major bugs in the version.
+
 h2. Release Candidate
 
 The release candidate tagged at version "0.4.30":https://github.com/metamx/druid/tree/druid-0.4.30.
