@@ -77,53 +77,39 @@ Issuing a GET request at the same URL will return the current worker setup spec 
 
 h4. Configuration
 
-An example config for an indexer coordinator node with annotations about what each config parameters does is provided below:
-
-*Note: Some of these configurations may change in the nearish future. The indexer was formerly called the merger and not all the configs have been adjusted yet.
+Indexer Coordinator nodes require "basic service configuration":https://github.com/metamx/druid/wiki/Configuration#basic-service-configuration. In addition, there are several extra configurations that are required.
 
 <pre>
--Ddruid.host=localhost:8087
--Ddruid.port=8087
--Ddruid.service=druid/cluster_type/indexer
-
--Ddruid.zk.service.host=0.0.0.0
--Ddruid.zk.paths.base=/druid/indexer
--Ddruid.zk.paths.discoveryPath=/discovery
 -Ddruid.zk.paths.indexer.announcementsPath=/druid/indexer/announcements
 -Ddruid.zk.paths.indexer.leaderLatchPath=/druid/indexer/leaderLatchPath
 -Ddruid.zk.paths.indexer.statusPath=/druid/indexer/status
 -Ddruid.zk.paths.indexer.tasksPath=/druid/demo/indexer/tasks
 
--Ddruid.emitter.period=PT60S
--Dcom.metamx.emitter.http=false
--Dcom.metamx.emitter.http.url=http://metrics.url.com/
--Dcom.metamx.emitter.logging=false
--Ddruid.emitter.timeOut=PT300S
-
--Ddruid.database.connectURI=<URL>
--Ddruid.database.user=<USERNAME>
--Ddruid.database.password=<PASSWORD>
--Ddruid.database.segmentTable=sample_segments
--Ddruid.database.poll.duration=PT1M
-
--Ddruid.merger.runner=remote
--Ddruid.merger.taskDir=/opt/mnt/persistent/task/
--Ddruid.pusher.s3.bucket=some_bucket
--Ddruid.pusher.s3.baseKey=some_key
+-Ddruid.indexer.runner=remote
+-Ddruid.indexer.taskDir=/mnt/persistent/task/
 -Ddruid.indexer.configTable=sample_config
 -Ddruid.indexer.strategy=ec2
 -Ddruid.indexer.workerSetupConfigName=worker_setup
--Ddruid.merger.hadoopWorkingPath=/tmp/druid-indexing
-
--Ddruid.merger.logs.s3bucket=some_bucket
--Ddruid.merger.logs.s3prefix=some_prefix
+-Ddruid.indexer.hadoopWorkingPath=/tmp/druid-indexing
+-Ddruid.indexer.logs.s3bucket=some_bucket
+-Ddruid.indexer.logs.s3prefix=some_prefix
 </pre>
 
+The indexing service requires some additional Zookeeper configs.
+
 |_. Property |_. Description |_. Default |
-| @com.metamx.aws.accessKey@ | The access key to use to access S3. | none |
-| @com.metamx.aws.secretKey@ | The secret key to use to access S3. | none |
-| @druid.pusher.s3.bucket@ | The bucket to store segments, this is used by Realtime and the Indexing service. | none |
-| @druid.pusher.s3.baseKey@ | The base key to use when storing segments, this is used by Realtime and the Indexing service | none |
+| @druid.zk.paths.indexer.announcementsPath@ | The base path where workers announce themselves. | none |
+| @druid.zk.paths.indexer.leaderLatchPath@ | The base that coordinator nodes use to determine a leader. | none |
+| @druid.zk.paths.indexer.statusPath@ | The base path where workers announce task statuses. | none |
+| @druid.zk.paths.indexer.tasksPath@ | The base path where the coordinator assigns new tasks. | none |
+
+There's several additional configs that are required to run tasks.
+
+|_. Property |_. Description |_. Default |
+| @druid.indexer.runner@ | Indicates whether tasks should be run locally or in a distributed environment. "local" or "remote". | local |
+| @druid.zk.paths.indexer.leaderLatchPath@ | The base that coordinator nodes use to determine a leader. | none |
+| @druid.zk.paths.indexer.statusPath@ | The base path where workers announce task statuses. | none |
+| @druid.zk.paths.indexer.tasksPath@ | The base path where the coordinator assigns new tasks. | none |
 
 h4. Console
 
