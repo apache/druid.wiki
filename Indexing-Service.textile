@@ -125,45 +125,12 @@ The worker node executes submitted tasks. It can be started manually via WorkerN
 
 h4. Configuration
 
-An example config for an worker node with annotations about what each config parameters does is provided below:
-
-*Note: Some of these configurations may change in the nearish future. The indexer was formerly called the merger and not all the configs have been adjusted yet.
+Worker nodes require "basic service configuration":https://github.com/metamx/druid/wiki/Configuration#basic-service-configuration. In addition, there are several extra configurations that are required.
 
 <pre>
--Ddruid.host=localhost:8088
--Ddruid.port=8088
--Ddruid.worker.ip=localhost
--Ddruid.service=druid/sample/scv
-
--Ddruid.zk.service.host=0.0.0.0
--Ddruid.paths.indexCache=/mnt/persistent/zk_druid/
--Ddruid.zk.paths.base=/druid
--Ddruid.zk.paths.discoveryPath=/test/discovery
--Ddruid.zk.paths.indexer.announcementsPath=/druid/indexer/announcements
--Ddruid.zk.paths.indexer.statusPath=/druid/indexer/status
--Ddruid.zk.paths.indexer.tasksPath=/druid/indexer/tasks
--Ddruid.zk.paths.servedSegmentsPath=/druid/servedSegments
-
--Dcom.metamx.aws.accessKey=accessKey
--Dcom.metamx.aws.secretKey=secretKey
-
--Ddruid.emitter.period=PT60S
--Dcom.metamx.emitter.http=false
--Dcom.metamx.emitter.http.url=http://metrics.url.com/
--Dcom.metamx.emitter.logging=false
--Ddruid.emitter.timeOut=PT300S
-
--Ddruid.database.connectURI=<URL>
--Ddruid.database.user=username
--Ddruid.database.password=password
--Ddruid.database.segmentTable=segments
--Ddruid.database.poll.duration=PT1M
-
--Ddruid.merger.threads=3
--Ddruid.merger.taskDir=/mnt/persistent/task/
--Ddruid.merger.hadoopWorkingPath=/tmp/druid-indexing
--Ddruid.pusher.s3.bucket=bucket
--Ddruid.pusher.s3.baseKey=baseKey
+-Ddruid.indexer.threads=3
+-Ddruid.indexer.taskDir=/mnt/persistent/task/
+-Ddruid.indexer.hadoopWorkingPath=/tmp/druid-indexing
 
 -Ddruid.worker.version=0
 -Ddruid.worker.capacity=3
