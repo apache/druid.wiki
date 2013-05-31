@@ -33,7 +33,7 @@ h2. Querying
 h2. Architecture
 * [[Design]]
 * [[Segments]]
-* Cluster
+* Node Types
 ** [[Compute]]
 ** [[Broker]]
 ** [[Master]]
