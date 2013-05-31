@@ -8,4 +8,4 @@ The best place for questions is through our mailing list:
 
 h2. IRC
 
-Several of us also hang out channel #druid-dev on irc.freenode.net.
+Several of us also hang out in the channel #druid-dev on irc.freenode.net.
