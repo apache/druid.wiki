@@ -88,8 +88,8 @@ Indexer Coordinator nodes require "basic service configuration":https://github.c
 -Ddruid.indexer.runner=remote
 -Ddruid.indexer.taskDir=/mnt/persistent/task/
 -Ddruid.indexer.configTable=sample_config
--Ddruid.indexer.strategy=ec2
 -Ddruid.indexer.workerSetupConfigName=worker_setup
+-Ddruid.indexer.strategy=ec2
 -Ddruid.indexer.hadoopWorkingPath=/tmp/druid-indexing
 -Ddruid.indexer.logs.s3bucket=some_bucket
 -Ddruid.indexer.logs.s3prefix=some_prefix
@@ -107,9 +107,12 @@ There's several additional configs that are required to run tasks.
 
 |_. Property |_. Description |_. Default |
 | @druid.indexer.runner@ | Indicates whether tasks should be run locally or in a distributed environment. "local" or "remote". | local |
-| @druid.zk.paths.indexer.leaderLatchPath@ | The base that coordinator nodes use to determine a leader. | none |
-| @druid.zk.paths.indexer.statusPath@ | The base path where workers announce task statuses. | none |
-| @druid.zk.paths.indexer.tasksPath@ | The base path where the coordinator assigns new tasks. | none |
+| @druid.indexer.taskDir@ | Intermediate temporary directory that tasks may use. | none |
+| @druid.indexer.configTable@ | The MySQL config table where misc configs live. | none |
+| @druid.indexer.strategy@ | The autoscaling strategy to use. | noop |
+| @druid.indexer.hadoopWorkingPath@ | Intermediate temporary hadoop working directory that certain index tasks may use. | none |
+| @druid.indexer.logs.s3bucket@ | S3 bucket to store logs. | none |
+| @druid.indexer.logs.s3prefix@ | S3 key prefix to store logs. | none |
 
 h4. Console
 
