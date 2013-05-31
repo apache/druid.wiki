@@ -3,7 +3,7 @@ Firehoses describe the data stream source.  They are pluggable and thus the conf
 |_. Field |_. Type |_. Description |_. Required |
 | type | String | Specifies the type of firehose.  Each value will have its own configuration schema, firehoses packaged with Druid are described "here":https://github.com/metamx/druid/wiki/Firehose#available-firehoses | yes |
 
-We describe the configuration of the Kafka firehose from the example (currently, the only one available) below, but check out the [[Firehoses]] page for more information about the various firehoses that are available in Druid.
+We describe the configuration of the Kafka firehose from the example below, but check "here":https://github.com/metamx/druid/wiki/Firehose#available-firehoses for more information about the various firehoses that are available in Druid.
 
 * @consumerProps@ is a map of properties for the Kafka consumer.  The JSON object is converted into a Properties object and passed along to the Kafka consumer.
 * @feed@ is the feed that the Kafka consumer should read from.
