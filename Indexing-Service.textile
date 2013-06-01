@@ -75,6 +75,10 @@ A sample worker setup spec is shown below:
 
 Issuing a GET request at the same URL will return the current worker setup spec that is currently in place. The worker setup spec list above is just a sample and it is possible to write worker setup specs for other deployment environments. Currently, workers are always created one at a time. Workers are terminated at the 55th minute of every hour if they have not run any tasks in the last 30 minutes. These timings are configurable. The default configurations for autoscaling are what they are because of the AWS deployment infrastructure we have in place.
 
+h4. Running
+
+Indexer Coordinator nodes can be run using the @com.metamx.druid.indexing.coordinator.http.IndexerCoordinatorMain@ class.
+
 h4. Configuration
 
 Indexer Coordinator nodes require "basic service configuration":https://github.com/metamx/druid/wiki/Configuration#basic-service-configuration. In addition, there are several extra configurations that are required.
@@ -121,7 +125,11 @@ The indexer console can be used to view pending tasks, running tasks, available 
 
 h2. Worker Node
 
-The worker node executes submitted tasks. It can be started manually via WorkerNode.java or the indexer coordinator can automatically create workers if it is running in remote mode and autoscaling is enabled. Workers run tasks in separate JVMs.
+The worker node executes submitted tasks. Workers run tasks in separate JVMs.
+
+h4. Running
+
+Worker nodes can be run using the @com.metamx.druid.indexing.worker.http.WorkerMain@ class. Worker nodes can automatically be created by the Indexer Coordinator as part of autoscaling.
 
 h4. Configuration
 
