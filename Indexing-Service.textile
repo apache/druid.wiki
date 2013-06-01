@@ -139,4 +139,19 @@ Worker nodes require "basic service configuration":https://github.com/metamx/dru
 
 -Ddruid.indexer.fork.hostpattern=localhost:%d
 -Ddruid.indexer.fork.startport=8088
+-Ddruid.indexer.fork.main=com.metamx.druid.extensions.MmxExecutorMain
+-Ddruid.indexer.fork.opts="-server -Xmx1g -Xms1g -XX:NewSize=256m -XX:MaxNewSize=256m"
+-Ddruid.indexer.chathandler.service=druid:cluster_name:chat:%s
+-Ddruid.indexer.fork.property.druid.worker.ip=<some_ip>
+-Ddruid.indexer.fork.property.druid.worker.version=0
+-Ddruid.indexer.fork.property.druid.worker.masterService=druid:sample_cluster:indexer
+-Ddruid.indexer.fork.property.druid.service=druid/sample_cluster/executor
+
+-Ddruid.indexer.fork.property.druid.monitoring.monitorSystem=false
+-Ddruid.indexer.fork.property.druid.computation.buffer.size=268435456
+-Ddruid.indexer.fork.property.druid.indexer.taskDir=/mnt/persistent/task/
+-Ddruid.indexer.fork.property.druid.processing.formatString=processing-%s
+-Ddruid.indexer.fork.property.druid.processing.numThreads=1
+-Ddruid.indexer.fork.property.druid.server.maxSize=0
+-Ddruid.indexer.fork.property.druid.request.logging.dir=request_logs/
 </pre>
