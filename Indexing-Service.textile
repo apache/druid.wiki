@@ -121,7 +121,7 @@ The indexer console can be used to view pending tasks, running tasks, available 
 
 h2. Worker Node
 
-The worker node executes submitted tasks. It can be started manually via WorkerNode.java or the indexer coordinator can automatically create workers if it is running in remote mode and autoscaling is enabled.
+The worker node executes submitted tasks. It can be started manually via WorkerNode.java or the indexer coordinator can automatically create workers if it is running in remote mode and autoscaling is enabled. Workers run tasks in separate JVMs.
 
 h4. Configuration
 
