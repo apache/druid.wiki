@@ -136,23 +136,19 @@ h4. Configuration
 Worker nodes require "basic service configuration":https://github.com/metamx/druid/wiki/Configuration#basic-service-configuration. In addition, there are several extra configurations that are required.
 
 <pre>
+-Ddruid.worker.version=0
+-Ddruid.worker.capacity=3
+
 -Ddruid.indexer.threads=3
 -Ddruid.indexer.taskDir=/mnt/persistent/task/
 -Ddruid.indexer.hadoopWorkingPath=/tmp/druid-indexing
 
--Ddruid.worker.version=0
--Ddruid.worker.capacity=3
-
 -Ddruid.worker.masterService=druid:sample_cluster:indexer
 
--Ddruid.indexer.fork.hostpattern=localhost:%d
--Ddruid.indexer.fork.startport=8088
--Ddruid.indexer.fork.main=com.metamx.druid.extensions.MmxExecutorMain
+-Ddruid.indexer.fork.hostpattern=<IP>:%d
+-Ddruid.indexer.fork.startport=8080
+-Ddruid.indexer.fork.main=com.metamx.druid.indexing.worker.executor.ExecutorMain
 -Ddruid.indexer.fork.opts="-server -Xmx1g -Xms1g -XX:NewSize=256m -XX:MaxNewSize=256m"
--Ddruid.indexer.chathandler.service=druid:cluster_name:chat:%s
--Ddruid.indexer.fork.property.druid.worker.ip=<some_ip>
--Ddruid.indexer.fork.property.druid.worker.version=0
--Ddruid.indexer.fork.property.druid.worker.masterService=druid:sample_cluster:indexer
 -Ddruid.indexer.fork.property.druid.service=druid/sample_cluster/executor
 
 # These configs are the same configs you would set for basic service configuration, just with a different prefix
@@ -164,3 +160,14 @@ Worker nodes require "basic service configuration":https://github.com/metamx/dru
 -Ddruid.indexer.fork.property.druid.server.maxSize=0
 -Ddruid.indexer.fork.property.druid.request.logging.dir=request_logs/
 </pre>
+
+Many of the configurations for workers are similar to those for basic service configuration":https://github.com/metamx/druid/wiki/Configuration#basic-service-configuration, but with a different config prefix. Below we describe the unique worker configs.
+
+|_. Property |_. Description |_. Default |
+| @druid.worker.version@ | Version identifier for the worker. | 0 |
+| @druid.worker.capacity@ | Maximum number of tasks the worker can accept. | 1 |
+| @druid.indexer.threads@ | Number of processing threads per worker. | 1 |
+| @druid.worker.masterService@ | Name of the indexer coordinator used for service discovery. | none |
+| @druid.indexer.fork.hostpattern@ | The format of the host name. | none |
+| @druid.indexer.fork.startport@ | Port in which child JVM starts from. | none |
+| @druid.indexer.fork.opts@ | JVM options for child JVMs. | none |
