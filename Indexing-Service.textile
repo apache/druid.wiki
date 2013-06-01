@@ -147,6 +147,7 @@ Worker nodes require "basic service configuration":https://github.com/metamx/dru
 -Ddruid.indexer.fork.property.druid.worker.masterService=druid:sample_cluster:indexer
 -Ddruid.indexer.fork.property.druid.service=druid/sample_cluster/executor
 
+# These configs are the same configs you would set for basic service configuration, just with a different prefix
 -Ddruid.indexer.fork.property.druid.monitoring.monitorSystem=false
 -Ddruid.indexer.fork.property.druid.computation.buffer.size=268435456
 -Ddruid.indexer.fork.property.druid.indexer.taskDir=/mnt/persistent/task/
