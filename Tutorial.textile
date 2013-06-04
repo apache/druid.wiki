@@ -78,7 +78,7 @@ Druid queries are JSON blobs which are relatively painless to create programmati
 </code></pre>
 
 The [[TimeBoundaryQuery]] is one of the simplest Druid queries. To run the query, you can issue:
-<pre> curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @time_boundary_query.body</pre>
+<pre><code> curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @time_boundary_query.body</code></pre>
 
 Hopefully you'll get a JSON object back. That's the result. What information do you think the result is conveying? We'll give you a minute...
 ...
@@ -102,7 +102,7 @@ We are going to make a slightly more complicated query, the [[TimeseriesQuery]].
 
 You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is aggregating some metrics over some span of time. 
 To issue the query and get some results, run the following in your command line:
-<pre>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</pre>
+<pre><code>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</code></pre>
 
 Once again, you should get a JSON blob of text back with your results. If you issue the query again, you should notice your results updating.
 
@@ -136,7 +136,7 @@ and put the following in there:
 Woah! Our query just got a way more complicated. Now we have these [[Filters]] things and this [[LimitSpec]] thing. Fear not, it turns out the new objects we've introduced to our query can help define the format of our results and provide an answer to our question.
 
 If you issue the query:
-<pre> curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</pre>
+<pre><code>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</code></pre>
 
 You should hopefully see an answer to our question. Feel free to tweak other query parameters to answer other questions you may have about the data.
 
