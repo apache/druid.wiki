@@ -44,7 +44,7 @@ druid.server.maxSize=300000000000
 
 # ZK quorum IPs
 druid.zk.service.host=
-# ZK path for service discovery within the cluster
+# ZK path prefix for Druid-usage of zookeeper, Druid will create multiple paths underneath this znode
 druid.zk.paths.base=/druid
 # ZK path for discovery, the only path not to default to anything
 druid.zk.paths.discoveryPath=/druid/discoveryPath
