@@ -107,7 +107,7 @@ Select "twitter" once again. This script issues [[GroupByQuery]]s to the twitter
 }
 ```
 
-This is a groupBy query, which you may be familiar with from SQL. We are grouping, or aggregating, via the dimensions field: ["lang", "utc_offset"]. We are filtering via the "lang" dimension, to only look at english tweets. Our aggregations are what we are calculating: a row count, and the sum of the tweets in our data.
+This is a **groupBy** query, which you may be familiar with from SQL. We are grouping, or aggregating, via the **dimensions** field: ["lang", "utc_offset"]. We are **filtering** via the **"lang"** dimension, to only look at english tweets. Our **aggregations** are what we are calculating: a row count, and the sum of the tweets in our data.
 
 The result looks something like this:
 
