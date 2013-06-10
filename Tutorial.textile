@@ -2,6 +2,10 @@ Greetings! We see you've taken an interest in Druid. That's awesome! Hopefully t
 
 h2. Setting Up
 
+There are two ways to setup Druid: download a tarball, or build it from source.
+
+h3. Download a Tarball
+
 We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz.
 Download this bad boy to a directory of your choosing.
 
@@ -15,6 +19,23 @@ You should see a bunch of files:
 * run_example_server.sh
 * run_example_client.sh
 * LICENSE, config, examples, lib directories
+
+h3. Clone and Build from Source
+
+The other way to setup Druid is from source via git. To do so, run these commands:
+
+git clone git@github.com:metamx/druid.git
+cd druid
+git checkout druid-0.4.32-branch
+./build.sh
+
+You should see a bunch of files: 
+
+```
+DruidCorporateCLA.pdf	README			common			examples		indexer			pom.xml			server
+DruidIndividualCLA.pdf	build.sh		doc			group_by.body		install			publications		services
+LICENSE			client			eclipse_formatting.xml	index-common		merger			realtime
+```
 
 h2. Running Example Scripts
 
