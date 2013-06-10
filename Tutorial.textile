@@ -24,10 +24,12 @@ h3. Clone and Build from Source
 
 The other way to setup Druid is from source via git. To do so, run these commands:
 
+```
 git clone git@github.com:metamx/druid.git
 cd druid
 git checkout druid-0.4.32-branch
 ./build.sh
+```
 
 You should see a bunch of files: 
 
