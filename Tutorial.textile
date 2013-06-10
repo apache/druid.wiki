@@ -39,6 +39,10 @@ DruidIndividualCLA.pdf	build.sh		doc			group_by.body		install			publications		se
 LICENSE			client			eclipse_formatting.xml	index-common		merger			realtime
 ```
 
+You can find the example executables in the examples/bin directory:
+* run_example_server.sh
+* run_example_client.sh
+
 h2. Running Example Scripts
 
 Let's start doing stuff. You can start a Druid [[Realtime]] node by issuing:
