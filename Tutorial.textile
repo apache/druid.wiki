@@ -192,7 +192,19 @@ You are probably wondering, what are these [[Granularities]] and [[Aggregations]
 To issue the query and get some results, run the following in your command line:
 <pre><code>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</code></pre>
 
-Once again, you should get a JSON blob of text back with your results. If you issue the query again, you should notice your results updating.
+Once again, you should get a JSON blob of text back with your results, that looks something like this:
+
+```json
+[ {
+  "timestamp" : "2013-06-10T19:09:00.000Z",
+  "result" : {
+    "tweets" : 358562.0,
+    "rows" : 272271
+  }
+} ]
+```
+
+If you issue the query again, you should notice your results updating.
 
 Right now all the results you are getting back are being aggregated into a single timestamp bucket. What if we wanted to see our aggregations on a per minute basis? What field can we change in the query to accomplish this?
 ...
