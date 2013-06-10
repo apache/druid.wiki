@@ -1,4 +1,4 @@
-The LimitSpec provides the functionality to limit the set of results from a groupBy query and sort the results. Available LimitSpecs are:
+The orderBy field provides the functionality to sort and limit the set of results from a groupBy query. Available options are:
 
 h3. DefaultLimitSpec
 
