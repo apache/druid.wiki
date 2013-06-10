@@ -90,7 +90,55 @@ The logs are about building different columns, probably not the most exciting st
 Okay, things are about to get real (-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
 
-Select "twitter" once again. This script issues [[GroupByQuery]]s to the twitter data we've been ingesting. The result is completely unreadable unless you are a computer. If you are a computer, well, greetings to you search engine robot. The groupBy query is a bit complicated and we'll return to it later. For the time being, just make sure you are getting some blocks of data back. If you are having problems, make sure you have "curl":http://curl.haxx.se/ installed. Control+C to break out of the client script.
+Select "twitter" once again. This script issues [[GroupByQuery]]s to the twitter data we've been ingesting. The query looks like this:
+
+```json
+{
+    "queryType": "groupBy",
+    "dataSource": "twitterstream",
+    "granularity": "all",
+    "dimensions": ["lang", "utc_offset"],
+    "aggregations":[
+      { "type": "count", "name": "rows"},
+      { "type": "doubleSum", "fieldName": "tweets", "name": "tweets"}
+    ],
+    "filter": { "type": "selector", "dimension": "lang", "value": "en" },
+    "intervals":["2012-10-01T00:00/2020-01-01T00"]
+}
+```
+
+This is a groupBy query, which you may be familiar with from SQL. We are grouping, or aggregating, via the dimensions field: ["lang", "utc_offset"]. We are filtering via the "lang" dimension, to only look at english tweets. Our aggregations are what we are calculating: a row count, and the sum of the tweets in our data.
+
+The result looks something like this:
+
+```json
+[
+    {
+        "version": "v1",
+        "timestamp": "2012-10-01T00:00:00.000Z",
+        "event": {
+            "utc_offset": "-10800",
+            "tweets": 90,
+            "lang": "en",
+            "rows": 81
+        }
+    },
+    {
+        "version": "v1",
+        "timestamp": "2012-10-01T00:00:00.000Z",
+        "event": {
+            "utc_offset": "-14400",
+            "tweets": 177,
+            "lang": "en",
+            "rows": 154
+        }
+    },
+...
+```
+
+This data, plotted in a time series/distribution, looks something like this:
+
+This groupBy query is a bit complicated and we'll return to it later. For the time being, just make sure you are getting some blocks of data back. If you are having problems, make sure you have "curl":http://curl.haxx.se/ installed. Control+C to break out of the client script.
 
 h2. Querying Druid
 
