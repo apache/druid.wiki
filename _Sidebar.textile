@@ -23,7 +23,7 @@ h2. Querying
 ** [[Granularities]]
 * Query Types
 ** [[GroupByQuery]]
-*** [[LimitSpec]]
+*** [[OrderBy]]
 ** [[SearchQuery]]
 *** [[SearchQuerySpec]]
 ** [[SegmentMetadataQuery]]
