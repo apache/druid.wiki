@@ -31,7 +31,7 @@ h2. Twitter Example
 
 For a full tutorial based on the twitter example, check out this [[Tutorial]]. 
 
-Environments are generating ton's of data about everything from what's happening in sensors, to event output from applications in production, and of course AdTech data around clicks, impressions, bids etc. This Example is using a feature of Twitter that allows for sampling of it's stream. We sample the Twitter stream via our "TwitterSpritzerFirehoseFactory":https://github.com/metamx/druid/blob/master/examples/src/main/java/druid/examples/twitter/TwitterSpritzerFirehoseFactory.java class and use it to simulate the kinds of data you might ingest into Druid. Then, with the client part, the sample shows what kinds of analytics explorations you can do during and after the data is loaded.
+This Example uses a feature of Twitter that allows for sampling of it's stream. We sample the Twitter stream via our "TwitterSpritzerFirehoseFactory":https://github.com/metamx/druid/blob/master/examples/src/main/java/druid/examples/twitter/TwitterSpritzerFirehoseFactory.java class and use it to simulate the kinds of data you might ingest into Druid. Then, with the client part, the sample shows what kinds of analytics explorations you can do during and after the data is loaded.
 
 h3. What you'll learn
 * See how large amounts of data gets ingested into Druid in real-time
@@ -41,23 +41,9 @@ h3. What you need
 * A build of standalone Druid with the Twitter example (see above)
 * A Twitter username and password. 
 
-NOTE: The credentials are saved in the file twitter.properties and this file is removed when the run_server.sh script finishes. If twitter.properties already exists, then run_server.sh will not prompt and will not remove twitter.properties, so you can avoid entering the credentials by copying the twitter.properties to, say, twitter.properties.bak and after run_server.sh finishes (perhaps due via control-C), you can rename twitter.properties.bak to twitter.properties so it can be found next time. 
-
 h3. What you'll do
 
-In a terminal window, start the server with (NOTE: If you are using the cloned Github repository these scripts are in ./examples/bin:  
-
-@./run_example_server.sh@
-@# type twitter when prompted@
-
-This starts Druid with the Twitter stream ingester which immediately starts loading Tweet data.
-
-In another terminal window:  
-
-@./run_example_client.sh@
-@# type twitter when prompted@
-
-This is just a simple script that sends an analytics query to Druid. The client makes a REST request using the program @curl@ which is usually installed on Linux, Unix, and OSX by default. The result of the client query is in JSON format.  You can edit this query to explore the data in interesting ways.
+See [[Tutorial]]
 
 h2. Rand Example
 
