@@ -10,7 +10,7 @@ h2. Segment Propagation
 
 The segment propagation diagram for real-time data ingestion can be seen below:
 
-![Segment Propagation](https://raw.github.com/metamx/druid/master/doc/segment_propagation.png, "Segment Propagation")
+!https://raw.github.com/metamx/druid/master/doc/segment_propagation.png(Segment Propagation)!
 
 h2. Configuration
 
