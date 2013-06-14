@@ -7,3 +7,19 @@ Druid can ingest data in three ways: via Kafka and a realtime node, via the inde
 [KafkaFirehoseFactory](https://github.com/metamx/druid/blob/master/realtime/src/main/java/com/metamx/druid/realtime/firehose/KafkaFirehoseFactory.java) is how druid communicates with Kafka 
 
 ### Booting Kafka
+
+Instructions for booting a Zookeeper and then Kafka cluster are available [here](https://cwiki.apache.org/KAFKA/kafka-08-quick-start.html).
+
+1. Download Apache Kafka 0.7.2 from [http://kafka.apache.org/downloads.html](http://kafka.apache.org/downloads.html)
+```bash
+wget http://apache.spinellicreations.com/incubator/kafka/kafka-0.7.2-incubating/kafka-0.7.2-incubating-src.tgz
+tar -xvzf kafka-0.7.2-incubating-src.tgz
+cd kafka-0.7.2-incubating-src
+./sbt update
+./sbt package
+cat config/zookeeper.properties
+bin/zookeeper-server-start.sh config/zookeeper.properties
+# in a new console
+bin/kafka-server-start.sh config/server.properties
+```
+
