@@ -15,8 +15,14 @@ Instructions for booting a Zookeeper and then Kafka cluster are available [here]
 wget http://apache.spinellicreations.com/incubator/kafka/kafka-0.7.2-incubating/kafka-0.7.2-incubating-src.tgz
 tar -xvzf kafka-0.7.2-incubating-src.tgz
 cd kafka-0.7.2-incubating-src
+```
+2. Build Kafka
+```bash
 ./sbt update
 ./sbt package
+```
+3. Boot Kafka
+```bash
 cat config/zookeeper.properties
 bin/zookeeper-server-start.sh config/zookeeper.properties
 # in a new console
