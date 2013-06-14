@@ -1,0 +1,1 @@
+Once you have a realtime node working, it is time to load your own data to see how Druid performs.
