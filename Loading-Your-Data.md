@@ -4,6 +4,6 @@ Druid can ingest data in three ways: via Kafka and a realtime node, via the inde
 
 ## Loading Data with Kafka ##
 
-KafkaFirehoseFactory is how druid communicates with Kafka https://github.com/metamx/druid/blob/master/realtime/src/main/java/com/metamx/druid/realtime/firehose/KafkaFirehoseFactory.java
+[KafkaFirehoseFactory](https://github.com/metamx/druid/blob/master/realtime/src/main/java/com/metamx/druid/realtime/firehose/KafkaFirehoseFactory.java) is how druid communicates with Kafka 
 
 ### Booting Kafka
