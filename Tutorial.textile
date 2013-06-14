@@ -48,7 +48,11 @@ h2. Running Example Scripts
 Let's start doing stuff. You can start a Druid [[Realtime]] node by issuing:
 <pre>./run_example_server.sh</pre>
 
-Select "twitter". You'll need your twitter login information because the public Twitter API only allows one twitter account per standing connection. You can check out the script to make sure we aren't doing anything nefarious like stealing your password and selling into to the Russian mafia.
+Select "twitter". 
+
+You'll need to register a new application with the twitter API, which only takes a minute. Go to [https://twitter.com/oauth_clients/new](https://twitter.com/oauth_clients/new) and fill out the form and submit. Don't worry, the home page and callback url can be anything. This will generate keys for the Twitter example application. Take note of the values for consumer key/secret and access token/secret.
+
+Enter your credentials when prompted.
 
 Once the node starts up you will see a bunch of logs about setting up properties and connecting to the data source. If everything was successful, you should see messages of the form shown below. If you see crazy exceptions, you probably typed in your login information incorrectly.
 <pre><code>
