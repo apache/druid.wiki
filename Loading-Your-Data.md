@@ -38,7 +38,11 @@ bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic test
 ```
 foo
 ```
-2. Launch the realtime node
+2. Create a valid realtime configuration file similar to this:
+```json
+{ }
+```
+3. Launch the realtime node
 ```bash
 java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/:druid-services/target/druid-services-*-selfcontained.jar \
 com.metamx.druid.realtime.RealtimeMain
