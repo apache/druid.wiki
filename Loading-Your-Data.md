@@ -4,7 +4,7 @@ Druid can ingest data in three ways: via Kafka and a realtime node, via the inde
 
 ## Loading Data with Kafka ##
 
-[KafkaFirehoseFactory](https://github.com/metamx/druid/blob/master/realtime/src/main/java/com/metamx/druid/realtime/firehose/KafkaFirehoseFactory.java) is how druid communicates with Kafka 
+[KafkaFirehoseFactory](https://github.com/metamx/druid/blob/master/realtime/src/main/java/com/metamx/druid/realtime/firehose/KafkaFirehoseFactory.java) is how druid communicates with Kafka. Using this [[Firehose]] with the right configuration, we can import data into Druid in realtime without writing any code.
 
 ### Booting Kafka
 
@@ -40,7 +40,38 @@ foo
 ```
 2. Create a valid realtime configuration file similar to this:
 ```json
-{ }
+[{
+    "schema": {
+        "dataSource": "randseq",
+        "aggregators": [
+            {"type": "count", "name": "events"},
+            {"type": "doubleSum", "name": "outColumn", "fieldName": "inColumn"}
+        ],
+        "indexGranularity": "minute",
+        "shardSpec": {"type": "none"}
+    },
+
+    "config": {
+        "maxRowsInMemory": 50000,
+        "intermediatePersistPeriod": "PT10m"
+    },
+
+    "firehose": {
+        "type": "rand",
+        "sleepUsec": 100000,
+        "maxGeneratedRows": 5000000,
+        "seed": 0,
+        "nTokens": 255,
+        "nPerSleep": 3
+    },
+
+    "plumber": {
+        "type": "realtime",
+        "windowPeriod": "PT5m",
+        "segmentGranularity": "hour",
+        "basePersistDirectory": "/tmp/example/rand_realtime/basePersist"
+    }
+}]
 ```
 3. Launch the realtime node
 ```bash
