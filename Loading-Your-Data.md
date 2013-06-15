@@ -29,3 +29,15 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 bin/kafka-server-start.sh config/server.properties
 ```
 
+### Launching a Realtime Node
+
+1. Create a valid configuration file similar to this:
+
+```
+foo
+```
+
+2. Launch the realtime node
+```bash
+java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/:druid-services/target/druid-services-*-selfcontained.jar com.metamx.druid.realtime.RealtimeMain
+```
