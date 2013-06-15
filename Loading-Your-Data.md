@@ -28,7 +28,10 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 # in a new console
 bin/kafka-server-start.sh config/server.properties
 ```
-
+4. Launch the console producer (so you can type in JSON kafka messages in a bit)
+```bash
+bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic test
+```
 ### Launching a Realtime Node
 
 1. Create a valid configuration file similar to this:
