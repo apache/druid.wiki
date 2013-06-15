@@ -36,7 +36,20 @@ bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic test
 
 1. Create a valid configuration file similar to this:
 ```
-foo
+druid.host=127.0.0.1
+druid.port=8080
+
+com.metamx.emitter.logging=true
+
+druid.processing.formatString=processing_%s
+druid.processing.numThreads=1
+druid.processing.buffer.sizeBytes=10000000
+
+#emitting, opaque marker
+druid.service=example
+
+druid.request.logging.dir=/tmp/example/log
+druid.realtime.specFile=realtime.spec
 ```
 2. Create a valid realtime configuration file similar to this:
 ```json
