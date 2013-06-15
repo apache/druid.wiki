@@ -8,7 +8,7 @@ Druid can ingest data in three ways: via Kafka and a realtime node, via the inde
 
 ### Booting Kafka
 
-Instructions for booting a Zookeeper and then Kafka cluster are available [here](https://cwiki.apache.org/KAFKA/kafka-08-quick-start.html).
+Instructions for booting a Zookeeper and then Kafka cluster are available [here](http://kafka.apache.org/07/quickstart.html).
 
 1. Download Apache Kafka 0.7.2 from [http://kafka.apache.org/downloads.html](http://kafka.apache.org/downloads.html)
 ```bash
