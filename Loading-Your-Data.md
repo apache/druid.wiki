@@ -88,7 +88,7 @@ druid.database.connectURI=
                  "feed" : "druidtest",
                  "parser" : { "timestampSpec" : { "column" : "utcdt", "format" : "iso" },
                               "data" : { "format" : "json" },
-                              "dimensionExclusions" : ["value"] } },
+                              "dimensionExclusions" : ["wp"] } },
   "plumber" : { "type" : "realtime",
                 "windowPeriod" : "PT10m",
                 "segmentGranularity":"hour",
