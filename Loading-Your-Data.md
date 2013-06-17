@@ -34,7 +34,7 @@ bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic druidtest
 ```
 ### Launching a Realtime Node
 
-1. Create a valid configuration file similar to this:
+1. Create a valid configuration file similar to this called runtime.properties:
 ```
 druid.host=127.0.0.1
 druid.port=8080
@@ -51,7 +51,7 @@ druid.service=example
 druid.request.logging.dir=/tmp/example/log
 druid.realtime.specFile=realtime.spec
 ```
-2. Create a valid realtime configuration file similar to this:
+2. Create a valid realtime configuration file similar to this called realtime.spec:
 ```json
 [{
   "schema" : { "dataSource":"druidtest",
