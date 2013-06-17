@@ -151,3 +151,7 @@ curl -X POST "http://localhost:8080/druid/v2/?pretty" \
   }
 } ]
 ```
+
+## Loading Data with the HadoopDruidIndexer ##
+
+Historical data can be loaded via a Hadoop job.
