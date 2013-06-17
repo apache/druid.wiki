@@ -30,7 +30,7 @@ bin/kafka-server-start.sh config/server.properties
 ```
 4. Launch the console producer (so you can type in JSON kafka messages in a bit)
 ```bash
-bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic test
+bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic druidtest
 ```
 ### Launching a Realtime Node
 
@@ -70,10 +70,10 @@ druid.realtime.specFile=realtime.spec
                                      "fetch.size" : "1048586",
                                      "autooffset.reset" : "largest",
                                      "autocommit.enable" : "false" },
-                 "feed" : "topic-pixel-local",
+                 "feed" : "druidtest",
                  "parser" : { "timestampSpec" : { "column" : "utcdt", "format" : "iso" },
                               "data" : { "format" : "json" },
-                              "dimensionExclusions" : ["deleteme"] } },
+                              "dimensionExclusions" : ["value"] } },
   "plumber" : { "type" : "realtime",
                 "windowPeriod" : "PT10m",
                 "segmentGranularity":"hour",
