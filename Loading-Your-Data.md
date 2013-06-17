@@ -138,3 +138,14 @@ com.metamx.druid.realtime.RealtimeMain
 curl -X POST "http://localhost:8080/druid/v2/?pretty" \
 -H 'content-type: application/json' -d @query.body
 ```
+8. View Result!
+```json
+[ {
+  "timestamp" : "2010-01-01T01:01:00.000Z",
+  "result" : {
+    "imps" : 20,
+    "wp" : 60000.0,
+    "rows" : 5
+  }
+} ]
+```
