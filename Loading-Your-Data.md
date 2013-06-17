@@ -158,4 +158,6 @@ Historical data can be loaded via a Hadoop job.
 
 The setup for a single node, 'standalone' Hadoop cluster is available at [http://hadoop.apache.org/docs/stable/single_node_setup.html](http://hadoop.apache.org/docs/stable/single_node_setup.html).
 
-1. 
+### Launch a Historical Node ###
+1. Create a configuration file
+2. Launch
