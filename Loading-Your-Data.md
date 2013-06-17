@@ -95,7 +95,7 @@ druid.database.connectURI=
                 "windowPeriod" : "PT10m",
                 "segmentGranularity":"hour",
                 "basePersistDirectory" : "/tmp/realtime/basePersist",
-                "rejectionPolicy": {"type": "messageTime"} } }
+                "rejectionPolicy": {"type": "messageTime"} }
 
 }]
 ```
