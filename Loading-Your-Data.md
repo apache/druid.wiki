@@ -94,7 +94,8 @@ druid.database.connectURI=
   "plumber" : { "type" : "realtime",
                 "windowPeriod" : "PT10m",
                 "segmentGranularity":"hour",
-                "basePersistDirectory" : "/tmp/realtime/basePersist" }
+                "basePersistDirectory" : "/tmp/realtime/basePersist",
+                "rejectionPolicy": {"type": "messageTime"} } }
 
 }]
 ```
