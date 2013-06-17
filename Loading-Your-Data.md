@@ -103,3 +103,11 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
 -classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:. \
 com.metamx.druid.realtime.RealtimeMain
 ```
+4. Paste data into the Kafka console producer
+```json
+{"utcdt": "2010-01-01T01:01:01", "wp": 1000, "gender": "male", "age": 100}
+{"utcdt": "2010-01-01T01:01:02", "wp": 2000, "gender": "female", "age": 50}
+{"utcdt": "2010-01-01T01:01:03", "wp": 3000, "gender": "male", "age": 20}
+{"utcdt": "2010-01-01T01:01:04", "wp": 4000, "gender": "female", "age": 30}
+{"utcdt": "2010-01-01T01:01:05", "wp": 5000, "gender": "male", "age": 40}
+```
