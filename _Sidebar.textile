@@ -9,6 +9,7 @@ h2. Getting Started
 * [[Tutorial]]
 * [[Cluster Setup]]
 * [[Configuration]]
+* [[Loading Your Data]]
 
 h2. Data Ingestion
 * [[Realtime]]
