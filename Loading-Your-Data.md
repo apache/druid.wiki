@@ -154,4 +154,8 @@ curl -X POST "http://localhost:8080/druid/v2/?pretty" \
 
 ## Loading Data with the HadoopDruidIndexer ##
 
-Historical data can be loaded via a Hadoop job.
+Historical data can be loaded via a Hadoop job. 
+
+The setup for a single node, 'standalone' Hadoop cluster is available at [http://hadoop.apache.org/docs/stable/single_node_setup.html](http://hadoop.apache.org/docs/stable/single_node_setup.html).
+
+1. 
