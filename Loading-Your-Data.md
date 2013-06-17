@@ -132,5 +132,6 @@ com.metamx.druid.realtime.RealtimeMain
 ```
 7. Submit the query via curl
 ```bash
-curl -X POST "http://localhost:8080/druid/v2/?pretty" -H 'content-type: application/json' -d @query.body
+curl -X POST "http://localhost:8080/druid/v2/?pretty" \
+-H 'content-type: application/json' -d @query.body
 ```
