@@ -98,6 +98,7 @@ druid.database.connectURI=
 ```
 3. Launch the realtime node
 ```bash
-java -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp compute/:druid-services/target/druid-services-*-selfcontained.jar \
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -Ddruid.realtime.specFile=realtime.spec \
+-classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:. \
 com.metamx.druid.realtime.RealtimeMain
 ```
