@@ -115,8 +115,10 @@ com.metamx.druid.realtime.RealtimeMain
 {"utcdt": "2010-01-01T01:01:05", "wp": 5000, "gender": "male", "age": 40}
 ```
 5. Watch the events as they are ingested by Druid's realtime node
-```json
-{"utcdt": "2010-01-01T01:01:01", "wp": 1000, "gender": "male", "age": 100}
+```bash
+...
+2013-06-17 21:41:55,569 INFO [Global--0] com.metamx.emitter.core.LoggingEmitter - Event [{"feed":"metrics","timestamp":"2013-06-17T21:41:55.569Z","service":"example","host":"127.0.0.1","metric":"events/processed","value":5,"user2":"druidtest"}]
+...
 ```
 6. In a new console, edit a file called query.body:
 ```json
