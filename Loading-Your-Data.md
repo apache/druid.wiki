@@ -151,6 +151,7 @@ curl -X POST "http://localhost:8080/druid/v2/?pretty" \
   }
 } ]
 ```
+Now you're ready for [[Querying Your Data]]!
 
 ## Loading Data with the HadoopDruidIndexer ##
 
