@@ -54,36 +54,31 @@ druid.realtime.specFile=realtime.spec
 2. Create a valid realtime configuration file similar to this:
 ```json
 [{
-    "schema": {
-        "dataSource": "randseq",
-        "aggregators": [
-            {"type": "count", "name": "events"},
-            {"type": "doubleSum", "name": "outColumn", "fieldName": "inColumn"}
-        ],
-        "indexGranularity": "minute",
-        "shardSpec": {"type": "none"}
-    },
+  "schema" : { "dataSource":"druidtest",
+               "aggregators":[ {"type":"count", "name":"impressions"},
+                                  {"type":"doubleSum","name":"wp","fieldName":"wp"}],
+               "indexGranularity":"minute",
+           "shardSpec" : { "type": "none" } },
+  "config" : { "maxRowsInMemory" : 500000,
+               "intermediatePersistPeriod" : "PT10m" },
+  "firehose" : { "type" : "kafka-0.7.2",
+                 "consumerProps" : { "zk.connect" : "localhost:2181",
+                                     "zk.connectiontimeout.ms" : "15000",
+                                     "zk.sessiontimeout.ms" : "15000",
+                                     "zk.synctime.ms" : "5000",
+                                     "groupid" : "topic-pixel-local",
+                                     "fetch.size" : "1048586",
+                                     "autooffset.reset" : "largest",
+                                     "autocommit.enable" : "false" },
+                 "feed" : "topic-pixel-local",
+                 "parser" : { "timestampSpec" : { "column" : "utcdt", "format" : "iso" },
+                              "data" : { "format" : "json" },
+                              "dimensionExclusions" : ["deleteme"] } },
+  "plumber" : { "type" : "realtime",
+                "windowPeriod" : "PT10m",
+                "segmentGranularity":"hour",
+                "basePersistDirectory" : "/tmp/realtime/basePersist" }
 
-    "config": {
-        "maxRowsInMemory": 50000,
-        "intermediatePersistPeriod": "PT10m"
-    },
-
-    "firehose": {
-        "type": "rand",
-        "sleepUsec": 100000,
-        "maxGeneratedRows": 5000000,
-        "seed": 0,
-        "nTokens": 255,
-        "nPerSleep": 3
-    },
-
-    "plumber": {
-        "type": "realtime",
-        "windowPeriod": "PT5m",
-        "segmentGranularity": "hour",
-        "basePersistDirectory": "/tmp/example/rand_realtime/basePersist"
-    }
 }]
 ```
 3. Launch the realtime node
