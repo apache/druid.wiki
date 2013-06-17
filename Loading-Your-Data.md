@@ -115,7 +115,22 @@ com.metamx.druid.realtime.RealtimeMain
 ```json
 {"utcdt": "2010-01-01T01:01:01", "wp": 1000, "gender": "male", "age": 100}
 ```
-6. In a new console, query the realtime node with your data in it
+6. In a new console, edit a file called query.body:
+```json
+{
+    "queryType": "groupBy",
+    "dataSource": "druidtest",
+    "granularity": "all",
+    "dimensions": [],
+    "aggregations": [
+        { "type": "count", "name": "rows" },
+        {"type": "longSum", "name": "imps", "fieldName": "impressions"},
+        {"type": "doubleSum", "name": "wp", "fieldName": "wp"}
+    ],
+    "intervals": ["2010-01-01T00:00/2020-01-01T00"]
+}
+```
+7. Submit the query via curl
 ```bash
-
+curl -X POST "http://localhost:8080/druid/v2/?pretty" -H 'content-type: application/json' -d @query.body
 ```
