@@ -170,9 +170,9 @@ mysql -u root
 GRANT ALL ON druid.* TO 'druid'@'localhost' IDENTIFIED BY 'diurd';
 CREATE database druid;
 ```
-
+The [[Master]] node will create the tables it needs based on its configuration.
 ### Launch a Master Node ###
-
+If you've already setup a realtime node, be aware that although you can run multiple node types on one physical computer, you must assign them unique ports. Having used 8080 for the [[Realtime]] node, we use 8081 for the [[Master]].
 1. Setup a configuration file called runtime.properties similar to:
 ```bash
 druid.host=127.0.0.1
