@@ -298,5 +298,51 @@ We can use the same records we have been, in a file called records.json:
 
 ### Run the Hadoop Job ###
 
-Now its time to run the Hadoop [[Batch-ingestion]] job, which will fill a historical [[Compute]] node with data.
+Now its time to run the Hadoop [[Batch-ingestion]] job, HadoopDruidIndexer, which will fill a historical [[Compute]] node with data. First we'll need to configure the job.
 
+1. Create a config called batchConfig.json similar to:
+```json
+{
+  "dataSource": "the_data_source",
+  "timestampColumn": "ts",
+  "timestampFormat": "<iso, millis, posix, auto or any Joda time format>",
+  "dataSpec": {
+    "format": "<csv, tsv, or json>",
+    "columns": ["ts", "column_1", "column_2", "column_3", "column_4", "column_5"],
+    "dimensions": ["column_1", "column_2", "column_3"]
+  },
+  "granularitySpec": {
+    "type":"uniform",
+    "intervals":["<ISO8601 interval:http://en.wikipedia.org/wiki/ISO_8601#Time_intervals>"],
+    "gran":"day"
+  },
+  "pathSpec": { "type": "granularity",
+                "dataGranularity": "hour",
+                "inputPath": "s3n://billy-bucket/the/data/is/here",
+                "filePattern": ".*" },
+  "rollupSpec": { "aggs": [
+                    { "type": "count", "name":"event_count" },
+                    { "type": "doubleSum", "fieldName": "column_4", "name": "revenue" },
+                    { "type": "longSum", "fieldName" : "column_5", "name": "clicks" }
+                  ],
+                  "rollupGranularity": "minute"},
+  "workingPath": "/tmp/path/on/hdfs",
+  "segmentOutputPath": "s3n://billy-bucket/the/segments/go/here",
+  "leaveIntermediate": "false",
+  "partitionsSpec": {
+    "targetPartitionSize": 5000000
+  },
+  "updaterJobSpec": {
+    "type":"db",
+    "connectURI":"jdbc:mysql://localhost:7980/test_db",
+    "user":"username",
+    "password":"passmeup",
+    "segmentTable":"segments"
+  }
+}
+
+```
+2. Now run the job, with the config pointing at batchConfig.json:
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -Ddruid.realtime.specFile=realtime.spec -classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar com.metamx.druid.indexer.HadoopDruidIndexerMain batchConfig.json
+```
