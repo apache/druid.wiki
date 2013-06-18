@@ -2,11 +2,19 @@ Once you have a realtime node working, it is time to load your own data to see h
 
 Druid can ingest data in three ways: via Kafka and a realtime node, via the indexing service, and via the Hadoop batch loader. Data is ingested in realtime using a [[Firehose]].
 
+## Create Config Directories ##
+```bash
+mkdir config
+mkdir config/realtime
+mkdir config/master
+mkdir config/compute
+```
+
 ## Loading Data with Kafka ##
 
 [KafkaFirehoseFactory](https://github.com/metamx/druid/blob/master/realtime/src/main/java/com/metamx/druid/realtime/firehose/KafkaFirehoseFactory.java) is how druid communicates with Kafka. Using this [[Firehose]] with the right configuration, we can import data into Druid in realtime without writing any code. To load data to a realtime node via Kafka, we'll first need to initialize Zookeeper and Kafka, and then configure and initialize a [[Realtime]] node.
 
-### Booting Kafka
+### Booting Kafka ###
 
 Instructions for booting a Zookeeper and then Kafka cluster are available [here](http://kafka.apache.org/07/quickstart.html).
 
@@ -34,7 +42,7 @@ bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic druidtest
 ```
 ### Launching a Realtime Node
 
-1. Create a valid configuration file similar to this called runtime.properties:
+1. Create a valid configuration file similar to this called config/realtime/runtime.properties:
 ```
 druid.host=127.0.0.1
 druid.port=8080
@@ -103,7 +111,7 @@ druid.database.connectURI=
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
 -Ddruid.realtime.specFile=realtime.spec \
--classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:. \
+-classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/realtime \
 com.metamx.druid.realtime.RealtimeMain
 ```
 4. Paste data into the Kafka console producer
@@ -175,7 +183,7 @@ The [[Master]] node will create the tables it needs based on its configuration.
 ### Launch a Master Node ###
 If you've already setup a realtime node, be aware that although you can run multiple node types on one physical computer, you must assign them unique ports. Having used 8080 for the [[Realtime]] node, we use 8081 for the [[Master]].
 
-1. Setup a configuration file called runtime.properties similar to:
+1. Setup a configuration file called config/master/runtime.properties similar to:
 ```bash
 druid.host=127.0.0.1
 druid.port=8081
@@ -221,7 +229,7 @@ druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
 -Ddruid.realtime.specFile=realtime.spec \
--classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:. \
+-classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/master \
 com.metamx.druid.http.MasterMain
 ```
 
