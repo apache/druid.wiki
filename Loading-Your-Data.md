@@ -209,6 +209,11 @@ druid.database.connectURI=jdbc:mysql://localhost:3306/druid
 druid.zk.paths.discoveryPath=/druid/discoveryPath
 druid.database.ruleTable=rules
 druid.database.configTable=config
+
+# Path on local FS for storage of segments; dir will be created if needed
+druid.paths.indexCache=/tmp/druid/indexCache
+# Path on local FS for storage of segment metadata; dir will be created if needed
+druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
 ```
 2. Launch the [[Master]] node
 ```bash
