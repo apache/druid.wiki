@@ -171,6 +171,44 @@ GRANT ALL ON druid.* TO 'druid'@'localhost' IDENTIFIED BY 'diurd';
 CREATE database druid;
 ```
 
+### Launch a Master Node ###
+
+Setup a configuration file called runtime.properties similar to:
+
+```bash
+druid.host=127.0.0.1
+druid.port=8080
+
+com.metamx.emitter.logging=true
+
+druid.processing.formatString=processing_%s
+druid.processing.numThreads=1
+druid.processing.buffer.sizeBytes=10000000
+
+#emitting, opaque marker
+druid.service=example
+
+druid.request.logging.dir=/tmp/example/log
+druid.realtime.specFile=realtime.spec
+com.metamx.emitter.logging=true
+com.metamx.emitter.logging.level=info
+
+# below are dummy values when operating a realtime only node
+druid.processing.numThreads=3
+
+com.metamx.aws.accessKey=dummy_access_key
+com.metamx.aws.secretKey=dummy_secret_key
+druid.pusher.s3.bucket=dummy_s3_bucket
+
+druid.zk.service.host=localhost
+druid.server.maxSize=300000000000
+druid.zk.paths.base=/druid
+druid.database.segmentTable=prod_segments
+druid.database.user=user
+druid.database.password=diurd
+druid.database.connectURI=
+```
+
 ### Launch a Historical Node ###
 1. Create a configuration file
 2. Launch
