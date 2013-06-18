@@ -238,7 +238,7 @@ com.metamx.druid.http.MasterMain
 1. Create a configuration file in config/compute/runtime.properties similar to:
 ```bash
 druid.host=127.0.0.1
-druid.port=8081
+druid.port=8082
 
 com.metamx.emitter.logging=true
 
