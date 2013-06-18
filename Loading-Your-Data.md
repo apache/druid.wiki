@@ -276,6 +276,9 @@ druid.database.configTable=config
 druid.paths.indexCache=/tmp/druid/indexCache
 # Path on local FS for storage of segment metadata; dir will be created if needed
 druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
+# Setup local storage mode
+druid.pusher.local.storageDirectory=/tmp/druid/localStorage
+druid.pusher.local=true
 ```
 2. Launch the compute node:
 ```bash
