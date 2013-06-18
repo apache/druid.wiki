@@ -161,7 +161,15 @@ The setup for a single node, 'standalone' Hadoop cluster is available at [http:/
 
 ### Setup MySQL ###
 1. If you don't already have it, download MySQL Community Server here: [http://dev.mysql.com/downloads/mysql/](http://dev.mysql.com/downloads/mysql/)
-2. 
+2. Install MySQL
+3. Create a druid user and database
+```bash
+mysql -u root
+```
+```sql
+GRANT ALL ON druid.* TO 'druid'@'localhost' IDENTIFIED BY 'diurd';
+CREATE database druid;
+```
 
 ### Launch a Historical Node ###
 1. Create a configuration file
