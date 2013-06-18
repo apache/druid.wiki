@@ -306,44 +306,38 @@ Now its time to run the Hadoop [[Batch-ingestion]] job, HadoopDruidIndexer, whic
 1. Create a config called batchConfig.json similar to:
 ```json
 {
-  "dataSource": "the_data_source",
-  "timestampColumn": "ts",
-  "timestampFormat": "<iso, millis, posix, auto or any Joda time format>",
+  "dataSource": "druidtest",
+  "timestampColumn": "utcdt",
+  "timestampFormat": "iso",
   "dataSpec": {
-    "format": "<csv, tsv, or json>",
-    "columns": ["ts", "column_1", "column_2", "column_3", "column_4", "column_5"],
-    "dimensions": ["column_1", "column_2", "column_3"]
+    "format": "json",
+    "dimensions": ["gender", "age"]
   },
   "granularitySpec": {
     "type":"uniform",
-    "intervals":["<ISO8601 interval:http://en.wikipedia.org/wiki/ISO_8601#Time_intervals>"],
-    "gran":"day"
+    "intervals":["2010-01-01/PT1H"],
+    "gran":"hour"
   },
-  "pathSpec": { "type": "granularity",
-                "dataGranularity": "hour",
-                "inputPath": "s3n://billy-bucket/the/data/is/here",
-                "filePattern": ".*" },
-  "rollupSpec": { "aggs": [
-                    { "type": "count", "name":"event_count" },
-                    { "type": "doubleSum", "fieldName": "column_4", "name": "revenue" },
-                    { "type": "longSum", "fieldName" : "column_5", "name": "clicks" }
-                  ],
+  "pathSpec": { "type": "static",
+                "paths": "/Users/rjurney/Software/druid/records.json" },
+  "rollupSpec": { "aggs":[ {"type":"count", "name":"impressions"},
+                           {"type":"doubleSum","name":"wp","fieldName":"wp"}
+                           ],
                   "rollupGranularity": "minute"},
-  "workingPath": "/tmp/path/on/hdfs",
-  "segmentOutputPath": "s3n://billy-bucket/the/segments/go/here",
+  "workingPath": "/tmp/working_path",
+  "segmentOutputPath": "/tmp/segments",
   "leaveIntermediate": "false",
   "partitionsSpec": {
     "targetPartitionSize": 5000000
   },
   "updaterJobSpec": {
     "type":"db",
-    "connectURI":"jdbc:mysql://localhost:7980/test_db",
-    "user":"username",
-    "password":"passmeup",
-    "segmentTable":"segments"
+    "connectURI":"jdbc:mysql://localhost:3306/druid",
+    "user":"druid",
+    "password":"diurd",
+    "segmentTable":"prod_segments"
   }
 }
-
 ```
 2. Now run the job, with the config pointing at batchConfig.json:
 ```bash
