@@ -207,6 +207,7 @@ druid.database.segmentTable=prod_segments
 druid.database.user=druid
 druid.database.password=diurd
 druid.database.connectURI=jdbc:mysql://localhost:3306/druid
+ruid.zk.paths.discoveryPath=/druid/discoveryPath
 ```
 
 ### Launch a Historical Node ###
