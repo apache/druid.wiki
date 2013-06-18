@@ -177,7 +177,7 @@ CREATE database druid;
 
 ```bash
 druid.host=127.0.0.1
-druid.port=8080
+druid.port=8081
 
 com.metamx.emitter.logging=true
 
@@ -207,7 +207,9 @@ druid.database.segmentTable=prod_segments
 druid.database.user=druid
 druid.database.password=diurd
 druid.database.connectURI=jdbc:mysql://localhost:3306/druid
-ruid.zk.paths.discoveryPath=/druid/discoveryPath
+druid.zk.paths.discoveryPath=/druid/discoveryPath
+druid.database.ruleTable=rules
+druid.database.configTable=config
 ```
 
 ### Launch a Historical Node ###
