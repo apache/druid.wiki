@@ -284,3 +284,5 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
 -classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/compute \
 com.metamx.druid.http.ComputeMain
 ```
+
+### Run the Hadoop Job ###
