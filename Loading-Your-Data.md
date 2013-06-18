@@ -173,7 +173,7 @@ CREATE database druid;
 
 ### Launch a Master Node ###
 
-Setup a configuration file called runtime.properties similar to:
+1. Setup a configuration file called runtime.properties similar to:
 
 ```bash
 druid.host=127.0.0.1
@@ -204,9 +204,9 @@ druid.zk.service.host=localhost
 druid.server.maxSize=300000000000
 druid.zk.paths.base=/druid
 druid.database.segmentTable=prod_segments
-druid.database.user=user
+druid.database.user=druid
 druid.database.password=diurd
-druid.database.connectURI=
+druid.database.connectURI=jdbc:mysql://localhost:3306/druid
 ```
 
 ### Launch a Historical Node ###
