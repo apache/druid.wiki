@@ -174,7 +174,6 @@ CREATE database druid;
 ### Launch a Master Node ###
 
 1. Setup a configuration file called runtime.properties similar to:
-
 ```bash
 druid.host=127.0.0.1
 druid.port=8081
@@ -210,6 +209,13 @@ druid.database.connectURI=jdbc:mysql://localhost:3306/druid
 druid.zk.paths.discoveryPath=/druid/discoveryPath
 druid.database.ruleTable=rules
 druid.database.configTable=config
+```
+2. Launch the [[Master]] node
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
+-Ddruid.realtime.specFile=realtime.spec \
+-classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:. \
+com.metamx.druid.http.MasterMain
 ```
 
 ### Launch a Historical Node ###
