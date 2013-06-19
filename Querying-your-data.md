@@ -48,7 +48,7 @@ com.metamx.druid.http.ComputeMain
 
 # Querying Our Data #
 
-Now that we have a complete cluster setup on localhost, its time to query our data!
+Now that we have a complete cluster setup on localhost, its time to query our data! For a complete specification of queries, see [[Querying]].
 
 ## Querying Different Nodes ##
 
