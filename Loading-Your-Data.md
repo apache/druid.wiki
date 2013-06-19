@@ -77,6 +77,8 @@ druid.database.segmentTable=prod_segments
 druid.database.user=user
 druid.database.password=diurd
 druid.database.connectURI=
+druid.host=127.0.0.1:8080
+
 ```
 2. Create a valid realtime configuration file similar to this called realtime.spec:
 ```json
