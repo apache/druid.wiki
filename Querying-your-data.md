@@ -61,3 +61,7 @@ As a shared-nothing system, there are three ways to query druid, against the [[R
 ### Querying both Nodes via the Broker ###
 
 * Include realtime.spec/druid indexer json and match it up to queries, outlining similarities and links.
+
+## Querying Against the realtime.spec ##
+
+realtime.spec
