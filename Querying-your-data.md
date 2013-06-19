@@ -15,7 +15,13 @@ com.metamx.druid.http.BrokerMain
 
 ## Booting a Master Node ##
 
-Setup a config file at config/master/runtime.properties that looks like this: 
+1. Setup a config file at config/master/runtime.properties that looks like this: [https://gist.github.com/rjurney/5818870](https://gist.github.com/rjurney/5818870)
+2. Run the master node:
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
+-classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/master \
+com.metamx.druid.http.MasterMain
+```
 
 ## Booting a Realtime Node ##
 
