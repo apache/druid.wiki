@@ -46,9 +46,9 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
 com.metamx.druid.http.ComputeMain
 ```
 
-# Querying Our Data #
+# Querying Your Data #
 
-Now that we have a complete cluster setup on localhost, its time to query our data! For a complete specification of queries, see [[Querying]].
+Now that we have a complete cluster setup on localhost, we need to load data. To do so, refer to [[Loading Your Data]]. Having done that, its time to query our data! For a complete specification of queries, see [[Querying]].
 
 ## Querying Different Nodes ##
 
