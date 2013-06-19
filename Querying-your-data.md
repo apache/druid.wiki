@@ -37,7 +37,13 @@ com.metamx.druid.realtime.RealtimeMain
 ```
 ## Booting a Compute Node ##
 
-Setup a config file at config/compute/runtime.properties that looks like this: 
+1. Setup a config file at config/compute/runtime.properties that looks like this: [https://gist.github.com/rjurney/5818885](https://gist.github.com/rjurney/5818885)
+2. Run the compute node:
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
+-classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/compute \
+com.metamx.druid.http.ComputeMain
+```
 
 # Querying Our Data #
 
