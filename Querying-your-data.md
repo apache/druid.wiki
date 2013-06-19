@@ -111,7 +111,25 @@ And get (similar to):
 } ]
 ```
 ### Querying both Nodes via the Broker ###
+Run the query against port 8083:
+```bash
+curl -X POST "http://localhost:8083/druid/v2/?pretty" \
+-H 'content-type: application/json' -d @query.body
+```
+And get:
+```json
+[ {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 5,
+    "wp" : 15000.0,
+    "rows" : 5
+  }
+} ]
+```
 
+Now that we know what nodes can be queried (although you should usually use the broker node), lets learn how to know what queries are available.
 
 ## Querying Against the realtime.spec ##
 
