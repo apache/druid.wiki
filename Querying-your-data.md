@@ -54,7 +54,42 @@ Now that we have a complete cluster setup on localhost, we need to load data. To
 
 As a shared-nothing system, there are three ways to query druid, against the [[Realtime]], [[Compute]] or [[Broker]] node. Querying a Realtime node returns only realtime data, querying a compute node returns only historical segments. Querying the broker will query both realtime and compute segments and compose an overall result for the query. This is the normal mode of operation for queries in druid.
 
+### Construct a Query ###
+
+For constructing this query, see: Querying against the realtime.spec
+```json
+{
+    "queryType": "groupBy",
+    "dataSource": "druidtest",
+    "granularity": "all",
+    "dimensions": [],
+    "aggregations": [
+        {"type": "count", "name": "rows"},
+        {"type": "longSum", "name": "imps", "fieldName": "impressions"},
+        {"type": "doubleSum", "name": "wp", "fieldName": "wp"}
+    ],
+    "intervals": ["2010-01-01T00:00/2020-01-01T00"]
+}
+```
+
 ### Querying the Realtime Node ###
+
+Run our query:
+```bash
+curl -X POST "http://localhost:8080/druid/v2/?pretty" -H 'content-type: application/json' -d @query.body
+```
+See our result:
+```json
+[ {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 5,
+    "wp" : 15000.0,
+    "rows" : 5
+  }
+} ]
+```
 
 ### Querying the Compute Node ###
 
