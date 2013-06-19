@@ -74,9 +74,10 @@ For constructing this query, see: Querying against the realtime.spec
 
 ### Querying the Realtime Node ###
 
-Run our query:
+Run our query against port 8080:
 ```bash
-curl -X POST "http://localhost:8080/druid/v2/?pretty" -H 'content-type: application/json' -d @query.body
+curl -X POST "http://localhost:8080/druid/v2/?pretty" \
+-H 'content-type: application/json' -d @query.body
 ```
 See our result:
 ```json
@@ -92,10 +93,25 @@ See our result:
 ```
 
 ### Querying the Compute Node ###
-
+Run the query against port 8082:
+```bash
+curl -X POST "http://localhost:8082/druid/v2/?pretty" \
+-H 'content-type: application/json' -d @query.body
+```
+And get (similar to):
+```json
+[ {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 27,
+    "wp" : 77000.0,
+    "rows" : 9
+  }
+} ]
+```
 ### Querying both Nodes via the Broker ###
 
-* Include realtime.spec/druid indexer json and match it up to queries, outlining similarities and links.
 
 ## Querying Against the realtime.spec ##
 
