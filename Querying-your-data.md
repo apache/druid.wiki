@@ -4,7 +4,14 @@ Before we start querying druid, we're going to finish setting up a complete clus
 
 ## Booting a Broker Node ##
 
-Setup a config file at config/broker/runtime.properties that looks like this: 
+1. Setup a config file at config/broker/runtime.properties that looks like this: [https://gist.github.com/rjurney/5818837](https://gist.github.com/rjurney/5818837)
+2. Run the broker node:
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
+-Ddruid.realtime.specFile=realtime.spec \
+-classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/broker \
+com.metamx.druid.http.BrokerMain
+```
 
 ## Booting a Master Node ##
 
