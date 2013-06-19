@@ -9,6 +9,7 @@ mkdir config
 mkdir config/realtime
 mkdir config/master
 mkdir config/compute
+mkdir config/broker
 ```
 
 ## Loading Data with Kafka ##
