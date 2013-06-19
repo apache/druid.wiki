@@ -346,3 +346,5 @@ Now its time to run the Hadoop [[Batch-ingestion]] job, HadoopDruidIndexer, whic
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -Ddruid.realtime.specFile=realtime.spec -classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar com.metamx.druid.indexer.HadoopDruidIndexerMain batchConfig.json
 ```
+
+You can now move on to [[Querying Your Data]]!
