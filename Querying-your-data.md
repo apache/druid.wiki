@@ -168,8 +168,26 @@ How are we to know what queries we can run? Although [[Querying]] is a helpful i
 
 ### dataSource ###
 
-
 ```json
 "dataSource":"druidtest"
 ```
 Our dataSource tells us the name of the relation/table, or 'source of data', to query in both our realtime.spec and query.body!
+
+## aggregations ##
+
+Note the aggregations in our query:
+
+```json
+    "aggregations": [
+        {"type": "count", "name": "rows"},
+        {"type": "longSum", "name": "imps", "fieldName": "impressions"},
+        {"type": "doubleSum", "name": "wp", "fieldName": "wp"}
+    ],
+```
+
+this matches up to the aggregators in the schema of our realtime.spec!
+
+```json
+"aggregators":[ {"type":"count", "name":"impressions"},
+                                  {"type":"doubleSum","name":"wp","fieldName":"wp"}],
+```
