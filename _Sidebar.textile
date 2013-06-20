@@ -11,6 +11,7 @@ h2. Getting Started
 * [[Configuration]]
 * [[Loading Your Data]]
 * [[Querying Your Data]]
+* [[Booting a Production Cluster]]
 
 h2. Data Ingestion
 * [[Realtime]]
