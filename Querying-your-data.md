@@ -272,6 +272,45 @@ Which gets us grouped data in return!
 } ]
 ```
 
+### filtering ###
+
+Now that we've observed our dimensions, we can also filter:
+
+```json
+{
+    "queryType": "groupBy",
+    "dataSource": "druidtest",
+    "granularity": "all",
+    "filter": {
+        "type": "selector",
+        "dimension": "gender",
+        "value": "male"
+    },
+    "aggregations": [
+        {"type": "count", "name": "rows"},
+        {"type": "longSum", "name": "imps", "fieldName": "impressions"},
+        {"type": "doubleSum", "name": "wp", "fieldName": "wp"}
+    ],
+    "intervals": ["2010-01-01T00:00/2020-01-01T00"]
+}
+```
+
+Which gets us just people aged 40:
+
+```json
+[ {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 3,
+    "wp" : 9000.0,
+    "rows" : 3
+  }
+} ]
+```
+
+Check out [[Filtering]] for more.
+
 ## Learn More ##
 
 You can learn more about querying at [[Querying]]!
