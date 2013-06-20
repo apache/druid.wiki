@@ -191,3 +191,83 @@ this matches up to the aggregators in the schema of our realtime.spec!
 "aggregators":[ {"type":"count", "name":"impressions"},
                                   {"type":"doubleSum","name":"wp","fieldName":"wp"}],
 ```
+
+### dimensions ###
+
+Lets look back at our actual records (from [[Loading Your Data]]):
+
+```json
+{"utcdt": "2010-01-01T01:01:01", "wp": 1000, "gender": "male", "age": 100}
+{"utcdt": "2010-01-01T01:01:02", "wp": 2000, "gender": "female", "age": 50}
+{"utcdt": "2010-01-01T01:01:03", "wp": 3000, "gender": "male", "age": 20}
+{"utcdt": "2010-01-01T01:01:04", "wp": 4000, "gender": "female", "age": 30}
+{"utcdt": "2010-01-01T01:01:05", "wp": 5000, "gender": "male", "age": 40}
+```
+
+Note that we have two dimensions to our data, other than our primary metric, wp. They are 'gender' and 'age'. We can specify these in our query! Note that we have added a dimension: age, below.
+
+```json
+{
+    "queryType": "groupBy",
+    "dataSource": "druidtest",
+    "granularity": "all",
+    "dimensions": ["age"],
+    "aggregations": [
+        {"type": "count", "name": "rows"},
+        {"type": "longSum", "name": "imps", "fieldName": "impressions"},
+        {"type": "doubleSum", "name": "wp", "fieldName": "wp"}
+    ],
+    "intervals": ["2010-01-01T00:00/2020-01-01T00"]
+}
+```
+
+Which gets us grouped data in return!
+
+```json
+[ {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 1,
+    "age" : "100",
+    "wp" : 1000.0,
+    "rows" : 1
+  }
+}, {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 1,
+    "age" : "20",
+    "wp" : 3000.0,
+    "rows" : 1
+  }
+}, {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 1,
+    "age" : "30",
+    "wp" : 4000.0,
+    "rows" : 1
+  }
+}, {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 1,
+    "age" : "40",
+    "wp" : 5000.0,
+    "rows" : 1
+  }
+}, {
+  "version" : "v1",
+  "timestamp" : "2010-01-01T00:00:00.000Z",
+  "event" : {
+    "imps" : 1,
+    "age" : "50",
+    "wp" : 2000.0,
+    "rows" : 1
+  }
+} ]
+```
