@@ -173,7 +173,7 @@ How are we to know what queries we can run? Although [[Querying]] is a helpful i
 ```
 Our dataSource tells us the name of the relation/table, or 'source of data', to query in both our realtime.spec and query.body!
 
-## aggregations ##
+### aggregations ###
 
 Note the aggregations in our query:
 
