@@ -175,7 +175,7 @@ Our dataSource tells us the name of the relation/table, or 'source of data', to 
 
 ### aggregations ###
 
-Note the aggregations in our query:
+Note the [[Aggregations]] in our query:
 
 ```json
     "aggregations": [
@@ -309,7 +309,7 @@ Which gets us just people aged 40:
 } ]
 ```
 
-Check out [[Filtering]] for more.
+Check out [[Filters]] for more.
 
 ## Learn More ##
 
