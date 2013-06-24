@@ -7,10 +7,11 @@ In any of the data specs, there is now the option of providing spatial dimension
     "dimensions": <some_dims>,
     "spatialDimensions": [
         {
-            "dimName": "spatial_name",
+            "dimName": "coordinates",
             "dims": ["lat", "long"]
         },
         ...
+    ]
 }
 </code>
 </pre>
