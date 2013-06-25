@@ -69,26 +69,17 @@ These messages indicate you are ingesting events. The Druid real time-node inges
 Okay, things are about to get real (-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
 
-Select "webstream" once again. This script issues [[GroupByQuery]]s to the twitter data we've been ingesting. The query looks like this:
+Select "webstream" once again. This script issues [[GroupByQuery]]s to the data we've been ingesting. The query looks like this:
 
 ```json
+
 {
    "queryType":"groupBy",
    "dataSource":"webstream",
    "granularity":"all",
    "dimensions":[
-      "geo_region"
+      "timezone"
    ],
-   "orderBy":{
-      "type":"default",
-      "columns":[
-         {
-            "dimension":"rows",
-            "direction":"DESCENDING"
-         }
-      ],
-      "limit":10
-   },
    "aggregations":[
       {
          "type":"count",
@@ -109,7 +100,6 @@ Select "webstream" once again. This script issues [[GroupByQuery]]s to the twitt
       "2012-10-01T00:00/2020-01-01T00"
    ]
 }
-
 ```
 
 This is a **groupBy** query, which you may be familiar with from SQL. We are grouping, or aggregating, via the **dimensions** field: ["geo_region"]. We are **filtering** via the **"country"** dimension, to only look at website hits in the US. Our **aggregations** are what we are calculating: a row count, and the sum of the number of known users in our data.
@@ -118,26 +108,24 @@ The result looks something like this:
 
 ```json
 [
-    {
-        "version": "v1",
-        "timestamp": "2012-10-01T00:00:00.000Z",
-        "event": {
-            "utc_offset": "-10800",
-            "tweets": 90,
-            "lang": "en",
-            "rows": 81
-        }
-    },
-    {
-        "version": "v1",
-        "timestamp": "2012-10-01T00:00:00.000Z",
-        "event": {
-            "utc_offset": "-14400",
-            "tweets": 177,
-            "lang": "en",
-            "rows": 154
-        }
-    },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "timezone":"America/Chicago",
+         "known_users":41.0,
+         "rows":111
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "timezone":"America/Denver",
+         "known_users":10.0,
+         "rows":26
+      }
+   },
 ...
 ```
 
