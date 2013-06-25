@@ -170,7 +170,8 @@ We get something like this JSON back:
          "maxTime":"2013-06-10T20:50:00.000Z"
       }
    }
-]```
+]
+```
 That's the result. What information do you think the result is conveying? 
 ...
 If you said the result is indicating the maximum and minimum timestamps we've seen thus far (summarized to a minutely granularity), you are absolutely correct. I can see you are a person legitimately interested in learning about Druid. Let's explore a bit further.
@@ -208,7 +209,12 @@ To issue the query and get some results, run the following in your command line:
 Once again, you should get a JSON blob of text back with your results, that looks something like this:
 
 ```json
-result":{"known_users":153.0,"rows":539}
+{
+   "result":{
+      "known_users":153.0,
+      "rows":539
+   }
+}
 ```
 
 If you issue the query again, you should notice your results updating.
@@ -236,7 +242,8 @@ If you loudly exclaimed "we can change granularity to minute", you are absolutel
          "name":"tweets"
       }
    ]
-}```
+}
+```
 
 This gives us something like the following:
 
@@ -263,7 +270,8 @@ This gives us something like the following:
          "rows":17
       }
    }
-]```
+]
+```
 
 h2. Solving a Problem
 
@@ -412,7 +420,8 @@ You should hopefully see an answer to our question. For my stream, it looks like
          "rows":4
       }
    }
-]```
+]
+```
 
 Feel free to tweak other query parameters to answer other questions you may have about the data.
 
