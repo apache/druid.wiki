@@ -1,5 +1,30 @@
-Greetings! We see you’ve taken an interest in Druid. That’s awesome! Hopefully this tutorial will help clarify some core Druid concepts. We will go through one of the Real-time Examples, and issue some basic Druid queries. The data source we’ll be working with is the Bitly USA Government website statistics stream. You can see the stream here: http://developer.usa.gov/1usagov. This is a feed of json data that gets updated whenever anyone clicks abit.ly shortened USA.gov website. If you are ready to explore Druid, brave its challenges, and maybe learn a thing or two, read on!
+Greetings! We see you’ve taken an interest in Druid. That’s awesome! Hopefully this tutorial will help clarify some core Druid concepts. We will go through one of the Real-time Examples, and issue some basic Druid queries. If you are ready to explore Druid, brave its challenges, and maybe learn a thing or two, read on!
 
+h2. About the data
+The data source we’ll be working with is the Bitly USA Government website statistics stream. You can see the stream here: http://developer.usa.gov/1usagov. This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
+```json
+{
+   "a":"Mozilla\/5.0 (compatible; MSIE 9.0; Windows NT 6.1; WOW64; Trident\/5.0)",
+   "c":"US",
+   "nk":1,
+   "tz":"America\/New_York",
+   "gr":"DC",
+   "g":"17ctAFs",
+   "h":"17ctAFr",
+   "l":"senrubiopress",
+   "al":"en-US",
+   "hh":"1.usa.gov",
+   "r":"http:\/\/t.co\/4Av4NUFAYq",
+   "u":"http:\/\/www.rubio.senate.gov\/public\/index.cfm\/fighting-for-florida?ID=c8357d12-9da8-4e9d-b00d-7168e1bf3599",
+   "t":1372190407,
+   "hc":1372190097,
+   "cy":"Washington",
+   "ll":[
+      38.893299,
+      -77.014603
+   ]
+}
+```
 h2. Setting Up
 
 There are two ways to setup Druid: download a tarball, or build it from source.
