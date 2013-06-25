@@ -417,12 +417,12 @@ h2. Customize the data!
 
 In the above tutorial, we used a realtime dataset given to us to query data. Now you can plug in your own dataset! You can do so using the following steps:
 
-1. Open examples/webstream/webstream_realtime.spec
-2. Under the firehose json header, you will find a "url" field. Place the url of your choice into the field. Note that it must be a feed that provides json data without any required key etc.
-3. Write the dimensions of the json data as a list under the "dimensions" json header.
-4. If you would like to rename the dimensions so that they are more understandable, write down the renamed dimensions (in the same order as the list you wrote for part 3!) in the "newDimensions" json header. If you don't want to rename the dimensions, just use the same list you used in 3.
-5. Place the name of your time dimension in the json header "time". So, for instance, if you chose "t" to be your time dimension's name, place "t" under the json header "timeDimension".
-6. Have fun!
+# 1. Open examples/webstream/webstream_realtime.spec
+# 2. Under the firehose json header, you will find a "url" field. Place the url of your choice into the field. Note that it must be a feed that provides json data without any required key etc.
+# 3. Write the dimensions of the json data as a list under the "dimensions" json header.
+# 4. If you would like to rename the dimensions so that they are more understandable, write down the renamed dimensions (in the same order as the list you wrote for part 3!) in the "newDimensions" json header. If you don't want to rename the dimensions, just use the same list you used in 3.
+# 5. Place the name of your time dimension in the json header "time". So, for instance, if you chose "t" to be your time dimension's name, place "t" under the json header "timeDimension".
+# 6. Have fun!
 
 h2. Additional Information
 
