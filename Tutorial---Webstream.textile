@@ -20,12 +20,14 @@ The data source we’ll be working with is the Bitly USA Government website stat
    "timestamp":1372190407,
    "timestamp of time hash was created":1372190097,
    "city":"Washington",
-   "lattitude_longitude":[
+   "latitude_longitude":[
       38.893299,
       -77.014603
    ]
 }
 ```
+
+The "known_user" field is always 1 or 0. It is 1 if the user is known to the server, and 0 otherwise. We will use this field extensively in this demo.
 
 h2. Setting Up
 
