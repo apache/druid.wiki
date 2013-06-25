@@ -2,7 +2,7 @@ Greetings! We see you’ve taken an interest in Druid. That’s awesome! Hopeful
 
 h2. About the data
 
-The data source we’ll be working with is the Bitly USA Government website statistics stream. You can see the stream here: http://developer.usa.gov/1usagov. This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
+The data source we’ll be working with is the Bitly USA Government website statistics stream. You can see the stream here: http://developer.usa.gov/1usagov, and read about the stream here: http://www.usa.gov/About/developer-resources/1usagov.shtml . This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
 ```json
 {
    "user_agent":"Mozilla\/5.0 (compatible; MSIE 9.0; Windows NT 6.1; WOW64; Trident\/5.0)",
