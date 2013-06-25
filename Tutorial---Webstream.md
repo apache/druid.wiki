@@ -73,17 +73,41 @@ Select "webstream" once again. This script issues [[GroupByQuery]]s to the twitt
 
 ```json
 {
-    "queryType": "groupBy",
-    "dataSource": "webstream",
-    "granularity": "all",
-    "dimensions": ["geo_region"],
-    "orderBy": {"type":"default", "columns":[{"dimension": "rows", "direction":"DESCENDING"}], "limit":10},
-    "aggregations":[
-      { "type": "count", "name": "rows"},
-      { "type": "doubleSum", "fieldName": "known_users", "name": "known_users"}
-    ],
-    "filter": {"type": "selector", "dimension": "country", "value": "US" },
-    "intervals":["2012-10-01T00:00/2020-01-01T00"]
+   "queryType":"groupBy",
+   "dataSource":"webstream",
+   "granularity":"all",
+   "dimensions":[
+      "geo_region"
+   ],
+   "orderBy":{
+      "type":"default",
+      "columns":[
+         {
+            "dimension":"rows",
+            "direction":"DESCENDING"
+         }
+      ],
+      "limit":10
+   },
+   "aggregations":[
+      {
+         "type":"count",
+         "name":"rows"
+      },
+      {
+         "type":"doubleSum",
+         "fieldName":"known_users",
+         "name":"known_users"
+      }
+   ],
+   "filter":{
+      "type":"selector",
+      "dimension":"country",
+      "value":"US"
+   },
+   "intervals":[
+      "2012-10-01T00:00/2020-01-01T00"
+   ]
 }
 
 ```
@@ -125,7 +149,8 @@ In your favorite editor, create the file:
 <pre>time_boundary_query.body</pre>
 
 Druid queries are JSON blobs which are relatively painless to create programmatically, but an absolute pain to write by hand. So anyway, we are going to create a Druid query by hand. Add the following to the file you just created:
-<pre><code>{ 
+<pre><code>
+{ 
   "queryType"  : "timeBoundary",
   "dataSource" : "webstream"
 }
@@ -137,14 +162,15 @@ The [[TimeBoundaryQuery]] is one of the simplest Druid queries. To run the query
 We get something like this JSON back:
 
 ```json
-[ {
-  "timestamp" : "2013-06-10T19:09:00.000Z",
-  "result" : {
-    "minTime" : "2013-06-10T19:09:00.000Z",
-    "maxTime" : "2013-06-10T20:50:00.000Z"
-  }
-} ]
-```
+[
+   {
+      "timestamp":"2013-06-10T19:09:00.000Z",
+      "result":{
+         "minTime":"2013-06-10T19:09:00.000Z",
+         "maxTime":"2013-06-10T20:50:00.000Z"
+      }
+   }
+]```
 That's the result. What information do you think the result is conveying? 
 ...
 If you said the result is indicating the maximum and minimum timestamps we've seen thus far (summarized to a minutely granularity), you are absolutely correct. I can see you are a person legitimately interested in learning about Druid. Let's explore a bit further.
@@ -154,16 +180,25 @@ Return to your favorite editor and create the file:
 
 We are going to make a slightly more complicated query, the [[TimeseriesQuery]]. Copy and paste the following into the file:
 <pre><code>{
-  "queryType":"timeseries",
-  "dataSource":"webstream",
-  "intervals":["2010-01-01/2020-01-01"],
-  "granularity":"all",
-  "aggregations":[
-      { "type": "count", "name": "rows"},
-      { "type": "doubleSum", "fieldName": "known_users", "name": "known_users"}
-  ]
+{
+   "queryType":"timeseries",
+   "dataSource":"webstream",
+   "intervals":[
+      "2010-01-01/2020-01-01"
+   ],
+   "granularity":"all",
+   "aggregations":[
+      {
+         "type":"count",
+         "name":"rows"
+      },
+      {
+         "type":"doubleSum",
+         "fieldName":"known_users",
+         "name":"known_users"
+      }
+   ]
 }
-
 </code></pre>
 
 You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is aggregating some metrics over some span of time. 
@@ -184,30 +219,51 @@ If you loudly exclaimed "we can change granularity to minute", you are absolutel
 
 ```json
 {
-  "queryType":"timeseries",
-  "dataSource":"twitterstream",
-  "intervals":["2010-01-01/2020-01-01"],
-  "granularity":"minute",
-  "aggregations":[
-      { "type": "count", "name": "rows"},
-      { "type": "doubleSum", "fieldName": "tweets", "name": "tweets"}
-  ]
-}
-```
+   "queryType":"timeseries",
+   "dataSource":"twitterstream",
+   "intervals":[
+      "2010-01-01/2020-01-01"
+   ],
+   "granularity":"minute",
+   "aggregations":[
+      {
+         "type":"count",
+         "name":"rows"
+      },
+      {
+         "type":"doubleSum",
+         "fieldName":"tweets",
+         "name":"tweets"
+      }
+   ]
+}```
 
 This gives us something like the following:
 
 ```json
 [
-{"timestamp":"2013-06-25T20:27:00.000Z",
-"result":
-{"known_users":33.0,"rows":82}},
-{"timestamp":"2013-06-25T20:28:00.000Z",
-"result":{"known_users":52.0,"rows":137}},
-{"timestamp":"2013-06-25T20:29:00.000Z",
-"result":{"known_users":6.0,"rows":17}}
-]...
-```
+   {
+      "timestamp":"2013-06-25T20:27:00.000Z",
+      "result":{
+         "known_users":33.0,
+         "rows":82
+      }
+   },
+   {
+      "timestamp":"2013-06-25T20:28:00.000Z",
+      "result":{
+         "known_users":52.0,
+         "rows":137
+      }
+   },
+   {
+      "timestamp":"2013-06-25T20:29:00.000Z",
+      "result":{
+         "known_users":6.0,
+         "rows":17
+      }
+   }
+]```
 
 h2. Solving a Problem
 
@@ -216,18 +272,43 @@ One of Druid's main powers (see what we did there?) is to provide answers to pro
 Let's create the file:
 <pre>group_by_query.body</pre>
 and put the following in there:
-<pre><code>{
-    "queryType": "groupBy",
-    "dataSource": "webstream",
-    "granularity": "all",
-    "dimensions": ["geo_region"],
-    "orderBy": {"type":"default", "columns":[{"dimension": "known_users", "direction":"DESCENDING"}], "limit":10},
-    "aggregations":[
-      { "type": "count", "name": "rows"},
-      { "type": "doubleSum", "fieldName": "known_users", "name": "known_users"}
-    ],
-    "filter": {"type": "selector", "dimension": "country", "value": "US" },
-    "intervals":["2012-10-01T00:00/2020-01-01T00"]
+<pre><code>
+{
+   "queryType":"groupBy",
+   "dataSource":"webstream",
+   "granularity":"all",
+   "dimensions":[
+      "geo_region"
+   ],
+   "orderBy":{
+      "type":"default",
+      "columns":[
+         {
+            "dimension":"known_users",
+            "direction":"DESCENDING"
+         }
+      ],
+      "limit":10
+   },
+   "aggregations":[
+      {
+         "type":"count",
+         "name":"rows"
+      },
+      {
+         "type":"doubleSum",
+         "fieldName":"known_users",
+         "name":"known_users"
+      }
+   ],
+   "filter":{
+      "type":"selector",
+      "dimension":"country",
+      "value":"US"
+   },
+   "intervals":[
+      "2012-10-01T00:00/2020-01-01T00"
+   ]
 }
 
 </code></pre>
@@ -240,8 +321,98 @@ If you issue the query:
 You should hopefully see an answer to our question. For my stream, it looks like this:
 
 ```json
-[{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"CA","known_users":7.0,"rows":21}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"CT","known_users":7.0,"rows":9}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"WI","known_users":5.0,"rows":17}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"IL","known_users":5.0,"rows":11}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"NC","known_users":4.0,"rows":7}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"VA","known_users":4.0,"rows":8}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"OH","known_users":4.0,"rows":7}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"TX","known_users":4.0,"rows":10}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"MN","known_users":4.0,"rows":7}},{"version":"v1","timestamp":"2012-10-01T00:00:00.000Z","event":{"geo_region":"DC","known_users":3.0,"rows":4}}]
-```
+[
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"CA",
+         "known_users":7.0,
+         "rows":21
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"CT",
+         "known_users":7.0,
+         "rows":9
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"WI",
+         "known_users":5.0,
+         "rows":17
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"IL",
+         "known_users":5.0,
+         "rows":11
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"NC",
+         "known_users":4.0,
+         "rows":7
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"VA",
+         "known_users":4.0,
+         "rows":8
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"OH",
+         "known_users":4.0,
+         "rows":7
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"TX",
+         "known_users":4.0,
+         "rows":10
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"MN",
+         "known_users":4.0,
+         "rows":7
+      }
+   },
+   {
+      "version":"v1",
+      "timestamp":"2012-10-01T00:00:00.000Z",
+      "event":{
+         "geo_region":"DC",
+         "known_users":3.0,
+         "rows":4
+      }
+   }
+]```
 
 Feel free to tweak other query parameters to answer other questions you may have about the data.
 
