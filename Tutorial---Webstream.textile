@@ -197,7 +197,7 @@ Return to your favorite editor and create the file:
 <pre>timeseries_query.body</pre>
 
 We are going to make a slightly more complicated query, the [[TimeseriesQuery]]. Copy and paste the following into the file:
-<pre><code>{
+<pre><code>
 {
    "queryType":"timeseries",
    "dataSource":"webstream",
