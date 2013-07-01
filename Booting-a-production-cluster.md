@@ -30,7 +30,7 @@ ec2-authorize druid-group -P tcp -p 1-65535 -o druid-group
 ec2-authorize druid-group -P udp -p 1-65535 -o druid-group
 
 # Use ami ami-e7582d8e - Alestic Ubuntu 12.04 us-east
-ec2-run-instances ami-e7582d8e -n 4 -g druid-group -k druid-keypair --instance-type m1.small
+ec2-run-instances ami-e7582d8e -n 1 -g druid-group -k druid-keypair --instance-type m1.small
 ec2-describe-instances
 
 # Get hostname and ssh with the key we created, and ssh there
