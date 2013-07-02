@@ -81,12 +81,25 @@ ssh -i ~/.ssh/druid-keypair ubuntu@`ec2-describe-instances|grep 'INSTANCE'|cut -
   ./08-run-queries.sh
   ./08-run-queries.sh f
 
-# Mechanising the build of druid/test-harness
+# Automated Kafka setup
 curl http://static.druid.io/artifacts/kafka-0.7.2-incubating-bin.tar.gz -o /tmp/kafka-0.7.2-incubating-bin.tar.gz
 tar -xvzf /tmp/kafka-0.7.2-incubating-bin.tar.gz
 cd kafka-0.7.2-incubating-bin
+cat config/zookeeper.properties
+bin/zookeeper-server-start.sh config/zookeeper.properties &
+# in a new console
+bin/kafka-server-start.sh config/server.properties &
 
-cd druid
-rm test-harness/druid/druid-services-0.2.7-SNAPSHOT-selfcontained.jar
-cp services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar test-harness/druid/
+# Now start a realtime node
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -Ddruid.realtime.specFile=config/realtime/realtime.spec -classpath lib/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/realtime com.metamx.druid.realtime.RealtimeMain
+
+# And a master node
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
+
+# And a compute node
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
+
+# And a broker node
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
+
 ```
