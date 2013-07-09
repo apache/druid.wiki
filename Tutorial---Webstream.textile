@@ -2,7 +2,7 @@ Greetings! We see you’ve taken an interest in Druid. That’s awesome! Hopeful
 
 h2. About the data
 
-The data source we’ll be working with is the Bitly USA Government website statistics stream. You can see the stream here: "stream":http://developer.usa.gov/1usagov, and read about the stream here: "about":http://www.usa.gov/About/developer-resources/1usagov.shtml . This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
+The data source we’ll be working with is the Bit.ly USA Government website statistics stream. You can see the stream here: "stream":http://developer.usa.gov/1usagov, and read about the stream here: "about":http://www.usa.gov/About/developer-resources/1usagov.shtml . This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
 ```json
 {
    "user_agent":"Mozilla\/5.0 (compatible; MSIE 9.0; Windows NT 6.1; WOW64; Trident\/5.0)",
@@ -88,12 +88,7 @@ Once the node starts up you will see a bunch of logs about setting up properties
 2013-06-25 18:29:42,007 INFO [main] com.metamx.common.lifecycle.Lifecycle$AnnotationBasedHandler - Invoking start method[public void com.metamx.druid.realtime.RealtimeManager.start() throws java.io.IOException] on object[com.metamx.druid.realtime.RealtimeManager@45e33bb8].
 </code></pre>
 
-Periodically, you'll also see messages of the form:
-<pre><code>
-2013-06-25 18:29:43,000 INFO [Thread-5] com.metamx.druid.realtime.firehose.UpdateStream - Successfully added to queue
-</code></pre>
-
-These messages indicate you are ingesting events. The Druid real time-node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the details of our real-time architecture and why we persist indexes to disk, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
+The Druid real time-node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the details of our real-time architecture and why we persist indexes to disk, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
 
 Okay, things are about to get real (-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
@@ -243,7 +238,7 @@ If you loudly exclaimed "we can change granularity to minute", you are absolutel
 ```json
 {
    "queryType":"timeseries",
-   "dataSource":"twitterstream",
+   "dataSource":"webstream",
    "intervals":[
       "2010-01-01/2020-01-01"
    ],
@@ -255,8 +250,8 @@ If you loudly exclaimed "we can change granularity to minute", you are absolutel
       },
       {
          "type":"doubleSum",
-         "fieldName":"tweets",
-         "name":"tweets"
+         "fieldName":"known_users",
+         "name":"known_users"
       }
    ]
 }
@@ -448,9 +443,18 @@ In the above tutorial, we used a realtime dataset given to us to query data. Now
 
 # Open examples/webstream/webstream_realtime.spec
 # Under the firehose json header, you will find a "url" field. Place the url of your choice into the field. Note that it must be a feed that provides json data without any required key etc.
-# Write the dimensions of the json data as a list under the "dimensions" json header.
-# If you would like to rename the dimensions so that they are more understandable, write down the renamed dimensions (in the same order as the list you wrote for part 3!) in the "newDimensions" json header. If you don't want to rename the dimensions, just use the same list you used in 3.
-# Place the name of your time dimension in the json header "time". So, for instance, if you chose "t" to be your time dimension's name, place "t" under the json header "timeDimension".
+# Place the name of the time dimension, as it appears in the json text, in the json header "timeDimension". So, for instance, if the json text has "t" as the time dimension's name, place "t" under the json header "timeDimension".
+
+# Place the format of the timestamp under the "timeFormat" header. The options are "posix", "iso", "ruby", and  "millis". 
+
+# (Optional) If you would like to rename the dimensions so that they are more understandable, write down the renamed dimensions as a map from old name to new name under the json header "renamedDimensions". It would look something like this:
+```json
+{
+  "Old Dimension Name 1: "New Dimension Name 1",
+  "Old Dimension Name 2: "New Dimension Name 2"
+}
+```
+
 # Have fun!
 
 h2. Additional Information
