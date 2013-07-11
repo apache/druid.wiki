@@ -5,11 +5,11 @@ h1. Contents
 * [[Contribute]]
 
 h2. Getting Started
-* [[Examples]]
 * [[Tutorial]]
 * [[Loading Your Data]]
 * [[Querying Your Data]]
 * [[Booting a Production Cluster]]
+* [[Examples]]
 * [[Cluster Setup]]
 * [[Configuration]]
 
