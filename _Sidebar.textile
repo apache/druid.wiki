@@ -7,11 +7,11 @@ h1. Contents
 h2. Getting Started
 * [[Examples]]
 * [[Tutorial]]
-* [[Cluster Setup]]
-* [[Configuration]]
 * [[Loading Your Data]]
 * [[Querying Your Data]]
 * [[Booting a Production Cluster]]
+* [[Cluster Setup]]
+* [[Configuration]]
 
 h2. Data Ingestion
 * [[Realtime]]
