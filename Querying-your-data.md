@@ -313,4 +313,4 @@ Check out [[Filters]] for more.
 
 ## Learn More ##
 
-You can learn more about querying at [[Querying]]!
+You can learn more about querying at [[Querying]]! Now check out [[Booting a production cluster]]!
