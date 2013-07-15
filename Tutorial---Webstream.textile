@@ -1,4 +1,4 @@
-Greetings! We see you’ve taken an interest in Druid. That’s awesome! Hopefully this tutorial will help clarify some core Druid concepts. We will go through one of the Real-time Examples, and issue some basic Druid queries. If you are ready to explore Druid, brave its challenges, and maybe learn a thing or two, read on!
+Greetings! This tutorial will help clarify some core Druid concepts. We will go through one of the Real-time Examples and issue some basic Druid queries. If you are ready to explore Druid, and learn a thing or two, read on!
 
 h2. About the data
 
@@ -35,14 +35,14 @@ There are two ways to setup Druid: download a tarball, or build it from source.
 
 h3. Download a Tarball
 
-We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/data/examples/druid-services-0.4.6.tar.gz.
-Download this bad boy to a directory of your choosing.
+We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/druid-services-0.5.6-SNAPSHOT-bin.tar.gz.
+Download this file to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
-<pre>tar -zxvf druid-services-0.4.6.tar.gz</pre>
+<pre>tar -zxvf druid-services-0.5.6-SNAPSHOT-bin.tar.gz</pre>
 
 Not too lost so far right? That's great! If you cd into the directory:
-<pre>cd druid-services-0.4.6-SNAPSHOT</pre>
+<pre>cd druid-services-0.5.6-SNAPSHOT</pre>
 
 You should see a bunch of files:
 * run_example_server.sh
@@ -56,7 +56,6 @@ The other way to setup Druid is from source via git. To do so, run these command
 ```
 git clone git@github.com:metamx/druid.git
 cd druid
-git checkout druid-0.4.32-branch
 ./build.sh
 ```
 
@@ -78,7 +77,6 @@ Let's start doing stuff. You can start a Druid [[Realtime]] node by issuing:
 <pre>./run_example_server.sh</pre>
 
 Select "webstream". 
-
 
 Once the node starts up you will see a bunch of logs about setting up properties and connecting to the data source. If everything was successful, you should see messages of the form shown below. If you see crazy exceptions, you probably typed in your login information incorrectly.
 <pre><code>
