@@ -3,6 +3,7 @@ h1. Contents
 * [[Download]]
 * [[Support]]
 * [[Contribute]]
+* [[Thanks]]
 
 h2. Getting Started
 * [[Tutorial]]
