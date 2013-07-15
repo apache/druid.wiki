@@ -88,7 +88,7 @@ Once the node starts up you will see a bunch of logs about setting up properties
 
 The Druid real time-node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the details of our real-time architecture and why we persist indexes to disk, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
 
-Okay, things are about to get real (-time). To query the real-time node you've spun up, you can issue:
+Okay, things are about to get real(-time). To query the real-time node you've spun up, you can issue:
 <pre>./run_example_client.sh</pre>
 
 Select "webstream" once again. This script issues [[GroupByQuery]]s to the data we've been ingesting. The query looks like this:
@@ -285,7 +285,7 @@ This gives us something like the following:
 
 h2. Solving a Problem
 
-One of Druid's main powers (see what we did there?) is to provide answers to problems, so let's pose a problem. What if we wanted to know what the top states are, ordered by the number of visits by known users, where the country is US, over the last few minutes you've been reading this tutorial? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results... and it turns out we can! 
+One of Druid's main powers is to provide answers to problems, so let's pose a problem. What if we wanted to know what the top states are, ordered by the number of visits by known users, where the country is US, over the last few minutes you've been reading this tutorial? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results... and it turns out we can! 
 
 Let's create the file:
 <pre>group_by_query.body</pre>
@@ -336,7 +336,7 @@ Woah! Our query just got a way more complicated. Now we have these [[Filters]] t
 If you issue the query:
 <pre><code>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</code></pre>
 
-You should hopefully see an answer to our question. For my stream, it looks like this:
+You should see an answer to our question. For my stream, it looks like this:
 
 ```json
 [
@@ -452,6 +452,8 @@ In the above tutorial, we used a realtime dataset given to us to query data. Now
   "Old Dimension Name 2": "New Dimension Name 2"
 }
 ```
+
+To learn more, see [[Loading Your Data]].
 
 # Have fun!
 
