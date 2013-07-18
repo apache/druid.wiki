@@ -111,20 +111,20 @@ The result looks something like this:
 [
   {
     "version":"v1",
-    "timestamp":"2013-07-18T19:34:00.000Z",
+    "timestamp":"2013-07-18T19:39:00.000Z",
     "event":{
-      "timezone":"America/Los_Angeles",
-      "known_users":3.0,
-      "rows":5
+      "timezone":"America/Chicago",
+      "known_users":10.0,
+      "rows":15
     }
   },
   {
     "version":"v1",
-    "timestamp":"2013-07-18T19:35:00.000Z",
+    "timestamp":"2013-07-18T19:39:00.000Z",
     "event":{
       "timezone":"America/Los_Angeles",
-      "known_users":1.0,
-      "rows":9
+      "known_users":0.0,
+      "rows":3
     }
   },
 ...
