@@ -31,7 +31,7 @@ The "known_user" field is always 1 or 0. It is 1 if the user is known to the ser
 
 h2. Setting Up
 
-There are two ways to setup Druid: download a tarball, or build it from source.  You only need to do one of these.
+There are two ways to setup Druid: download a tarball, or [[Build From Source]].  You only need to do one of these.
 
 h3. Download a Tarball
 
