@@ -360,9 +360,9 @@ You should see an answer to our question. For my stream, it looks like this:
 
 Feel free to tweak other query parameters to answer other questions you may have about the data.
 
-h2. Customize the data!
+h2. Customize with website data!
 
-In the above tutorial, we used a realtime dataset given to us to query data. Now you can plug in your own dataset! You can do so using the following steps:
+In the above tutorial, we used a realtime json data stream given to us to query data. Now you can plug in your json data stream! You can do so using the following steps:
 
 # Open examples/webstream/webstream_realtime.spec
 # Under the firehose json header, you will find a "url" field. Place the url of your choice into the field. Note that it must be a feed that provides json data without any required key etc.
@@ -378,9 +378,13 @@ In the above tutorial, we used a realtime dataset given to us to query data. Now
 }
 ```
 
+# Have fun!
+
+h2. Load Your Own Data
+
+You can load other types of data that don't have url as well.
 To learn more, see [[Loading Your Data]].
 
-# Have fun!
 
 h2. Additional Information
 
