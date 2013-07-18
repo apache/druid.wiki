@@ -5,25 +5,25 @@ h2. About the data
 The data source we’ll be working with is the Bit.ly USA Government website statistics stream. You can see the stream here: "stream":http://developer.usa.gov/1usagov, and read about the stream here: "about":http://www.usa.gov/About/developer-resources/1usagov.shtml . This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
 ```json
 {
-   "user_agent":"Mozilla\/5.0 (compatible; MSIE 9.0; Windows NT 6.1; WOW64; Trident\/5.0)",
-   "country":"US",
-   "known_user":1,
-   "timezone":"America\/New_York",
-   "geo_region":"DC",
-   "global_bitly_hash":"17ctAFs",
-   "encoding_user_bitly_hash":"17ctAFr",
-   "encoding_user_login":"senrubiopress",
-   "aaccept_language":"en-US",
-   "short_url_cname":"1.usa.gov",
-   "referring_url":"http:\/\/t.co\/4Av4NUFAYq",
-   "long_url":"http:\/\/www.rubio.senate.gov\/public\/index.cfm\/fighting-for-florida?ID=c8357d12-9da8-4e9d-b00d-7168e1bf3599",
-   "timestamp":1372190407,
-   "timestamp of time hash was created":1372190097,
-   "city":"Washington",
-   "latitude_longitude":[
-      38.893299,
-      -77.014603
-   ]
+    "user_agent": "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; WOW64; Trident/5.0)", 
+    "country": "US", 
+    "known_user": 1, 
+    "timezone": "America/New_York", 
+    "geo_region": "DC", 
+    "global_bitly_hash": "17ctAFs", 
+    "encoding_user_bitly_hash": "17ctAFr", 
+    "encoding_user_login": "senrubiopress", 
+    "aaccept_language": "en-US", 
+    "short_url_cname": "1.usa.gov", 
+    "referring_url": "http://t.co/4Av4NUFAYq", 
+    "long_url": "http://www.rubio.senate.gov/public/index.cfm/fighting-for-florida?ID=c8357d12-9da8-4e9d-b00d-7168e1bf3599", 
+    "timestamp": 1372190407, 
+    "timestamp of time hash was created": 1372190097, 
+    "city": "Washington", 
+    "latitude_longitude": [
+        38.893299, 
+        -77.014603
+    ]
 }
 ```
 
