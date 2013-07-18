@@ -35,7 +35,7 @@ There are two ways to setup Druid: download a tarball, or [[Build From Source]].
 
 h3. Download a Tarball
 
-We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/druid-services-0.5.6-SNAPSHOT-bin.tar.gz.
+We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/releases/druid-services-0.5.6-SNAPSHOT-bin.tar.gz.
 Download this file to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
