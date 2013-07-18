@@ -15,7 +15,7 @@ What does this mean?  We can talk about it in terms of four general areas
 1. Data Ingestion
 1. Query Flexibility
 
-h2. Fault Tolerance
+## Fault Tolerance
 
 Druid pulls segments down from [[Deep Storage]] before serving queries on top of it.  This means that for the data to exist in the Druid cluster, it must exist as a local copy on a historical node.  If deep storage becomes unavailable for any reason, new segments will not be loaded into the system, but the cluster will continue to operate exactly as it was when the backing store disappeared. 
 
@@ -23,19 +23,19 @@ Impalla and Shark, on the other hand, pull their data in from HDFS (or some othe
 
 This is just one example, but Druid was built to continue operating in the face of failures of any one of its various pieces.  The [[Design]] describes these design decisions from the Druid side in more detail.
 
-h2. Query Speed
+## Query Speed
 
 Druid takes control of the data given to it, storing it in a column-oriented fashion, compressing it and adding indexing structures.  All of which add to the speed at which queries can be processed.  The column orientation means that we only look at the data that a query asks for in order to compute the answer.  Compression increases the data storage capacity of RAM and allows us to fit more data into quickly accessible RAM.  Indexing structures mean that as you add boolean filters to your queries, we do less processing and you get your result faster, whereas a lot of processing engines do *more* processing when filters are added.
 
 Impalla/Shark can basically be thought of as daemon caching layers on top of HDFS.  They are processes that stay on even if there is no query running (eliminating the JVM startup costs from Hadoop MapReduce) and they have facilities to cache data locally so that it can be accessed and updated quicker.  But, I do not believe they go beyond caching capabilities to actually speed up queries.  So, at the end of the day, they don't change the paradigm from a brute-force, scan-everything query processing paradigm.
 
-h2. Data Ingestion
+## Data Ingestion
 
 Druid is built to allow for real-time ingestion of data.  You can ingest data and query it immediately upon ingestion, the latency between how quickly the event is reflected in the data is dominated by how long it takes to deliver the event to Druid.
 
 Impalla/Shark, being based on data in HDFS or some other backing store, are limited in their data ingestion rates by the rate at which that backing store can make data available.  Generally, the backing store is the biggest bottleneck for how quickly data can become available.
 
-h2. Query Flexibility
+## Query Flexibility
 
 Druid supports timeseries and groupBy style queries.  It doesn't have support for joins, which makes it a lot less flexible for generic processing.
 
