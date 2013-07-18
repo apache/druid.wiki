@@ -39,4 +39,4 @@ Impala/Shark, being based on data in HDFS or some other backing store, are limit
 
 Druid supports timeseries and groupBy style queries.  It doesn't have support for joins, which makes it a lot less flexible for generic processing.
 
-Impalla/Shark support SQL style queries with full joins.
+Impala/Shark support SQL style queries with full joins.
