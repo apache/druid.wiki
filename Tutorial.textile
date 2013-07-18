@@ -236,28 +236,29 @@ If you loudly exclaimed "we can change granularity to minute", you are absolutel
 This gives us something like the following:
 
 ```json
-[ 
-{
-  "timestamp" : "2013-07-18T19:39:00.000Z",
-  "result" : {
-    "known_users" : 33.0,
-    "rows" : 76
-  }
-}, 
-{
-  "timestamp" : "2013-07-18T19:40:00.000Z",
-  "result" : {
-    "known_users" : 105.0,
-    "rows" : 221
-  }
-}, 
-{
-  "timestamp" : "2013-07-18T19:41:00.000Z",
-  "result" : {
-    "known_users" : 53.0,
-    "rows" : 167
-  }
-},
+[
+   {
+      "timestamp": "2013-07-18T19:39:00.000Z",
+      "result": {
+         "known_users": 33,
+         "rows": 76
+      }
+   },
+   {
+      "timestamp": "2013-07-18T19:40:00.000Z",
+      "result": {
+         "known_users": 105,
+         "rows": 221
+      }
+   },
+   {
+      "timestamp": "2013-07-18T19:41:00.000Z",
+      "result": {
+         "known_users": 53,
+         "rows": 167
+      }
+   },
+...
 ```
 
 h2. Solving a Problem
