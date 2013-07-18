@@ -152,14 +152,13 @@ We get something like this JSON back:
 
 ```json
 [
-   {
-      "timestamp":"2013-06-10T19:09:00.000Z",
-      "result":{
-         "minTime":"2013-06-10T19:09:00.000Z",
-         "maxTime":"2013-06-10T20:50:00.000Z"
-      }
-   }
-]
+   {    
+  "timestamp" : "2013-07-18T19:39:00.000Z",    
+  "result" : {      
+    "minTime" : "2013-07-18T19:39:00.000Z",      
+    "maxTime" : "2013-07-18T19:46:00.000Z"  
+    }
+  ]
 ```
 That's the result. What information do you think the result is conveying? 
 ...
