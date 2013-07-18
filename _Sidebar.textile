@@ -53,4 +53,5 @@ h2. Architecture
 
 h2. Development
 * [[Versioning]]
+* [[Build From Source]]
 * [[Libraries]]
