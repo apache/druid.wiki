@@ -103,7 +103,7 @@ Select "webstream" once again. This script issues [[GroupByQuery]]s to the data 
 }
 ```
 
-This is a **groupBy** query, which you may be familiar with from SQL. We are grouping, or aggregating, via the **dimensions** field: ["geo_region"]. We are **filtering** via the **"country"** dimension, to only look at website hits in the US. Our **aggregations** are what we are calculating: a row count, and the sum of the number of known users in our data.
+This is a **groupBy** query, which you may be familiar with from SQL. We are grouping, or aggregating, via the **dimensions** field: ["timezone"]. We are **filtering** via the **"country"** dimension, to only look at website hits in the US. Our **aggregations** are what we are calculating: a row count, and the sum of the number of known users in our data.
 
 The result looks something like this:
 
