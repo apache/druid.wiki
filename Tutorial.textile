@@ -109,24 +109,24 @@ The result looks something like this:
 
 ```json
 [
-  {
-    "version":"v1",
-    "timestamp":"2013-07-18T19:39:00.000Z",
-    "event":{
-      "timezone":"America/Chicago",
-      "known_users":10.0,
-      "rows":15
-    }
-  },
-  {
-    "version":"v1",
-    "timestamp":"2013-07-18T19:39:00.000Z",
-    "event":{
-      "timezone":"America/Los_Angeles",
-      "known_users":0.0,
-      "rows":3
-    }
-  },
+    {
+        "version": "v1", 
+        "timestamp": "2013-07-18T19:39:00.000Z", 
+        "event": {
+            "timezone": "America/Chicago", 
+            "known_users": 10, 
+            "rows": 15
+        }
+    }, 
+    {
+        "version": "v1", 
+        "timestamp": "2013-07-18T19:39:00.000Z", 
+        "event": {
+            "timezone": "America/Los_Angeles", 
+            "known_users": 0, 
+            "rows": 3
+        }
+    },
 ...
 ```
 
@@ -139,9 +139,9 @@ In your favorite editor, create the file:
 
 Druid queries are JSON blobs which are relatively painless to create programmatically, but an absolute pain to write by hand. So anyway, we are going to create a Druid query by hand. Add the following to the file you just created:
 <pre><code>
-{ 
-  "queryType"  : "timeBoundary",
-  "dataSource" : "webstream"
+{
+    "queryType": "timeBoundary", 
+    "dataSource": "webstream"
 }
 </code></pre>
 
@@ -152,13 +152,14 @@ We get something like this JSON back:
 
 ```json
 [
-   {    
-  "timestamp" : "2013-07-18T19:39:00.000Z",    
-  "result" : {      
-    "minTime" : "2013-07-18T19:39:00.000Z",      
-    "maxTime" : "2013-07-18T19:46:00.000Z"  
+    {
+        "timestamp": "2013-07-18T19:39:00.000Z", 
+        "result": {
+            "minTime": "2013-07-18T19:39:00.000Z", 
+            "maxTime": "2013-07-18T19:46:00.000Z"
+        }
     }
-  ]
+]
 ```
 As you can probably tell, the result is indicating the maximum and minimum timestamps we've seen thus far (summarized to a minutely granularity). Let's explore a bit further.
 
@@ -168,23 +169,23 @@ Return to your favorite editor and create the file:
 We are going to make a slightly more complicated query, the [[TimeseriesQuery]]. Copy and paste the following into the file:
 <pre><code>
 {
-   "queryType":"timeseries",
-   "dataSource":"webstream",
-   "intervals":[
-      "2010-01-01/2020-01-01"
-   ],
-   "granularity":"all",
-   "aggregations":[
-      {
-         "type":"count",
-         "name":"rows"
-      },
-      {
-         "type":"doubleSum",
-         "fieldName":"known_users",
-         "name":"known_users"
-      }
-   ]
+    "queryType": "timeseries", 
+    "dataSource": "webstream", 
+    "intervals": [
+        "2010-01-01/2020-01-01"
+    ], 
+    "granularity": "all", 
+    "aggregations": [
+        {
+            "type": "count", 
+            "name": "rows"
+        }, 
+        {
+            "type": "doubleSum", 
+            "fieldName": "known_users", 
+            "name": "known_users"
+        }
+    ]
 }
 </code></pre>
 
@@ -202,6 +203,7 @@ Once again, you should get a JSON blob of text back with your results, that look
     "known_users" : 787.0,
     "rows" : 2004
   }
+}
 ]
 ```
 
@@ -211,27 +213,27 @@ Right now all the results you are getting back are being aggregated into a singl
 
 If you loudly exclaimed "we can change granularity to minute", you are absolutely correct! We can specify different granularities to bucket our results, like so:
 
-```json
+<pre><code>
 {
-   "queryType":"timeseries",
-   "dataSource":"webstream",
-   "intervals":[
-      "2010-01-01/2020-01-01"
-   ],
-   "granularity":"minute",
-   "aggregations":[
-      {
-         "type":"count",
-         "name":"rows"
-      },
-      {
-         "type":"doubleSum",
-         "fieldName":"known_users",
-         "name":"known_users"
-      }
-   ]
+    "queryType": "timeseries", 
+    "dataSource": "webstream", 
+    "intervals": [
+        "2010-01-01/2020-01-01"
+    ], 
+    "granularity": "minute", 
+    "aggregations": [
+        {
+            "type": "count", 
+            "name": "rows"
+        }, 
+        {
+            "type": "doubleSum", 
+            "fieldName": "known_users", 
+            "name": "known_users"
+        }
+    ]
 }
-```
+</code></pre>
 
 This gives us something like the following:
 
@@ -257,8 +259,8 @@ This gives us something like the following:
             "known_users": 53, 
             "rows": 167
         }
-    }
-]
+    },
+...
 ```
 
 h2. Solving a Problem
