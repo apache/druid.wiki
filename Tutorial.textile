@@ -77,7 +77,7 @@ Select "webstream" once again. This script issues [[GroupByQuery]]s to the data 
 {
    "queryType":"groupBy",
    "dataSource":"webstream",
-   "granularity":"all",
+   "granularity":"minute",
    "dimensions":[
       "timezone"
    ],
@@ -109,24 +109,24 @@ The result looks something like this:
 
 ```json
 [
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "timezone":"America/Chicago",
-         "known_users":41.0,
-         "rows":111
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "timezone":"America/Denver",
-         "known_users":10.0,
-         "rows":26
-      }
-   },
+  {
+    "version":"v1",
+    "timestamp":"2013-07-18T19:34:00.000Z",
+    "event":{
+      "timezone":"America/Los_Angeles",
+      "known_users":3.0,
+      "rows":5
+    }
+  },
+  {
+    "version":"v1",
+    "timestamp":"2013-07-18T19:35:00.000Z",
+    "event":{
+      "timezone":"America/Los_Angeles",
+      "known_users":1.0,
+      "rows":9
+    }
+  },
 ...
 ```
 
