@@ -98,7 +98,7 @@ Select "webstream" once again. This script issues [[GroupByQuery]]s to the data 
       "value":"US"
    },
    "intervals":[
-      "2012-10-01T00:00/2020-01-01T00"
+      "2013-06-01T00:00/2020-01-01T00"
    ]
 }
 ```
