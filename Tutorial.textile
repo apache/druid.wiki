@@ -75,31 +75,31 @@ Select "webstream" once again. This script issues [[GroupByQuery]]s to the data 
 ```json
 
 {
-   "queryType":"groupBy",
-   "dataSource":"webstream",
-   "granularity":"minute",
-   "dimensions":[
-      "timezone"
-   ],
-   "aggregations":[
-      {
-         "type":"count",
-         "name":"rows"
-      },
-      {
-         "type":"doubleSum",
-         "fieldName":"known_users",
-         "name":"known_users"
-      }
-   ],
-   "filter":{
-      "type":"selector",
-      "dimension":"country",
-      "value":"US"
-   },
-   "intervals":[
-      "2013-06-01T00:00/2020-01-01T00"
-   ]
+    "queryType": "groupBy", 
+    "dataSource": "webstream", 
+    "granularity": "minute", 
+    "dimensions": [
+        "timezone"
+    ], 
+    "aggregations": [
+        {
+            "type": "count", 
+            "name": "rows"
+        }, 
+        {
+            "type": "doubleSum", 
+            "fieldName": "known_users", 
+            "name": "known_users"
+        }
+    ], 
+    "filter": {
+        "type": "selector", 
+        "dimension": "country", 
+        "value": "US"
+    }, 
+    "intervals": [
+        "2013-06-01T00:00/2020-01-01T00"
+    ]
 }
 ```
 
@@ -265,50 +265,49 @@ This gives us something like the following:
 
 h2. Solving a Problem
 
-One of Druid's main powers is to provide answers to problems, so let's pose a problem. What if we wanted to know what the top states are, ordered by the number of visits by known users, where the country is US, over the last few minutes you've been reading this tutorial? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results... and it turns out we can! 
+One of Druid's main powers is to provide answers to problems, so let's pose a problem. What if we wanted to know what the top states in the US are, ordered by the number of visits by known users over the last few minutes? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results... and it turns out we can! 
 
 Let's create the file:
 <pre>group_by_query.body</pre>
 and put the following in there:
 <pre><code>
 {
-   "queryType":"groupBy",
-   "dataSource":"webstream",
-   "granularity":"all",
-   "dimensions":[
-      "geo_region"
-   ],
-   "orderBy":{
-      "type":"default",
-      "columns":[
-         {
-            "dimension":"known_users",
-            "direction":"DESCENDING"
-         }
-      ],
-      "limit":10
-   },
-   "aggregations":[
-      {
-         "type":"count",
-         "name":"rows"
-      },
-      {
-         "type":"doubleSum",
-         "fieldName":"known_users",
-         "name":"known_users"
-      }
-   ],
-   "filter":{
-      "type":"selector",
-      "dimension":"country",
-      "value":"US"
-   },
-   "intervals":[
-      "2012-10-01T00:00/2020-01-01T00"
-   ]
+    "queryType": "groupBy", 
+    "dataSource": "webstream", 
+    "granularity": "all", 
+    "dimensions": [
+        "geo_region"
+    ], 
+    "orderBy": {
+        "type": "default", 
+        "columns": [
+            {
+                "dimension": "known_users", 
+                "direction": "DESCENDING"
+            }
+        ], 
+        "limit": 10
+    }, 
+    "aggregations": [
+        {
+            "type": "count", 
+            "name": "rows"
+        }, 
+        {
+            "type": "doubleSum", 
+            "fieldName": "known_users", 
+            "name": "known_users"
+        }
+    ], 
+    "filter": {
+        "type": "selector", 
+        "dimension": "country", 
+        "value": "US"
+    }, 
+    "intervals": [
+        "2012-10-01T00:00/2020-01-01T00"
+    ]
 }
-
 </code></pre>
 
 Woah! Our query just got a way more complicated. Now we have these [[Filters]] things and this [[OrderBy]] thing. Fear not, it turns out the new objects we've introduced to our query can help define the format of our results and provide an answer to our question.
@@ -320,97 +319,43 @@ You should see an answer to our question. For my stream, it looks like this:
 
 ```json
 [
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"CA",
-         "known_users":7.0,
-         "rows":21
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"CT",
-         "known_users":7.0,
-         "rows":9
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"WI",
-         "known_users":5.0,
-         "rows":17
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"IL",
-         "known_users":5.0,
-         "rows":11
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"NC",
-         "known_users":4.0,
-         "rows":7
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"VA",
-         "known_users":4.0,
-         "rows":8
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"OH",
-         "known_users":4.0,
-         "rows":7
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"TX",
-         "known_users":4.0,
-         "rows":10
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"MN",
-         "known_users":4.0,
-         "rows":7
-      }
-   },
-   {
-      "version":"v1",
-      "timestamp":"2012-10-01T00:00:00.000Z",
-      "event":{
-         "geo_region":"DC",
-         "known_users":3.0,
-         "rows":4
-      }
-   }
-]
+    {
+        "version": "v1", 
+        "timestamp": "2012-10-01T00:00:00.000Z", 
+        "event": {
+            "geo_region": "RI", 
+            "known_users": 359, 
+            "rows": 143
+        }
+    }, 
+    {
+        "version": "v1", 
+        "timestamp": "2012-10-01T00:00:00.000Z", 
+        "event": {
+            "geo_region": "NY", 
+            "known_users": 187, 
+            "rows": 322
+        }
+    }, 
+    {
+        "version": "v1", 
+        "timestamp": "2012-10-01T00:00:00.000Z", 
+        "event": {
+            "geo_region": "CA", 
+            "known_users": 145, 
+            "rows": 466
+        }
+    }, 
+    {
+        "version": "v1", 
+        "timestamp": "2012-10-01T00:00:00.000Z", 
+        "event": {
+            "geo_region": "IL", 
+            "known_users": 121, 
+            "rows": 185
+        }
+    },
+...
 ```
 
 Feel free to tweak other query parameters to answer other questions you may have about the data.
