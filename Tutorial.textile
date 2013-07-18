@@ -195,12 +195,14 @@ To issue the query and get some results, run the following in your command line:
 Once again, you should get a JSON blob of text back with your results, that looks something like this:
 
 ```json
+[ 
 {
-   "result":{
-      "known_users":153.0,
-      "rows":539
-   }
-}
+  "timestamp" : "2013-07-18T19:39:00.000Z",
+  "result" : {
+    "known_users" : 787.0,
+    "rows" : 2004
+  }
+]
 ```
 
 If you issue the query again, you should notice your results updating.
