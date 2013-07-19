@@ -35,14 +35,14 @@ There are two ways to setup Druid: download a tarball, or [[Build From Source]].
 
 h3. Download a Tarball
 
-We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/releases/druid-services-0.5.6-SNAPSHOT-bin.tar.gz.
+We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/releases
 Download this file to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
-<pre>tar -zxvf druid-services-0.5.6-SNAPSHOT-bin.tar.gz</pre>
+<pre>tar -zxvf druid-services-0.5.18-bin.tar.gz</pre>
 
 Not too lost so far right? That's great! If you cd into the directory:
-<pre>cd druid-services-0.5.6-SNAPSHOT</pre>
+<pre>cd druid-services-0.5.18</pre>
 
 You should see a bunch of files:
 * run_example_server.sh
@@ -59,10 +59,10 @@ Select "webstream".
 
 Once the node starts up you will see a bunch of logs about setting up properties and connecting to the data source. If everything was successful, you should see messages of the form shown below. 
 <pre><code>
-2013-06-25 18:29:41,932 INFO [main] org.mortbay.log - Logging to org.slf4j.impl.Log4jLoggerAdapter(org.mortbay.log) via org.mortbay.log.Slf4jLog
-2013-06-25 18:29:42,003 INFO [main] com.metamx.common.lifecycle.Lifecycle$AnnotationBasedHandler - Invoking start method[public void com.metamx.http.client.HttpClient.start()] on object[com.metamx.http.client.HttpClient@7a120cb3].
-2013-06-25 18:29:42,006 INFO [main] com.metamx.common.lifecycle.Lifecycle$AnnotationBasedHandler - Invoking start method[public void com.metamx.emitter.core.LoggingEmitter.start()] on object[com.metamx.emitter.core.LoggingEmitter@37d6d61d].
-2013-06-25 18:29:42,007 INFO [main] com.metamx.common.lifecycle.Lifecycle$AnnotationBasedHandler - Invoking start method[public void com.metamx.druid.realtime.RealtimeManager.start() throws java.io.IOException] on object[com.metamx.druid.realtime.RealtimeManager@45e33bb8].
+2013-07-19 21:54:05,154 INFO [main] com.metamx.druid.realtime.RealtimeNode - Starting Jetty
+2013-07-19 21:54:05,154 INFO [main] org.mortbay.log - jetty-6.1.x
+2013-07-19 21:54:05,171 INFO [chief-webstream] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - Expect to run at [2013-07-19T22:03:00.000Z]
+2013-07-19 21:54:05,246 INFO [main] org.mortbay.log - Started SelectChannelConnector@0.0.0.0:8080
 </code></pre>
 
 The Druid real time-node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the details of our real-time architecture and why we persist indexes to disk, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
@@ -360,6 +360,12 @@ You should see an answer to our question. For my stream, it looks like this:
 
 Feel free to tweak other query parameters to answer other questions you may have about the data.
 
+
+h2. Load Your Own Data
+
+You can load other types of data that don't have a url as well.
+To learn more, see [[Loading Your Data]].
+
 h2. Customize with your own website data!
 
 In the above tutorial, we used a realtime json data stream given to us to query data. Now you can plug in your json data stream! You can do so using the following steps:
@@ -368,20 +374,15 @@ In the above tutorial, we used a realtime json data stream given to us to query 
 # Under the firehose json header, you will find a "url" field. Place the url of your choice into the field. Note that it must be a feed that provides json data without any required key etc.
 # Place the name of the time dimension, as it appears in the json text, in the json header "timeDimension". So, for instance, if the json text has "t" as the time dimension's name, place "t" under the json header "timeDimension".
 # Place the format of the timestamp under the "timeFormat" header. The options are "posix", "iso", "ruby", and  "millis". 
-# (Optional) If you would like to rename the dimensions so that they are more understandable, write down the renamed dimensions as a map from old name to new name under the json header "renamedDimensions". It would look something like this:
+#  If you would like to rename the dimensions so that they are more understandable, write down the renamed dimensions as a map from old name to new name under the json header "renamedDimensions". It would look something like this:
 ```json
 {
   "Old Dimension Name 1": "New Dimension Name 1",
   "Old Dimension Name 2": "New Dimension Name 2"
 }
+Otherwise, remove the "renamedDimensions" field and its children.
 ```
 # Have fun!
-
-h2. Load Your Own Data
-
-You can load other types of data that don't have a url as well.
-To learn more, see [[Loading Your Data]].
-
 
 h2. Additional Information
 
