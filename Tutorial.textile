@@ -380,8 +380,9 @@ In the above tutorial, we used a realtime json data stream given to us to query 
   "Old Dimension Name 1": "New Dimension Name 1",
   "Old Dimension Name 2": "New Dimension Name 2"
 }
-Otherwise, remove the "renamedDimensions" field and its children.
 ```
+Otherwise, remove the "renamedDimensions" field and its children.
+
 # Have fun!
 
 h2. Additional Information
