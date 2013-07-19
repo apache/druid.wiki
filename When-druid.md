@@ -1,0 +1,3 @@
+### When Druid?
+### When not Druid?
+### Druid vs...
