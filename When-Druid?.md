@@ -19,3 +19,4 @@ The data store world is constantly in flux. This page is meant to help potential
 * [[Druid-vs-Redshift]]
 * [[Druid-vs-Vertica]]
 * [[Druid-vs-Cassandra]]
+* [[Druid-vs-Hadoop]]
