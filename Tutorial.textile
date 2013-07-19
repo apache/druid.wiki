@@ -366,22 +366,6 @@ h2. Load Your Own Data
 You can load other types of data that don't have a url as well.
 To learn more, see [[Loading Your Data]].
 
-h2. Customize with your own website data!
-
-In the above tutorial, we used a realtime json data stream given to us to query data. Now you can plug in your json data stream! You can do so using the following steps:
-
-# Open examples/webstream/webstream_realtime.spec
-# Under the firehose json header, you will find a "url" field. Place the url of your choice into the field. Note that it must be a feed that provides json data without any required key etc.
-# Place the name of the time dimension, as it appears in the json text, in the json header "timeDimension". So, for instance, if the json text has "t" as the time dimension's name, place "t" under the json header "timeDimension".
-# Place the format of the timestamp under the "timeFormat" header. The options are "posix", "iso", "ruby", and  "millis". 
-#  If you would like to rename the dimensions so that they are more understandable, write down the renamed dimensions as a map from old name to new name under the json header "renamedDimensions". It would look something like this:
-```json
-{
-  "Old Dimension Name 1": "New Dimension Name 1",
-  "Old Dimension Name 2": "New Dimension Name 2"
-}
-```
-Otherwise, remove the "renamedDimensions" field and its children.
 
 # Have fun!
 
