@@ -15,5 +15,5 @@ The data store world is constantly in flux. This page is meant to help potential
 
 ###Druid vs...
 * [[Druid-vs-Impala-or-Shark]]
-* [[Druid-vs-Redshit]]
+* [[Druid-vs-Redshift]]
 * [[Druid-vs-Vertica]]
