@@ -363,8 +363,7 @@ Feel free to tweak other query parameters to answer other questions you may have
 
 h2. Load Your Own Data
 
-You can load other types of data that don't have a url as well.
-To learn more, see [[Loading Your Data]].
+Druid is even more fun if you load your own data into it! To learn how to load your data, see [[Loading Your Data]].
 
 
 # Have fun!
