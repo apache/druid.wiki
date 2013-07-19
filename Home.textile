@@ -3,7 +3,7 @@ Druid is an open-source analytics datastore designed for realtime, exploratory, 
 * Check out some [[Examples]]
 * Try out Druid with our Getting Started [[Tutorial]]
 * Learn more by reading the "White Paper":http://static.druid.io/docs/druid.pdf
-* [[When Druid]]?
+* [[When Druid?]]
 
 h2. Why Druid?
 
