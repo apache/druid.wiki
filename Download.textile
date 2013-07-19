@@ -2,8 +2,8 @@ A version may be declared as a release candidate if it has been deployed to a si
 
 h2. Release Candidate
 
-The release candidate is tagged at version "0.4.32.1":https://github.com/metamx/druid/tree/druid-0.4.32.1.
+The release candidate is tagged at version "0.5.4":https://github.com/metamx/druid/tree/druid-0.5.4.
 
 h2. Stable Release
 
-The current stable is tagged at version "0.3.27":https://github.com/metamx/druid/tree/druid-0.3.27.
+The current stable is tagged at version "0.4.32.1":https://github.com/metamx/druid/tree/druid-0.4.32.2.
