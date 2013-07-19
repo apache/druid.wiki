@@ -14,5 +14,5 @@ The data store world is constantly in flux. This page is meant to help potential
 * Downtime is no big deal
 
 ###Druid vs...
-[[Druid-vs-Impala-or-Shark]]
-[[Druid-vs-Redshit]]
+* [[Druid-vs-Impala-or-Shark]]
+* [[Druid-vs-Redshit]]
