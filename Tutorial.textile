@@ -365,9 +365,6 @@ h2. Load Your Own Data
 
 Druid is even more fun if you load your own data into it! To learn how to load your data, see [[Loading Your Data]].
 
-
-# Have fun!
-
 h2. Additional Information
 
 This tutorial is merely showcasing a small fraction of what Druid can do. If you are interested in more information about Druid, including setting up a more sophisticated Druid cluster, please read the other links in our wiki.
