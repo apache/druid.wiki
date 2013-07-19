@@ -1,7 +1,7 @@
 The data store world is constantly in flux. This page is meant to help potential evaluators decide whether Druid is a good fit for the problem one needs to solve. If anything about it is incorrect please give that feedback.
 
 ###Druid?
-* You need to do interactive fast exploration data
+* You need to do interactive, fast, exploration of large amounts of data
 * You need analytics (not key value store)
 * You have a lot of data (10s of Billions of events added per day, 10s of TB of data added per day)
 * You want to do your analysis on data as it's happening (realtime)
