@@ -1,4 +1,4 @@
-Druid is an open-source analytics database designed for fast ad-hoc queries on large-scale data sets. Druid supports streaming data ingestion and arbitrary data exploration.
+Druid is an open-source analytics datastore designed for realtime, exploratory, queries on large-scale data sets (100's of Billions entries, 100's TB data). Druid supports always-on, realtime data ingestion and arbitrary data exploration.
 
 * Check out some [[Examples]]
 * Try out Druid with our Getting Started [[Tutorial]]
