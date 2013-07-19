@@ -12,5 +12,6 @@ The data store world is constantly in flux. This page is meant to help potential
 * Batch is good enough
 * Canned queries is good enough
 * Downtime is no big deal
-### Druid vs...
+
+###Druid vs...
 [[Druid-vs-Impala-or-Shark]]
