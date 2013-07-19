@@ -3,6 +3,7 @@ h1. Contents
 * [[Download]]
 * [[Support]]
 * [[Contribute]]
+* [[When Druid?]]
 * [[Thanks]]
 
 h2. Getting Started
