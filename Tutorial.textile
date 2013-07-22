@@ -2,7 +2,7 @@ Greetings! This tutorial will help clarify some core Druid concepts. We will use
 
 h2. About the data
 
-The data source we’ll be working with is the Bit.ly USA Government website statistics stream. You can see the stream here: "stream":http://developer.usa.gov/1usagov, and read about the stream here: "about":http://www.usa.gov/About/developer-resources/1usagov.shtml . This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
+The data source we’ll be working with is the Bit.ly USA Government website statistics stream. You can see the stream "here":http://developer.usa.gov/1usagov, and read about the stream "here":http://www.usa.gov/About/developer-resources/1usagov.shtml . This is a feed of json data that gets updated whenever anyone clicks a bit.ly shortened USA.gov website. A typical event might look something like this:
 ```json
 {
     "user_agent": "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; WOW64; Trident/5.0)", 
@@ -35,7 +35,7 @@ There are two ways to setup Druid: download a tarball, or [[Build From Source]].
 
 h3. Download a Tarball
 
-We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/releases
+We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/releases/druid-services-0.5.18-bin.tar.gz
 Download this file to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
