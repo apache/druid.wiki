@@ -46,7 +46,7 @@ bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic druidtest
 
 1. Create a valid configuration file similar to this called config/realtime/runtime.properties:
 ```
-druid.host=127.0.0.1
+druid.host=127.0.0.1:8080
 druid.port=8080
 
 com.metamx.emitter.logging=true
