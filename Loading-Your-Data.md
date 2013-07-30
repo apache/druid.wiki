@@ -220,6 +220,7 @@ druid.processing.buffer.sizeBytes=10000000
 #emitting, opaque marker
 druid.service=example
 
+druid.master.startDelay=PT60s
 druid.request.logging.dir=/tmp/example/log
 druid.realtime.specFile=realtime.spec
 com.metamx.emitter.logging=true
