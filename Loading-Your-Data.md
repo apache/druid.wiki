@@ -184,6 +184,18 @@ CREATE database druid;
 ```
 The [[Master]] node will create the tables it needs based on its configuration.
 
+### Make sure you have ZooKeeper Running ###
+
+Make sure that you have a zookeeper instance running.  If you followed the instructions for Kafka, it is probably running.  If you haven't setup Kafka yet, then you can do this
+
+```bash
+curl http://www.motorlogy.com/apache/zookeeper/zookeeper-3.4.5/zookeeper-3.4.5.tar.gz -o zookeeper-3.4.5.tar.gz
+tar xzf zookeeper-3.4.5.tar.gz
+cd zookeeper-3.4.5
+./bin/zkServer.sh start
+cd ..
+```
+
 ### Launch a Master Node ###
 If you've already setup a realtime node, be aware that although you can run multiple node types on one physical computer, you must assign them unique ports. Having used 8080 for the [[Realtime]] node, we use 8081 for the [[Master]].
 
