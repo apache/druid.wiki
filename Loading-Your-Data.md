@@ -186,7 +186,13 @@ The [[Master]] node will create the tables it needs based on its configuration.
 
 ### Make sure you have ZooKeeper Running ###
 
-Make sure that you have a zookeeper instance running.  If you followed the instructions for Kafka, it is probably running.  If you haven't setup Kafka yet, then you can do this
+Make sure that you have a zookeeper instance running.  If you followed the instructions for Kafka, it is probably running.  If you are unsure if you have zookeeper running, try running
+
+```bash
+ps auxww | grep zoo | grep -v grep
+```
+
+If you get any result back, then zookeeper is most likely running.  If you haven't setup Kafka or do not have zookeeper running, then you can download it and start it up with
 
 ```bash
 curl http://www.motorlogy.com/apache/zookeeper/zookeeper-3.4.5/zookeeper-3.4.5.tar.gz -o zookeeper-3.4.5.tar.gz
