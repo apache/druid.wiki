@@ -208,7 +208,7 @@ If you've already setup a realtime node, be aware that although you can run mult
 
 1. Setup a configuration file called config/master/runtime.properties similar to:
 ```bash
-druid.host=127.0.0.1
+druid.host=127.0.0.1:8081
 druid.port=8081
 
 com.metamx.emitter.logging=true
@@ -258,7 +258,7 @@ com.metamx.druid.http.MasterMain
 ### Launch a Compute/Historical Node ###
 1. Create a configuration file in config/compute/runtime.properties similar to:
 ```bash
-druid.host=127.0.0.1
+druid.host=127.0.0.1:8082
 druid.port=8082
 
 com.metamx.emitter.logging=true
