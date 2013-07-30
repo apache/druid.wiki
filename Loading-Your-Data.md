@@ -251,7 +251,6 @@ druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
 2. Launch the [[Master]] node
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
--Ddruid.realtime.specFile=realtime.spec \
 -classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/master \
 com.metamx.druid.http.MasterMain
 ```
@@ -305,7 +304,6 @@ druid.pusher.local=true
 2. Launch the compute node:
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
--Ddruid.realtime.specFile=realtime.spec \
 -classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/compute \
 com.metamx.druid.http.ComputeMain
 ```
