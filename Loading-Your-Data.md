@@ -335,7 +335,7 @@ Now its time to run the Hadoop [[Batch-ingestion]] job, HadoopDruidIndexer, whic
   },
   "granularitySpec": {
     "type":"uniform",
-    "intervals":["2010-01-01/PT1H"],
+    "intervals":["2010-01-01T01/PT1H"],
     "gran":"hour"
   },
   "pathSpec": { "type": "static",
