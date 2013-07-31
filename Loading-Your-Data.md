@@ -61,7 +61,7 @@ druid.service=example
 druid.request.logging.dir=/tmp/example/log
 druid.realtime.specFile=realtime.spec
 com.metamx.emitter.logging=true
-com.metamx.emitter.logging.level=info
+com.metamx.emitter.logging.level=debug
 
 # below are dummy values when operating a realtime only node
 druid.processing.numThreads=3
@@ -224,7 +224,7 @@ druid.master.startDelay=PT60s
 druid.request.logging.dir=/tmp/example/log
 druid.realtime.specFile=realtime.spec
 com.metamx.emitter.logging=true
-com.metamx.emitter.logging.level=info
+com.metamx.emitter.logging.level=debug
 
 # below are dummy values when operating a realtime only node
 druid.processing.numThreads=3
@@ -274,7 +274,7 @@ druid.service=example
 druid.request.logging.dir=/tmp/example/log
 druid.realtime.specFile=realtime.spec
 com.metamx.emitter.logging=true
-com.metamx.emitter.logging.level=info
+com.metamx.emitter.logging.level=debug
 
 # below are dummy values when operating a realtime only node
 druid.processing.numThreads=3
