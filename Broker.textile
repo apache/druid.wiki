@@ -15,7 +15,7 @@ compute nodes. Once the compute nodes return their results, the broker will stor
 
 h2. Running
 
-Compute nodes can be run using the @com.metamx.druid.http.BrokerMain@ class.
+Broker nodes can be run using the @com.metamx.druid.http.BrokerMain@ class.
 
 h2. Configuration
 
