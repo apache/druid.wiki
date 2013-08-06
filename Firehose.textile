@@ -29,6 +29,10 @@ h4. RandomFirehose
 
 See [[Examples]]. This firehose creates a stream of random numbers.
 
+h4. RabbitMqFirehouse
+This firehose ingests events from a define rabbit-mq queue.
+
+
 h2. Parsing Data
 
 There are several ways to parse data.
