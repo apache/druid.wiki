@@ -51,3 +51,41 @@ The grammar for a @greaterThan@ filter is as follows:
 </code></pre>
 
 This is the equivalent of @HAVING <aggregate> < <value>@.
+
+h3. Logical expression filters
+
+h4. AND
+
+The grammar for an AND filter is as follows:
+
+<pre><code>"having": {
+    "type": "and",
+    "havingSpecs": [<having clause>, <having clause>, ...]
+}
+</code></pre>
+
+The having clauses in @havingSpecs@ can be any other having clause defined on this page.
+
+h4. OR
+
+The grammar for an OR filter is as follows:
+
+<pre><code>"having": {
+    "type": "or",
+    "havingSpecs": [<having clause>, <having clause>, ...]
+}
+</code></pre>
+
+The having clauses in @havingSpecs@ can be any other having clause defined on this page.
+
+h4. NOT
+
+The grammar for a NOT filter is as follows:
+
+<pre><code>"having": {
+    "type": "not",
+    "havingSpec": <having clause>
+}
+</code></pre>
+
+The having clause specified at @havingSpec@ can be any other having clause defined on this page.
