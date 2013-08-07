@@ -39,7 +39,7 @@ We've built a tarball that contains everything you'll need. You'll find it "here
 Download this file to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
-<pre>tar -zxvf druid-services-0.5.18-bin.tar.gz</pre>
+<pre>tar -zxvf druid-services-*-bin.tar.gz</pre>
 
 Not too lost so far right? That's great! If you cd into the directory:
 <pre>cd druid-services-0.5.18</pre>
