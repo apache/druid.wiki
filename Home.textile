@@ -18,6 +18,29 @@ Druid is especially useful if you are summarizing your data sets and then queryi
 
 We have more details about the general design of the system and why you might want to use it in our "White Paper":http://static.druid.io/docs/druid.pdf or in our [[Design]] doc.
 
+The data store world is vast, confusing and constantly in flux. This page is meant to help potential evaluators decide whether Druid is a good fit for the problem one needs to solve. If anything about it is incorrect please provide that feedback on the mailing list or via some other means, we will fix this page.
+
+h2. When Druid?
+* You need to do interactive, fast, exploration of large amounts of data
+* You need analytics (not key value store)
+* You have a lot of data (10s of Billions of events added per day, 10s of TB of data added per day)
+* You want to do your analysis on data as it's happening (realtime)
+* Your store needs to be always-on, 24x7x365 and years into the future.
+
+h4. Not Druid?
+* The amount of data you have can easily be handled by MySql
+* Your querying for individual entries or doing lookups (Not Analytics)
+* Batch is good enough
+* Canned queries is good enough
+* Downtime is no big deal
+
+h4. Druid vs...
+* [[Druid-vs-Impala-or-Shark]]
+* [[Druid-vs-Redshift]]
+* [[Druid-vs-Vertica]]
+* [[Druid-vs-Cassandra]]
+* [[Druid-vs-Hadoop]]
+
 h2. Key Features
 
 * *Designed for Analytics* - Druid is built for exploratory analytics for OLAP workflows (streamalytics). It supports a variety of filters, aggregators and query types and provides a framework for plugging in new functionality. Users have leveraged Druid's infrastructure to develop features such as top K queries and histograms.
