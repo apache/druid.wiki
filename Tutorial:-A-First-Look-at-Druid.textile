@@ -361,8 +361,9 @@ You should see an answer to our question. For my stream, it looks like this:
 Feel free to tweak other query parameters to answer other questions you may have about the data.
 
 
-h2. Load Your Own Data
+h2. Next Steps
 
+What to know even more information about the Druid Cluster? Check out [[Tutorial: The Druid Cluster]]
 Druid is even more fun if you load your own data into it! To learn how to load your data, see [[Loading Your Data]].
 
 h2. Additional Information
