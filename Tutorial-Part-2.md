@@ -181,6 +181,8 @@ druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
 druid.server.maxSize=100000000
 ```
 
+To start the compute node:
+
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/compute com.metamx.druid.realtime.ComputeMain
 ```
@@ -256,6 +258,8 @@ druid.paths.indexCache=/tmp/druid/indexCache
 druid.pusher.s3.bucket=dummy_s3_bucket
 druid.pusher.s3.baseKey=dummy_key
 ```
+
+To start the broker node:
 
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/realtime com.metamx.druid.realtime.RealtimeMain
