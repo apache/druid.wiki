@@ -21,7 +21,7 @@ You can also [[Build From Source]].
 
 Druid requires 3 external dependencies. A "deep" storage that acts as a backup data repository, a relational database such as MySQL to hold configuration and metadata information, and [Apache Zookeeper](http://zookeeper.apache.org/) for coordination among different pieces of the cluster.
 
-In terms of deep storage, we have a public S3 bucket available where data can be readily downloaded for the purposes of this tutorial. More on that later.
+For deep storage, we have made a public S3 bucket (static.druid.io) available where data for this particular tutorial can be downloaded. More on the data .
 
 ### Setting up MySQL ###
 
