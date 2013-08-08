@@ -1,4 +1,4 @@
-Welcome back! In our first tutorial, we introduced you to the most basic Druid setup: a single realtime node. We streamed in some data and queried it. Realtime nodes collect very recent data and periodically hand that data off to the rest of the Druid cluster. Some questions about the architecture must naturally come to mind. What does the rest of Druid cluster look like? How does Druid load readily available static data?
+Welcome back! In our first tutorial, we introduced you to the most basic Druid setup: a single realtime node. We streamed in some data and queried it. Realtime nodes collect very recent data and periodically hand that data off to the rest of the Druid cluster. Some questions about the architecture must naturally come to mind. What does the rest of Druid cluster look like? How does Druid load available static data?
 
 This tutorial will hopefully answer these questions!
 
@@ -17,7 +17,9 @@ You can also [[Build From Source]].
 
 ## External Dependencies ##
 
-Druid requires 3 external dependencies. A "deep" storage where segments can be stored, a relational database to hold configuration and metadata information, and apache Zookeeper for coordination.
+Druid requires 3 external dependencies. A "deep" storage that acts as a backup data repository, a relational database such as MySQL to hold configuration and metadata information, and [Apache Zookeeper](http://zookeeper.apache.org/) for coordination among different pieces of the cluster.
+
+In terms of deep storage, we have a public S3 bucket available where data can be readily downloaded for the purposes of this tutorial. More on that later.
 
 ### Setting up MySQL ###
 
