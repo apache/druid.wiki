@@ -137,7 +137,7 @@ druid.master.startDelay=PT60S
 To start the master node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-*-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.32-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
 ```
 
 ### Start a Compute Node ###
@@ -185,7 +185,7 @@ druid.server.maxSize=100000000
 To start the compute node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-*-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.32-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
 ```
 
 ### Start a Broker Node ###
@@ -221,7 +221,7 @@ druid.client.http.connections=10
 To start the broker node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-*-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.32-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
 ```
 <!--
 ### Optional: Start a Realtime Node ###
