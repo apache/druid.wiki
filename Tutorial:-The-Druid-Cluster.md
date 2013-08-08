@@ -78,7 +78,6 @@ Metrics (things to aggregate over):
 "added"
 "variation"
 "delta"
-"delta_hist"
 "deleted"
 ```
 
