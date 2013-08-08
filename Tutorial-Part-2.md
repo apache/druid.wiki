@@ -1,4 +1,156 @@
-Welcome back! In our first tutorial, we introduced you to the most basic Druid setup: a single realtime node. Data was streamed in and hopefully you were able to query it. Realtime nodes collect very recent data for some period of time before handing that data off to the rest of the Druid cluster. Some questions about the architecture must naturally come up. What does the rest of Druid cluster look like? What if I had static data readily available that I wanted to load into Druid?
+Welcome back! In our first tutorial, we introduced you to the most basic Druid setup: a single realtime node. We streamed in some data and queried it. Realtime nodes collect very recent data and periodically hand that data off to the rest of the Druid cluster. Some questions about the architecture must naturally come to mind. What does the rest of Druid cluster look like? How does Druid load readily available static data?
 
 This tutorial will hopefully answer these questions!
 
+# Downloading Druid #
+
+If you followed the first tutorial, you should already have Druid downloaded. If not, let's go back and do that first.
+
+# External Dependencies #
+
+Druid requires 3 external dependencies. A "deep" storage where segments can be stored, a relational database to hold configuration and metadata information, and apache Zookeeper for coordination.
+
+###
+
+# The Data #
+
+# The Cluster #
+
+## Start a Master Node ##
+
+```
+druid.host=127.0.0.1:8082
+druid.port=8082
+druid.service=master
+
+# logging
+com.metamx.emitter.logging=true
+com.metamx.emitter.logging.level=info
+
+# zk
+druid.zk.service.host=localhost
+druid.zk.paths.base=/druid
+druid.zk.paths.discoveryPath=/druid/discoveryPath
+
+# aws
+com.metamx.aws.accessKey=dummy_access_key
+com.metamx.aws.secretKey=dummy_secret_key
+
+# db
+druid.database.segmentTable=segments
+druid.database.user=druid
+druid.database.password=diurd
+druid.database.connectURI=jdbc:mysql://localhost:3306/druid
+druid.database.ruleTable=rules
+druid.database.configTable=config
+
+# master runtime configs
+druid.master.startDelay=PT60S
+```
+
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/master com.metamx.druid.realtime.MasterMain
+```
+
+## Start a Compute Node ##
+```
+druid.host=127.0.0.1:8081
+druid.port=8081
+druid.service=compute
+
+# logging
+com.metamx.emitter.logging=true
+com.metamx.emitter.logging.level=info
+
+# zk
+druid.zk.service.host=localhost
+druid.zk.paths.base=/druid
+druid.zk.paths.discoveryPath=/druid/discoveryPath
+
+# processing
+druid.processing.buffer.sizeBytes=10000000
+
+# aws
+com.metamx.aws.accessKey=dummy_access_key
+com.metamx.aws.secretKey=dummy_secret_key
+
+# Path on local FS for storage of segments; dir will be created if needed
+druid.paths.indexCache=/tmp/druid/indexCache
+
+# Path on local FS for storage of segment metadata; dir will be created if needed
+druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
+
+# server
+druid.server.maxSize=100000000
+```
+
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/compute com.metamx.druid.realtime.ComputeMain
+```
+
+## Start a Broker Node ##
+```
+druid.host=127.0.0.1:8080
+druid.port=8080
+druid.service=broker
+
+# logging
+com.metamx.emitter.logging=true
+com.metamx.emitter.logging.level=info
+
+# zk
+druid.zk.service.host=localhost
+druid.zk.paths.base=/druid
+druid.zk.paths.discoveryPath=/druid/discoveryPath
+
+# thread pool size for servicing queries
+druid.client.http.connections=10
+```
+
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/broker com.metamx.druid.realtime.BrokerMain
+```
+## Optional: Start a Realtime Node ##
+```
+druid.host=127.0.0.1:8083
+druid.port=8083
+druid.service=realtime
+
+# logging
+com.metamx.emitter.logging=true
+com.metamx.emitter.logging.level=info
+
+# zk
+druid.zk.service.host=localhost
+druid.zk.paths.base=/druid
+druid.zk.paths.discoveryPath=/druid/discoveryPath
+
+# processing
+druid.processing.buffer.sizeBytes=10000000
+
+# schema
+druid.realtime.specFile=realtime.spec
+
+# aws
+com.metamx.aws.accessKey=dummy_access_key
+com.metamx.aws.secretKey=dummy_secret_key
+
+# db
+druid.database.segmentTable=segments
+druid.database.user=druid
+druid.database.password=diurd
+druid.database.connectURI=jdbc:mysql://localhost:3306/druid
+druid.database.ruleTable=rules
+druid.database.configTable=config
+
+# Path on local FS for storage of segments; dir will be created if needed
+druid.paths.indexCache=/tmp/druid/indexCache
+
+# handoff
+druid.pusher.s3.bucket=dummy_s3_bucket
+druid.pusher.s3.baseKey=dummy_key
+```
+
+```bash
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/realtime com.metamx.druid.realtime.RealtimeMain
+```
