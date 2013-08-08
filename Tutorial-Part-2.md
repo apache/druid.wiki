@@ -21,7 +21,7 @@ You can also [[Build From Source]].
 
 Druid requires 3 external dependencies. A "deep" storage that acts as a backup data repository, a relational database such as MySQL to hold configuration and metadata information, and [Apache Zookeeper](http://zookeeper.apache.org/) for coordination among different pieces of the cluster.
 
-For deep storage, we have made a public S3 bucket (static.druid.io) available where data for this particular tutorial can be downloaded. More on the data .
+For deep storage, we have made a public S3 bucket (static.druid.io) available where data for this particular tutorial can be downloaded. More on the data [later](https://github.com/metamx/druid/wiki/Tutorial-Part-2#the-data).
 
 ### Setting up MySQL ###
 
@@ -47,6 +47,39 @@ cd ..
 ```
 
 ## The Data ##
+
+The data we will be loading is based on edits that have occurred on Wikipedia. Every time someone edits a page in Wikipedia, metadata is generated about the editor and edited page. The format is the data is as follows:
+
+Dimensions:
+```
+"dma_code"
+"continent_code"
+"geo"
+"area_code"
+"robot"
+"country_name"
+"network"
+"city"
+"namespace"
+"anonymous"
+"unpatrolled"
+"page"
+"postal_code"
+"language"
+"newpage"
+"user"
+"region_lookup"
+```
+
+Metrics:
+```
+"count"
+"added"
+"variation"
+"delta"
+"delta_hist"
+"deleted"
+```
 
 ## The Cluster ##
 
