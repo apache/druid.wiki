@@ -6,6 +6,15 @@ This tutorial will hopefully answer these questions!
 
 If you followed the first tutorial, you should already have Druid downloaded. If not, let's go back and do that first.
 
+You can download the latest version of druid [here](http://static.druid.io/artifacts/releases/druid-services-0.5.32-bin.tar.gz)
+
+and untar the contents within by issuing:
+```bash
+tar -zxvf druid-services-*-bin.tar.gz
+```
+
+You can also [[Build From Source]].
+
 ## External Dependencies ##
 
 Druid requires 3 external dependencies. A "deep" storage where segments can be stored, a relational database to hold configuration and metadata information, and apache Zookeeper for coordination.
