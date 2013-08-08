@@ -167,7 +167,7 @@ druid.zk.paths.discoveryPath=/druid/discoveryPath
 # processing
 druid.processing.buffer.sizeBytes=10000000
 
-# aws
+# aws (demo user)
 com.metamx.aws.accessKey=AKIAIMKECRUYKDQGR6YQ
 com.metamx.aws.secretKey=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
 
