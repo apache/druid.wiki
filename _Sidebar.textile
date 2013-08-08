@@ -7,7 +7,7 @@ h1. Contents
 * [[Thanks]]
 
 h2. Getting Started
-* [[Tutorial]]
+* [[Tutorial: A First Look at Druid]]
 * [[Tutorial: The Druid Cluster]]
 * [[Loading Your Data]]
 * [[Querying Your Data]]
