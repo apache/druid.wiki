@@ -83,9 +83,23 @@ Metrics (things to aggregate over):
 
 ## The Cluster ##
 
+Let's start up a few nodes and download our data. First things though, let's create a config directory where we will store configs for our various nodes:
 
+```
+mkdir config
+```
 
 ### Start a Master Node ###
+
+Master nodes are in charge of load assignment and distribution. Master nodes monitor the status of the cluster and command compute nodes to assign and drop segments.
+
+To create the master config file:
+
+```
+mkdir config/master
+```
+
+Under the directory we just created, create the file ```runtime.properties``` with the following contents:
 
 ```
 druid.host=127.0.0.1:8082
@@ -116,6 +130,8 @@ druid.database.configTable=config
 # master runtime configs
 druid.master.startDelay=PT60S
 ```
+
+To start the master node:
 
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/master com.metamx.druid.realtime.MasterMain
