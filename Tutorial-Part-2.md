@@ -272,4 +272,24 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/targ
 -->
 ## Loading the Data ##
 
+The MySQL dependency we introduced earlier on contains a 'segments' table that contains entries for segments that should be loaded into our cluster. The Druid master compares this table with segments that already exist in the cluster to determine what should be loaded and dropped. To load our wikipedia segment, we need to create an entry in our MySQL segment table.
+
+Usually, when new segments are created, these MySQL entries are created directly so you never have to do this by hand. For this tutorial, we can do this manually by going back into mysql and issuing:
+
+```bash
+
+```
+
+If you look in your compute node logs, you should, after a maximum of a minute or so, see logs of the following form:
+
+```
+```
+
+When the segment completes downloading and ready for queries, you should see the following message:
+
+```
+```
+
+At this point, we can query the segment. For more information on querying, see this link.
+
 ## Next Steps ##
