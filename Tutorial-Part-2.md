@@ -117,9 +117,9 @@ druid.zk.service.host=localhost
 druid.zk.paths.base=/druid
 druid.zk.paths.discoveryPath=/druid/discoveryPath
 
-# aws
-com.metamx.aws.accessKey=dummy_access_key
-com.metamx.aws.secretKey=dummy_secret_key
+# aws (demo user)
+com.metamx.aws.accessKey=AKIAIMKECRUYKDQGR6YQ
+com.metamx.aws.secretKey=QyyfVZ7llSiRg6Qcrql1eEUG7buFpAK6T6engr1b
 
 # db
 druid.database.segmentTable=segments
@@ -168,8 +168,8 @@ druid.zk.paths.discoveryPath=/druid/discoveryPath
 druid.processing.buffer.sizeBytes=10000000
 
 # aws
-com.metamx.aws.accessKey=dummy_access_key
-com.metamx.aws.secretKey=dummy_secret_key
+com.metamx.aws.accessKey=AKIAIMKECRUYKDQGR6YQ
+com.metamx.aws.secretKey=QyyfVZ7llSiRg6Qcrql1eEUG7buFpAK6T6engr1b
 
 # Path on local FS for storage of segments; dir will be created if needed
 druid.paths.indexCache=/tmp/druid/indexCache
