@@ -215,9 +215,12 @@ druid.zk.paths.discoveryPath=/druid/discoveryPath
 druid.client.http.connections=10
 ```
 
+To start the broker node:
+
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/broker com.metamx.druid.realtime.BrokerMain
 ```
+<!--
 ### Optional: Start a Realtime Node ###
 ```
 druid.host=127.0.0.1:8083
@@ -259,12 +262,12 @@ druid.pusher.s3.bucket=dummy_s3_bucket
 druid.pusher.s3.baseKey=dummy_key
 ```
 
-To start the broker node:
+To start the realtime node:
 
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/realtime com.metamx.druid.realtime.RealtimeMain
 ```
-
+-->
 ## Loading the Data ##
 
 ## Next Steps ##
