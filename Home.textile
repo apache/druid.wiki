@@ -19,7 +19,7 @@ We have more details about the general design of the system and why you might wa
 
 The data store world is vast, confusing and constantly in flux. This page is meant to help potential evaluators decide whether Druid is a good fit for the problem one needs to solve. If anything about it is incorrect please provide that feedback on the mailing list or via some other means, we will fix this page.
 
-h2. When Druid?
+h4. When Druid?
 * You need to do interactive, fast, exploration of large amounts of data
 * You need analytics (not key value store)
 * You have a lot of data (10s of Billions of events added per day, 10s of TB of data added per day)
