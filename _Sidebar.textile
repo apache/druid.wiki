@@ -8,6 +8,7 @@ h1. Contents
 
 h2. Getting Started
 * [[Tutorial]]
+* [[Tutorial: The Druid Cluster]]
 * [[Loading Your Data]]
 * [[Querying Your Data]]
 * [[Booting a Production Cluster]]
