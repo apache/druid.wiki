@@ -136,7 +136,7 @@ druid.master.startDelay=PT60S
 To start the master node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/master com.metamx.druid.realtime.MasterMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
 ```
 
 ### Start a Compute Node ###
@@ -184,7 +184,7 @@ druid.server.maxSize=100000000
 To start the compute node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/compute com.metamx.druid.realtime.ComputeMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
 ```
 
 ### Start a Broker Node ###
@@ -220,7 +220,7 @@ druid.client.http.connections=10
 To start the broker node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/broker com.metamx.druid.realtime.BrokerMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
 ```
 <!--
 ### Optional: Start a Realtime Node ###
@@ -274,7 +274,7 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/targ
 
 The MySQL dependency we introduced earlier on contains a 'segments' table that contains entries for segments that should be loaded into our cluster. The Druid master compares this table with segments that already exist in the cluster to determine what should be loaded and dropped. To load our wikipedia segment, we need to create an entry in our MySQL segment table.
 
-Usually, when new segments are created, these MySQL entries are created directly so you never have to do this by hand. For this tutorial, we can do this manually by going back into mysql and issuing:
+Usually, when new segments are created, these MySQL entries are created directly so you never have to do this by hand. For this tutorial, we can do this manually by going back into MySQL and issuing:
 
 ```bash
 use druid;
