@@ -189,6 +189,8 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/targ
 
 ### Start a Broker Node ###
 
+Broker nodes are responsible for figuring out which compute and/or realtime nodes correspond to which queries. They also merge partial results from these nodes in a scatter/gather fashion.
+
 To create the broker config file:
 
 ```
