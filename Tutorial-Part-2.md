@@ -50,7 +50,7 @@ cd ..
 
 The data we will be loading is based on edits that have occurred on Wikipedia. Every time someone edits a page in Wikipedia, metadata is generated about the editor and edited page. The format is the data is as follows:
 
-Dimensions:
+Dimensions (things to filter on):
 ```json
 "dma_code"
 "continent_code"
@@ -71,7 +71,7 @@ Dimensions:
 "region_lookup"
 ```
 
-Metrics:
+Metrics (things to aggregate over):
 ```json
 "count"
 "added"
