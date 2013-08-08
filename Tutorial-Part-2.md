@@ -89,6 +89,8 @@ Let's start up a few nodes and download our data. First things though, let's cre
 mkdir config
 ```
 
+If you are interested in learning more about Druid configuration files, check out this [link](https://github.com/metamx/druid/wiki/Configuration). Many aspects of Druid are customizable. For the purposes of this tutorial, we are going to use default values for most things.
+
 ### Start a Master Node ###
 
 Master nodes are in charge of load assignment and distribution. Master nodes monitor the status of the cluster and command compute nodes to assign and drop segments.
@@ -138,6 +140,16 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/targ
 ```
 
 ### Start a Compute Node ###
+
+Compute nodes are the workhorses of a cluster and are in charge of loading historical segments and making them available for queries. Our Wikipedia segment will be downloaded by a compute node.
+
+To create the compute config file:
+
+```
+mkdir config/compute
+```
+
+Under the directory we just created, create the file ```runtime.properties``` with the following contents:
 ```
 druid.host=127.0.0.1:8081
 druid.port=8081
@@ -174,6 +186,15 @@ java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/targ
 ```
 
 ### Start a Broker Node ###
+
+To create the broker config file:
+
+```
+mkdir config/broker
+```
+
+Under the directory we just created, create the file ```runtime.properties``` with the following contents:
+
 ```
 druid.host=127.0.0.1:8080
 druid.port=8080
