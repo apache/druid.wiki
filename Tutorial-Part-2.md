@@ -1,22 +1,45 @@
+# Tutorial Part 2 #
+
 Welcome back! In our first tutorial, we introduced you to the most basic Druid setup: a single realtime node. We streamed in some data and queried it. Realtime nodes collect very recent data and periodically hand that data off to the rest of the Druid cluster. Some questions about the architecture must naturally come to mind. What does the rest of Druid cluster look like? How does Druid load readily available static data?
 
 This tutorial will hopefully answer these questions!
 
-# Downloading Druid #
+## Downloading Druid ##
 
 If you followed the first tutorial, you should already have Druid downloaded. If not, let's go back and do that first.
 
-# External Dependencies #
+## External Dependencies ##
 
 Druid requires 3 external dependencies. A "deep" storage where segments can be stored, a relational database to hold configuration and metadata information, and apache Zookeeper for coordination.
 
-###
+### Setting up MySQL ###
 
-# The Data #
+1. If you don't already have it, download MySQL Community Server here: [http://dev.mysql.com/downloads/mysql/](http://dev.mysql.com/downloads/mysql/)
+2. Install MySQL
+3. Create a druid user and database
+```bash
+mysql -u root
+```
+```sql
+GRANT ALL ON druid.* TO 'druid'@'localhost' IDENTIFIED BY 'diurd';
+CREATE database druid;
+```
 
-# The Cluster #
+### Setting up Zookeeper ###
+```bash
+curl http://www.motorlogy.com/apache/zookeeper/zookeeper-3.4.5/zookeeper-3.4.5.tar.gz -o zookeeper-3.4.5.tar.gz
+tar xzf zookeeper-3.4.5.tar.gz
+cd zookeeper-3.4.5
+cp conf/zoo_sample.cfg conf/zoo.cfg
+./bin/zkServer.sh start
+cd ..
+```
 
-## Start a Master Node ##
+## The Data ##
+
+## The Cluster ##
+
+### Start a Master Node ###
 
 ```
 druid.host=127.0.0.1:8082
@@ -52,7 +75,7 @@ druid.master.startDelay=PT60S
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/master com.metamx.druid.realtime.MasterMain
 ```
 
-## Start a Compute Node ##
+### Start a Compute Node ###
 ```
 druid.host=127.0.0.1:8081
 druid.port=8081
@@ -88,7 +111,7 @@ druid.server.maxSize=100000000
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/compute com.metamx.druid.realtime.ComputeMain
 ```
 
-## Start a Broker Node ##
+### Start a Broker Node ###
 ```
 druid.host=127.0.0.1:8080
 druid.port=8080
@@ -110,7 +133,7 @@ druid.client.http.connections=10
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/broker com.metamx.druid.realtime.BrokerMain
 ```
-## Optional: Start a Realtime Node ##
+### Optional: Start a Realtime Node ###
 ```
 druid.host=127.0.0.1:8083
 druid.port=8083
@@ -154,3 +177,7 @@ druid.pusher.s3.baseKey=dummy_key
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath services/target/druid-services-*-selfcontained.jar:config/realtime com.metamx.druid.realtime.RealtimeMain
 ```
+
+## Loading the Data ##
+
+## Next Steps ##
