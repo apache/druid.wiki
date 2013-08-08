@@ -3,8 +3,6 @@ h1. Contents
 * [[Download]]
 * [[Support]]
 * [[Contribute]]
-* [[When Druid?]]
-* [[Thanks]]
 
 h2. Getting Started
 * [[Tutorial: A First Look at Druid]]
@@ -58,3 +56,6 @@ h2. Development
 * [[Versioning]]
 * [[Build From Source]]
 * [[Libraries]]
+
+h2. Misc
+* [[Thanks]]
