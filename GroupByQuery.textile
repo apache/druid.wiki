@@ -1,5 +1,3 @@
-h1. GroupBy Queries
-
 These types of queries take a groupBy query object and return an array of JSON objects where each object represents a grouping asked for by the query.
 
 An example groupBy query object is shown below:
@@ -84,6 +82,7 @@ There are 9 main parts to a groupBy query:
 | dataSource | A String defining the data source to query, very similar to a table in a relational database | yes |
 | dimensions | A JSON list of dimensions to do the groupBy over | yes |
 | orderBy | See [[OrderBy]].   | no |
+| having | See [[Having]].   | no |
 | granularity | Defines the granularity of the query. See [[Granularities]] | yes |
 | filter | See [[Filters]] | no |
 | aggregations | See [[Aggregations]] | yes |
