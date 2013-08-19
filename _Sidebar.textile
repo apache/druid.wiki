@@ -28,7 +28,7 @@ h2. Querying
 * Query Types
 ** [[GroupByQuery]]
 *** [[OrderBy]]
-*** [[HavingClause]]
+*** [[Having]]
 ** [[SearchQuery]]
 *** [[SearchQuerySpec]]
 ** [[SegmentMetadataQuery]]
