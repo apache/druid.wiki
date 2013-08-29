@@ -6,4 +6,4 @@ There is no release candidate at this time.
 
 h2. Stable Release
 
-The current stable is tagged at version "0.5.59":https://github.com/metamx/druid/tree/druid-0.5.49.
+The current stable is tagged at version "0.5.49":https://github.com/metamx/druid/tree/druid-0.5.49.
