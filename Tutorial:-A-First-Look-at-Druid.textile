@@ -62,7 +62,7 @@ Once the node starts up you will see a bunch of logs about setting up properties
 2013-07-19 21:54:05,154 INFO [main] com.metamx.druid.realtime.RealtimeNode - Starting Jetty
 2013-07-19 21:54:05,154 INFO [main] org.mortbay.log - jetty-6.1.x
 2013-07-19 21:54:05,171 INFO [chief-webstream] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - Expect to run at [2013-07-19T22:03:00.000Z]
-2013-07-19 21:54:05,246 INFO [main] org.mortbay.log - Started SelectChannelConnector@0.0.0.0:8080
+2013-07-19 21:54:05,246 INFO [main] org.mortbay.log - Started SelectChannelConnector@0.0.0.0:8083
 </code></pre>
 
 The Druid real time-node ingests events in an in-memory buffer. Periodically, these events will be persisted to disk. If you are interested in the details of our real-time architecture and why we persist indexes to disk, I suggest you read our "White Paper":http://static.druid.io/docs/druid.pdf.
@@ -146,7 +146,7 @@ Druid queries are JSON blobs which are relatively painless to create programmati
 </code></pre>
 
 The [[TimeBoundaryQuery]] is one of the simplest Druid queries. To run the query, you can issue:
-<pre><code> curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @time_boundary_query.body</code></pre>
+<pre><code> curl -X POST 'http://localhost:8083/druid/v2/?pretty' -H 'content-type: application/json'  -d @time_boundary_query.body</code></pre>
 
 We get something like this JSON back:
 
@@ -191,7 +191,7 @@ We are going to make a slightly more complicated query, the [[TimeseriesQuery]].
 
 You are probably wondering, what are these [[Granularities]] and [[Aggregations]] things? What the query is doing is aggregating some metrics over some span of time. 
 To issue the query and get some results, run the following in your command line:
-<pre><code>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</code></pre>
+<pre><code>curl -X POST 'http://localhost:8083/druid/v2/?pretty' -H 'content-type: application/json'  -d @timeseries_query.body</code></pre>
 
 Once again, you should get a JSON blob of text back with your results, that looks something like this:
 
@@ -313,7 +313,7 @@ and put the following in there:
 Woah! Our query just got a way more complicated. Now we have these [[Filters]] things and this [[OrderBy]] thing. Fear not, it turns out the new objects we've introduced to our query can help define the format of our results and provide an answer to our question.
 
 If you issue the query:
-<pre><code>curl -X POST 'http://localhost:8080/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</code></pre>
+<pre><code>curl -X POST 'http://localhost:8083/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</code></pre>
 
 You should see an answer to our question. For my stream, it looks like this:
 
