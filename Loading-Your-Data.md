@@ -115,7 +115,7 @@ druid.host=127.0.0.1:8080
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
 -Ddruid.realtime.specFile=realtime.spec \
--classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/realtime \
+-classpath services/target/druid-services-0.5.50-SNAPSHOT-selfcontained.jar:config/realtime \
 com.metamx.druid.realtime.RealtimeMain
 ```
 4. Paste data into the Kafka console producer
@@ -252,7 +252,7 @@ druid.paths.segmentInfoCache=/tmp/druid/segmentInfoCache
 2. Launch the [[Master]] node
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
--classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/master \
+-classpath services/target/druid-services-0.5.50-SNAPSHOT-selfcontained.jar:config/master \
 com.metamx.druid.http.MasterMain
 ```
 
@@ -305,7 +305,7 @@ druid.pusher.local=true
 2. Launch the compute node:
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
--classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar:config/compute \
+-classpath services/target/druid-services-0.5.50-SNAPSHOT-selfcontained.jar:config/compute \
 com.metamx.druid.http.ComputeMain
 ```
 
@@ -362,7 +362,7 @@ Now its time to run the Hadoop [[Batch-ingestion]] job, HadoopDruidIndexer, whic
 ```
 2. Now run the job, with the config pointing at batchConfig.json:
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -Ddruid.realtime.specFile=realtime.spec -classpath services/target/druid-services-0.5.5-SNAPSHOT-selfcontained.jar com.metamx.druid.indexer.HadoopDruidIndexerMain batchConfig.json
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -Ddruid.realtime.specFile=realtime.spec -classpath services/target/druid-services-0.5.50-SNAPSHOT-selfcontained.jar com.metamx.druid.indexer.HadoopDruidIndexerMain batchConfig.json
 ```
 
 You can now move on to [[Querying Your Data]]!
