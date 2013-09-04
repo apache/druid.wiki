@@ -66,7 +66,7 @@ Once the node starts up you will see a bunch of logs about setting up properties
 <pre><code>
 2013-07-19 21:54:05,154 INFO [main] com.metamx.druid.realtime.RealtimeNode - Starting Jetty
 2013-07-19 21:54:05,154 INFO [main] org.mortbay.log - jetty-6.1.x
-2013-07-19 21:54:05,171 INFO [chief-webstream] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - Expect to run at [2013-07-19T22:03:00.000Z]
+2013-07-19 21:54:05,171 INFO [chief-wikipedia] com.metamx.druid.realtime.plumber.RealtimePlumberSchool - Expect to run at [2013-07-19T22:03:00.000Z]
 2013-07-19 21:54:05,246 INFO [main] org.mortbay.log - Started SelectChannelConnector@0.0.0.0:8083
 </code></pre>
 
