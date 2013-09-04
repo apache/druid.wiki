@@ -26,11 +26,13 @@ Dimensions (things to filter on):
 
 Metrics (things to aggregate over):
 ```json
-"count"
-"added"
-"delta"
+"count",
+"added",
+"delta",
 "deleted"
 ```
+
+These metrics track the number of characters added, deleted, and changed.
 
 h2. Setting Up
 
@@ -76,60 +78,68 @@ Okay, things are about to get real(-time). To query the real-time node you've sp
 Select "wikipedia" once again. This script issues [[GroupByQuery]]s to the data we've been ingesting. The query looks like this:
 
 ```json
-
 {
-    "queryType": "groupBy", 
-    "dataSource": "webstream", 
-    "granularity": "minute", 
-    "dimensions": [
-        "timezone"
-    ], 
-    "aggregations": [
-        {
-            "type": "count", 
-            "name": "rows"
-        }, 
-        {
-            "type": "doubleSum", 
-            "fieldName": "known_users", 
-            "name": "known_users"
-        }
-    ], 
-    "filter": {
-        "type": "selector", 
-        "dimension": "country", 
-        "value": "US"
-    }, 
-    "intervals": [
-        "2013-06-01T00:00/2020-01-01T00"
-    ]
+   "queryType":"groupBy",
+   "dataSource":"wikipedia",
+   "granularity":"minute",
+   "dimensions":[
+      "page"
+   ],
+   "aggregations":[
+      {
+         "type":"count",
+         "name":"rows"
+      },
+      {
+         "type":"longSum",
+         "fieldName":"edit_count",
+         "name":"count"
+      }
+   ],
+   "filter":{
+      "type":"selector",
+      "dimension":"namespace",
+      "value":"article"
+   },
+   "intervals":[
+      "2013-06-01T00:00/2020-01-01T00"
+   ]
 }
 ```
 
-This is a **groupBy** query, which you may be familiar with from SQL. We are grouping, or aggregating, via the **dimensions** field: ["timezone"]. We are **filtering** via the **"country"** dimension, to only look at website hits in the US. Our **aggregations** are what we are calculating: a row count, and the sum of the number of known users in our data.
+This is a **groupBy** query, which you may be familiar with from SQL. We are grouping, or aggregating, via the **dimensions** field: ["page"]. We are **filtering** via the **"namespace"** dimension, to only look at edits on **"articles"**. Our **aggregations** are what we are calculating: a count of the number of data rows, and a count of the number of edits that have occurred.
 
 The result looks something like this:
 
 ```json
 [
-    {
-        "version": "v1", 
-        "timestamp": "2013-07-18T19:39:00.000Z", 
-        "event": {
-            "timezone": "America/Chicago", 
-            "known_users": 10, 
-            "rows": 15
-        }
-    }, 
-    {
-        "version": "v1", 
-        "timestamp": "2013-07-18T19:39:00.000Z", 
-        "event": {
-            "timezone": "America/Los_Angeles", 
-            "known_users": 0, 
-            "rows": 3
-        }
-    },
+  {
+    "version": "v1",
+    "timestamp": "2013-09-04T21:44:00.000Z",
+    "event": {
+      "count": 0,
+      "page": "2013\u201314_Brentford_F.C._season",
+      "rows": 1
+    }
+  },
+  {
+    "version": "v1",
+    "timestamp": "2013-09-04T21:44:00.000Z",
+    "event": {
+      "count": 0,
+      "page": "8e_\u00e9tape_du_Tour_de_France_2013",
+      "rows": 1
+    }
+  },
+  {
+    "version": "v1",
+    "timestamp": "2013-09-04T21:44:00.000Z",
+    "event": {
+      "count": 0,
+      "page": "Agenda_of_the_Tea_Party_movement",
+      "rows": 1
+    }
+  },
 ...
 ```
 
@@ -144,7 +154,7 @@ Druid queries are JSON blobs which are relatively painless to create programmati
 <pre><code>
 {
     "queryType": "timeBoundary", 
-    "dataSource": "webstream"
+    "dataSource": "wikipedia"
 }
 </code></pre>
 
@@ -154,15 +164,13 @@ The [[TimeBoundaryQuery]] is one of the simplest Druid queries. To run the query
 We get something like this JSON back:
 
 ```json
-[
-    {
-        "timestamp": "2013-07-18T19:39:00.000Z", 
-        "result": {
-            "minTime": "2013-07-18T19:39:00.000Z", 
-            "maxTime": "2013-07-18T19:46:00.000Z"
-        }
-    }
-]
+[ {
+  "timestamp" : "2013-09-04T21:44:00.000Z",
+  "result" : {
+    "minTime" : "2013-09-04T21:44:00.000Z",
+    "maxTime" : "2013-09-04T21:47:00.000Z"
+  }
+} ]
 ```
 As you can probably tell, the result is indicating the maximum and minimum timestamps we've seen thus far (summarized to a minutely granularity). Let's explore a bit further.
 
@@ -173,20 +181,21 @@ We are going to make a slightly more complicated query, the [[TimeseriesQuery]].
 <pre><code>
 {
     "queryType": "timeseries", 
-    "dataSource": "webstream", 
+    "dataSource": "wikipedia", 
     "intervals": [
         "2010-01-01/2020-01-01"
     ], 
     "granularity": "all", 
     "aggregations": [
         {
-            "type": "count", 
-            "name": "rows"
+            "type": "longSum", 
+            "fieldName": "count",
+            "name": "edit_count"
         }, 
         {
             "type": "doubleSum", 
-            "fieldName": "known_users", 
-            "name": "known_users"
+            "fieldName": "added", 
+            "name": "chars_added"
         }
     ]
 }
@@ -199,15 +208,13 @@ To issue the query and get some results, run the following in your command line:
 Once again, you should get a JSON blob of text back with your results, that looks something like this:
 
 ```json
-[ 
-{
-  "timestamp" : "2013-07-18T19:39:00.000Z",
+[ {
+  "timestamp" : "2013-09-04T21:44:00.000Z",
   "result" : {
-    "known_users" : 787.0,
-    "rows" : 2004
+    "chars_added" : 312670.0,
+    "edit_count" : 733
   }
-}
-]
+} ]
 ```
 
 If you issue the query again, you should notice your results updating.
@@ -219,20 +226,21 @@ If you loudly exclaimed "we can change granularity to minute", you are absolutel
 <pre><code>
 {
     "queryType": "timeseries", 
-    "dataSource": "webstream", 
+    "dataSource": "wikipedia", 
     "intervals": [
         "2010-01-01/2020-01-01"
     ], 
     "granularity": "minute", 
     "aggregations": [
         {
-            "type": "count", 
-            "name": "rows"
+            "type": "longSum", 
+            "fieldName": "count",
+            "name": "edit_count"
         }, 
         {
             "type": "doubleSum", 
-            "fieldName": "known_users", 
-            "name": "known_users"
+            "fieldName": "added", 
+            "name": "chars_added"
         }
     ]
 }
@@ -243,24 +251,22 @@ This gives us something like the following:
 ```json
 [
     {
-        "timestamp": "2013-07-18T19:39:00.000Z", 
-        "result": {
-            "known_users": 33, 
-            "rows": 76
+        "timestamp" : "2013-09-04T21:44:00.000Z",
+        "result" : {
+            "chars_added" : 30665.0,
+            "edit_count" : 128
         }
-    }, 
-    {
-        "timestamp": "2013-07-18T19:40:00.000Z", 
-        "result": {
-            "known_users": 105, 
-            "rows": 221
+    }, {
+        "timestamp" : "2013-09-04T21:45:00.000Z",
+        "result" : {
+            "chars_added" : 122637.0,
+            "edit_count" : 167
         }
-    }, 
-    {
-        "timestamp": "2013-07-18T19:41:00.000Z", 
-        "result": {
-            "known_users": 53, 
-            "rows": 167
+    }, {
+        "timestamp" : "2013-09-04T21:46:00.000Z",
+        "result" : {
+            "chars_added" : 78938.0,
+            "edit_count" : 159
         }
     },
 ...
