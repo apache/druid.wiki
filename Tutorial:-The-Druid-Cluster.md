@@ -1,4 +1,4 @@
-Welcome back! In our first tutorial, we introduced you to the most basic Druid setup: a single realtime node. We streamed in some data and queried it. Realtime nodes collect very recent data and periodically hand that data off to the rest of the Druid cluster. Some questions about the architecture must naturally come to mind. What does the rest of Druid cluster look like? How does Druid load available static data?
+Welcome back! In our first [tutorial](https://github.com/metamx/druid/wiki/Tutorial%3A-A-First-Look-at-Druid), we introduced you to the most basic Druid setup: a single realtime node. We streamed in some data and queried it. Realtime nodes collect very recent data and periodically hand that data off to the rest of the Druid cluster. Some questions about the architecture must naturally come to mind. What does the rest of Druid cluster look like? How does Druid load available static data?
 
 This tutorial will hopefully answer these questions!
 
@@ -8,7 +8,7 @@ In this tutorial, we will set up other types of Druid nodes as well as and exter
 
 If you followed the first tutorial, you should already have Druid downloaded. If not, let's go back and do that first.
 
-You can download the latest version of druid [here](http://static.druid.io/artifacts/releases/druid-services-0.5.50-bin.tar.gz)
+You can download the latest version of druid [here](http://static.druid.io/artifacts/releases/druid-services-0.5.53-bin.tar.gz)
 
 and untar the contents within by issuing:
 ```bash
@@ -49,34 +49,28 @@ cd ..
 
 ## The Data ##
 
-The data we will be loading is based on edits that have occurred on Wikipedia. Every time someone edits a page in Wikipedia, metadata is generated about the editor and edited page. Druid collects each individual event and packages them together in a container known as a [segment](https://github.com/metamx/druid/wiki/Segments). Segments contain data over some span of time. We've prebuilt a segment for this tutorial and will cover making your own segments in other [pages](https://github.com/metamx/druid/wiki/Loading-Your-Data).The segment we are going to work with has the following format:
+Similar to the first tutorial, the data we will be loading is based on edits that have occurred on Wikipedia. Every time someone edits a page in Wikipedia, metadata is generated about the editor and edited page. Druid collects each individual event and packages them together in a container known as a [segment](https://github.com/metamx/druid/wiki/Segments). Segments contain data over some span of time. We've prebuilt a segment for this tutorial and will cover making your own segments in other [pages](https://github.com/metamx/druid/wiki/Loading-Your-Data).The segment we are going to work with has the following format:
 
 Dimensions (things to filter on):
 ```json
-"dma_code"
-"continent_code"
-"geo"
-"area_code"
-"robot"
-"country_name"
-"network"
-"city"
-"namespace"
-"anonymous"
-"unpatrolled"
 "page"
-"postal_code"
 "language"
-"newpage"
 "user"
-"region_lookup"
+"unpatrolled"
+"newPage"
+"robot"
+"anonymous"
+"namespace"
+"continent"
+"country"
+"region"
+"city"
 ```
 
 Metrics (things to aggregate over):
 ```json
 "count"
 "added"
-"variation"
 "delta"
 "deleted"
 ```
@@ -136,7 +130,7 @@ druid.master.startDelay=PT60S
 To start the master node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.50-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.53-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
 ```
 
 ### Start a Compute Node ###
@@ -184,7 +178,7 @@ druid.server.maxSize=100000000
 To start the compute node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.50-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.53-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
 ```
 
 ### Start a Broker Node ###
@@ -220,7 +214,7 @@ druid.client.http.connections=10
 To start the broker node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.50-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.53-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
 ```
 <!--
 ### Optional: Start a Realtime Node ###
