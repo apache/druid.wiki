@@ -285,13 +285,13 @@ and put the following in there:
     "dataSource": "wikipedia", 
     "granularity": "all", 
     "dimensions": [
-        "country"
+        "page"
     ], 
     "orderBy": {
         "type": "default", 
         "columns": [
             {
-                "dimension": "page", 
+                "dimension": "edit_count", 
                 "direction": "DESCENDING"
             }
         ], 
