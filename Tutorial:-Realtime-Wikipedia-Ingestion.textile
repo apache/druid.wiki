@@ -10,25 +10,25 @@ Specifically. the data schema looks like so:
 
 Dimensions (things to filter on):
 ```json
-"page",
-"language",
-"user",
-"unpatrolled",
-"newPage",
-"robot",
-"anonymous",
-"namespace",
-"continent",
-"country",
-"region",
+"page"
+"language"
+"user"
+"unpatrolled"
+"newPage"
+"robot"
+"anonymous"
+"namespace"
+"continent"
+"country"
+"region"
 "city"
 ```
 
 Metrics (things to aggregate over):
 ```json
-"count",
-"added",
-"delta",
+"count"
+"added"
+"delta"
 "deleted"
 ```
 
@@ -274,7 +274,7 @@ This gives us something like the following:
 
 h2. Solving a Problem
 
-One of Druid's main powers is to provide answers to problems, so let's pose a problem. What if we wanted to know what the top states in the US are, ordered by the number of visits by known users over the last few minutes? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results... and it turns out we can! 
+One of Druid's main powers is to provide answers to problems, so let's pose a problem. What if we wanted to know what the top pages in the US are, ordered by the number of edits over the last few minutes you've been going through this tutorial? To solve this problem, we have to return to the query we introduced at the very beginning of this tutorial, the [[GroupByQuery]]. It would be nice if we could group by results by dimension value and somehow sort those results... and it turns out we can! 
 
 Let's create the file:
 <pre>group_by_query.body</pre>
@@ -282,16 +282,16 @@ and put the following in there:
 <pre><code>
 {
     "queryType": "groupBy", 
-    "dataSource": "webstream", 
+    "dataSource": "wikipedia", 
     "granularity": "all", 
     "dimensions": [
-        "geo_region"
+        "country"
     ], 
     "orderBy": {
         "type": "default", 
         "columns": [
             {
-                "dimension": "known_users", 
+                "dimension": "page", 
                 "direction": "DESCENDING"
             }
         ], 
@@ -299,19 +299,15 @@ and put the following in there:
     }, 
     "aggregations": [
         {
-            "type": "count", 
-            "name": "rows"
-        }, 
-        {
-            "type": "doubleSum", 
-            "fieldName": "known_users", 
-            "name": "known_users"
+            "type": "longSum", 
+            "fieldName": "count", 
+            "name": "edit_count"
         }
     ], 
     "filter": {
         "type": "selector", 
         "dimension": "country", 
-        "value": "US"
+        "value": "United States"
     }, 
     "intervals": [
         "2012-10-01T00:00/2020-01-01T00"
@@ -324,44 +320,30 @@ Woah! Our query just got a way more complicated. Now we have these [[Filters]] t
 If you issue the query:
 <pre><code>curl -X POST 'http://localhost:8083/druid/v2/?pretty' -H 'content-type: application/json'  -d @group_by_query.body</code></pre>
 
-You should see an answer to our question. For my stream, it looks like this:
+You should see an answer to our question. As an example, some results are shown below:
 
 ```json
 [
     {
-        "version": "v1", 
-        "timestamp": "2012-10-01T00:00:00.000Z", 
-        "event": {
-            "geo_region": "RI", 
-            "known_users": 359, 
-            "rows": 143
+        "version" : "v1",
+        "timestamp" : "2012-10-01T00:00:00.000Z",
+        "event" : {
+            "page" : "RTC_Transit",
+            "edit_count" : 6
         }
-    }, 
-    {
-        "version": "v1", 
-        "timestamp": "2012-10-01T00:00:00.000Z", 
-        "event": {
-            "geo_region": "NY", 
-            "known_users": 187, 
-            "rows": 322
+    }, {
+        "version" : "v1",
+        "timestamp" : "2012-10-01T00:00:00.000Z",
+        "event" : {
+            "page" : "List_of_Deadly_Women_episodes",
+            "edit_count" : 4
         }
-    }, 
-    {
-        "version": "v1", 
-        "timestamp": "2012-10-01T00:00:00.000Z", 
-        "event": {
-            "geo_region": "CA", 
-            "known_users": 145, 
-            "rows": 466
-        }
-    }, 
-    {
-        "version": "v1", 
-        "timestamp": "2012-10-01T00:00:00.000Z", 
-        "event": {
-            "geo_region": "IL", 
-            "known_users": 121, 
-            "rows": 185
+    }, {
+        "version" : "v1",
+        "timestamp" : "2012-10-01T00:00:00.000Z",
+        "event" : {
+            "page" : "User_talk:David_Biddulph",
+            "edit_count" : 4
         }
     },
 ...
