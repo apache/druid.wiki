@@ -8,7 +8,7 @@ In this tutorial, we will set up other types of Druid nodes as well as and exter
 
 If you followed the first tutorial, you should already have Druid downloaded. If not, let's go back and do that first.
 
-You can download the latest version of druid [here](http://static.druid.io/artifacts/releases/druid-services-0.5.53-bin.tar.gz)
+You can download the latest version of druid [here](http://static.druid.io/artifacts/releases/druid-services-0.5.54-bin.tar.gz)
 
 and untar the contents within by issuing:
 ```bash
@@ -130,7 +130,7 @@ druid.master.startDelay=PT60S
 To start the master node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.53-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.54-selfcontained.jar:config/master com.metamx.druid.http.MasterMain
 ```
 
 ### Start a Compute Node ###
@@ -178,7 +178,7 @@ druid.server.maxSize=100000000
 To start the compute node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.53-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.54-selfcontained.jar:config/compute com.metamx.druid.http.ComputeMain
 ```
 
 ### Start a Broker Node ###
@@ -214,7 +214,7 @@ druid.client.http.connections=10
 To start the broker node:
 
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.53-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -classpath lib/druid-services-0.5.54-selfcontained.jar:config/broker com.metamx.druid.http.BrokerMain
 ```
 <!--
 ### Optional: Start a Realtime Node ###
