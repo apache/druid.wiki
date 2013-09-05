@@ -40,14 +40,14 @@ There are two ways to setup Druid: download a tarball, or [[Build From Source]].
 
 h3. Download a Tarball
 
-We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/releases/druid-services-0.5.53-bin.tar.gz
+We've built a tarball that contains everything you'll need. You'll find it "here":http://static.druid.io/artifacts/releases/druid-services-0.5.54-bin.tar.gz
 Download this file to a directory of your choosing.
 
 You can extract the awesomeness within by issuing:
 <pre>tar -zxvf druid-services-*-bin.tar.gz</pre>
 
 Not too lost so far right? That's great! If you cd into the directory:
-<pre>cd druid-services-0.5.53</pre>
+<pre>cd druid-services-0.5.54</pre>
 
 You should see a bunch of files:
 * run_example_server.sh
