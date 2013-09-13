@@ -114,9 +114,8 @@ druid.host=127.0.0.1:8080
 3. Launch the realtime node
 ```bash
 java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 \
--Ddruid.realtime.specFile=realtime.spec \
--classpath lib/*:config/realtime \
-com.metamx.druid.realtime.RealtimeMain
+-Ddruid.realtime.specFile=config/realtime/realtime.spec \
+-classpath lib/*:config/realtime com.metamx.druid.realtime.RealtimeMain
 ```
 4. Paste data into the Kafka console producer
 ```json
