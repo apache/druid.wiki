@@ -312,11 +312,11 @@ com.metamx.druid.http.ComputeMain
 
 We can use the same records we have been, in a file called records.json:
 ```json
-{"utcdt": "2010-01-01T01:01:01", "wp": 1000, "gender": "male", "age": 100}
-{"utcdt": "2010-01-01T01:01:02", "wp": 2000, "gender": "female", "age": 50}
-{"utcdt": "2010-01-01T01:01:03", "wp": 3000, "gender": "male", "age": 20}
-{"utcdt": "2010-01-01T01:01:04", "wp": 4000, "gender": "female", "age": 30}
-{"utcdt": "2010-01-01T01:01:05", "wp": 5000, "gender": "male", "age": 40}
+{"utcdt": "2010-01-01T00:01:01", "wp": 1000, "gender": "male", "age": 100}
+{"utcdt": "2010-01-01T00:01:02", "wp": 2000, "gender": "female", "age": 50}
+{"utcdt": "2010-01-01T00:01:03", "wp": 3000, "gender": "male", "age": 20}
+{"utcdt": "2010-01-01T00:01:04", "wp": 4000, "gender": "female", "age": 30}
+{"utcdt": "2010-01-01T00:01:05", "wp": 5000, "gender": "male", "age": 40}
 ```
 
 ### Run the Hadoop Job ###
