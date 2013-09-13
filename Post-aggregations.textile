@@ -24,7 +24,7 @@ This returns the value produced by the specified [[aggregator|Aggregations]].
 
 <pre><code>field_accessor : {
     "type"      : "fieldAccess",
-    "fieldName" : <field_name>
+    "fieldName" : <aggregator_name>
 }</code></pre>
 
 
