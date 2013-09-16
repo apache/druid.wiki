@@ -29,7 +29,7 @@ Period load rules are of the form:
 <pre>
 <code>
 {
-  "type" : "loadByInterval",
+  "type" : "loadByPeriod",
   "period" : "P1M",
   "tier" : "hot"
 }
