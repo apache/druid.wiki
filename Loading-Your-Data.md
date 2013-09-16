@@ -359,7 +359,7 @@ Now its time to run the Hadoop [[Batch-ingestion]] job, HadoopDruidIndexer, whic
 ```
 2. Now run the job, with the config pointing at batchConfig.json:
 ```bash
-java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -Ddruid.realtime.specFile=realtime.spec -classpath lib/* com.metamx.druid.indexer.HadoopDruidIndexerMain batchConfig.json
+java -Xmx256m -Duser.timezone=UTC -Dfile.encoding=UTF-8 -cp `echo lib/* | tr ' ' ':'` com.metamx.druid.indexer.HadoopDruidIndexerMain batchConfig.json
 ```
 
 You can now move on to [[Querying Your Data]]!
