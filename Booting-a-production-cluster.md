@@ -22,6 +22,6 @@ Apache Whirr is a set of libraries for launching cloud services. You can clone a
 git clone git@github.com:rjurney/whirr.git
 cd whirr
 git checkout trunk
-mvn clean install -Dmaven.test.failure.ignore=true -Dcheckstyle.skip
+mvn clean install -Dmaven.test.failure.ignore=true
 sp;bin/whirr launch-cluster --config recipes/druid.properties
 ```
