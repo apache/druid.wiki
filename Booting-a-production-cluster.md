@@ -23,5 +23,18 @@ git clone git@github.com:rjurney/whirr.git
 cd whirr
 git checkout trunk
 mvn clean install -Dmaven.test.failure.ignore=true
+```
+
+Setup your cloud credentials:
+
+```bash
+export WHIRR_PROVIDER=aws-ec2
+export WHIRR_IDENTITY=$AWS_ACCESS_KEY_ID
+export WHIRR_CREDENTIAL=$AWS_SECRET_ACCESS_KEY
+```
+
+And launch the cluster:
+
+```bash
 sp;bin/whirr launch-cluster --config recipes/druid.properties
 ```
