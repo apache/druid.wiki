@@ -42,6 +42,7 @@ bin/kafka-server-start.sh config/server.properties
 ```bash
 bin/kafka-console-producer.sh --zookeeper localhost:2181 --topic druidtest
 ```
+
 ### Launching a Realtime Node
 
 1. Create a valid configuration file similar to this called config/realtime/runtime.properties:
