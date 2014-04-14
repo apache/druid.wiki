@@ -1,4 +1,4 @@
-Note: This page is deprecated. For all documentation, please see "druid.io/docs/latest":druid.io/docs/latest
+Note: This page is deprecated. For all documentation, please see "druid.io/docs/latest":http://www.druid.io/docs/latest
 
 Druid is an open-source analytics datastore designed for realtime, exploratory, queries on large-scale data sets (100's of Billions entries, 100's TB data). Druid provides for cost effective, always-on, realtime data ingestion and arbitrary data exploration.
 
