@@ -1,1 +1,1 @@
-For all documentation, please see "druid.io/docs/latest":http://www.druid.io/docs/latest
+For all documentation, please see "druid.apache.org/docs/latest":https://druid.apache.org/docs/latest/
